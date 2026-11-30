@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/mysql/mysql-server",
+  "tag": "mysql-5.7.39",
+  "resolved_commit": "e081d4dc0f6f9ffc0e430a2417011edafaff7ca2",
+  "url": "https://cdn.mysql.com/archives/mysql-5.7/mysql-boost-5.7.39.tar.gz",
+  "sha256": "8206d24cb93c52d900ce67cd50618331a4cc071c0040b3a72bcb4b94fa45468f",
+  "hash_provenance": "Locally calculated accepted HTTPS archive byte identity; not a publisher checksum",
+  "bundled_boost": "1.59.0 headers"
+}

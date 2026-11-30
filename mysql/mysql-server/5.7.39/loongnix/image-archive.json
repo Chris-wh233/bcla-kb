@@ -1,0 +1,10 @@
+{
+  "image": "mysql:5.7.39-loongnix23.3",
+  "image_id": "sha256:54b95db2ad844d43cdc1cb95c077a06eaf2c86c0b06d33b6dff3a332e0baac16",
+  "architecture": "loong64",
+  "image_bytes": 731055482,
+  "path": "$WORKSPACE/artifacts/generic/mysql-5.7.39-loongnix23.3-generic-image.tar.gz",
+  "bytes": 181976238,
+  "sha256": "7e377ce56a45fd70c54094a5b73a86a6133fd560e39b5ba4bacf73a3495a8754",
+  "validation": "docker save and gzip exit0; gzip-t; archived manifest config matches tested immutable image ID"
+}

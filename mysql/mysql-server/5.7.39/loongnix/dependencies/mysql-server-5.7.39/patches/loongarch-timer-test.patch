@@ -1,0 +1,43 @@
+--- a/unittest/gunit/mysys_my_rdtsc-t.cc
++++ b/unittest/gunit/mysys_my_rdtsc-t.cc
+@@ -106,6 +106,9 @@
+ TEST_F(RDTimeStampCounter, TestCycle)
+ {
+   ulonglong t1= my_timer_cycles();
++#if defined(__loongarch64)
++  const ulonglong first= t1;
++#endif
+   ulonglong t2;
+   int i;
+   int backward= 0;
+@@ -114,14 +117,23 @@
+   for (i=0 ; i < LOOP_COUNT ; i++)
+   {
+     t2= my_timer_cycles();
++#if defined(__loongarch64)
++    /* The stable counter can return the same value within a tick. */
++    if (t1 > t2)
++#else
+     if (t1 >= t2)
+-      backward++;
+-    if (t2 != 0)
+-      nonzero++;
+-    t1= t2;
+-  }
+-
+-#if defined(__aarch64__)
++#endif
++      backward++;
++    if (t2 != 0)
++      nonzero++;
++    t1= t2;
++  }
++
++#if defined(__loongarch64)
++  EXPECT_EQ(0, backward) << "The stable counter never moves backwards";
++  EXPECT_EQ(LOOP_COUNT, nonzero);
++  EXPECT_GT(t1, first) << "The stable counter makes progress";
++#elif defined(__aarch64__)
+   /* The ARM cycle timer has low resolution */
+   EXPECT_EQ(LOOP_COUNT, nonzero);
+   EXPECT_NE(0, backward);

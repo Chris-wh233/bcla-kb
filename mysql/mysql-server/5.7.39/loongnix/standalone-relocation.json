@@ -1,0 +1,20 @@
+{
+  "status": "PASSED",
+  "test_environment_image": "sha256:642f13658bb9d6d2bb9fb5abbe08cc89eefe52d0b91823eb7582b3f442e9e7fe",
+  "test_environment_role": "Existing verified same-base runtime supplies OS libraries only; MySQL commands exclusively use newly extracted package at /opt/mysql-generic and --no-defaults",
+  "package_sha256": "597066af34d6792ae1dc540a161b6d7c653f858ee31555fede91a7d1c8dbc8a1",
+  "extracted_basedir": "/opt/mysql-generic",
+  "default_configs_disabled": true,
+  "network": "none",
+  "uid": 27,
+  "tests": [
+    "Native relocated mysqld initialize-insecure",
+    "Start server from different prefix and isolated temporary data",
+    "Relocated native mysql/mysqladmin clients",
+    "Basedir and plugin directory follow relocated package",
+    "InnoDB create/insert/select",
+    "CYCLE counter available",
+    "Clean mysqladmin shutdown"
+  ],
+  "output": "5.7.39\t/opt/mysql-generic/\t/tmp/mysql-generic-data/\t/opt/mysql-generic/lib/plugin/\nrelocated-ok\nCYCLE\t99582089\n"
+}

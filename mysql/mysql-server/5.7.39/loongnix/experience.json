@@ -1,0 +1,226 @@
+{
+  "schema_version": 3,
+  "producer": "bcla",
+  "status": "verified",
+  "repository": "https://github.com/mysql/mysql-server",
+  "requested_version": "5.7.39",
+  "resolved_commit": "e081d4dc0f6f9ffc0e430a2417011edafaff7ca2",
+  "provenance": {
+    "task_id": "bcla-00d0795c080a429ea81eaef7970fb0af",
+    "checkpoint_revision": 16,
+    "evidence_origin": "Remote BCLA final accepted files, successful Generic rebuild/packaging/consumer executions and immutable image inspection",
+    "scope": "Native Linux Generic binary distribution and image assembly only"
+  },
+  "kind": "image",
+  "variant": "loongnix",
+  "targets": [
+    "mysql:5.7.39-loongnix23.3"
+  ],
+  "build": [
+    {
+      "cwd": "$WORKSPACE",
+      "command": "docker --host unix:///var/run/docker.sock build -t mysql:5.7.39-loongnix23.3 image-generic",
+      "environment": {
+        "architecture": "loongarch64",
+        "base_image": "lcr.loongnix.cn/loongnix-server/loongnix-server:23.3@sha256:54c61a0ca717f1688fa5a6252a7e36a6e55f429c4d4bf00b4c9a97964b0b8e4e",
+        "libc": "glibc 2.38",
+        "gcc": "12.3.0",
+        "cmake": "3.30.5",
+        "WORKSPACE": "Writable absolute directory inside native helper"
+      },
+      "execution_id": "exec-27adcdb70e594029a06db28f1e137edd"
+    }
+  ],
+  "tests": [
+    {
+      "command": "Fresh named data volume: official entrypoint initialization, canonical/resolved Generic paths, independent TCP/TLS SQL, transactions/UTF8/JSON, timezones, plugin loads, disk temporary tables, dump/restore, UID27, restart persistence/init once and shutdown0",
+      "execution_id": "exec-7428999c82094e28aa3fecfc1c3e19b3",
+      "result": "passed"
+    },
+    {
+      "command": "Installed mysqld SHA equals accepted Generic package; official entrypoint/gosu SHA match, runtime ldd closure complete, no proxy ENV",
+      "execution_id": "exec-7428999c82094e28aa3fecfc1c3e19b3",
+      "result": "passed"
+    },
+    {
+      "command": "docker save and gzip exit0; gzip -t; archive manifest config matches tested immutable image ID",
+      "execution_id": "exec-7bc38d76c6f544c98fbfedd1677d5f6f",
+      "result": "passed"
+    }
+  ],
+  "images": [
+    {
+      "target": "mysql:5.7.39-loongnix23.3",
+      "id": "sha256:54b95db2ad844d43cdc1cb95c077a06eaf2c86c0b06d33b6dff3a332e0baac16",
+      "architecture": "loong64",
+      "dockerfile": "Dockerfile",
+      "source": {
+        "repository": "https://github.com/docker-library/mysql",
+        "commit": "eb9697a801186d440355c55e81512e0441a5a854",
+        "path": "5.7/Dockerfile.oracle",
+        "adaptation": "patches/dockerfile.patch; upstream STANDALONE package ADD and canonical Generic symlink, unchanged official entrypoint"
+      },
+      "runtime_base": {
+        "family": "loongnix",
+        "reference": "lcr.loongnix.cn/loongnix-server/loongnix-server:23.3@sha256:54c61a0ca717f1688fa5a6252a7e36a6e55f429c4d4bf00b4c9a97964b0b8e4e",
+        "distribution": "Loongnix Server",
+        "distribution_version": "23.3",
+        "libc": "glibc 2.38",
+        "image_id": "sha256:109cc84dbd7ff481ff9987b199da5bb5d6d67abf37849660a62ea47943b96b90"
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "recipe": "dependencies/mysql-server-5.7.39",
+      "role": "Native Generic distribution producer"
+    },
+    {
+      "resource": "gosu.json",
+      "role": "Existing verified native static tool"
+    },
+    {
+      "source": "lcr.loongnix.cn/loongnix-server/loongnix-server:23.3@sha256:54c61a0ca717f1688fa5a6252a7e36a6e55f429c4d4bf00b4c9a97964b0b8e4e",
+      "role": "Pinned final runtime base and native system repositories"
+    }
+  ],
+  "applicability": {
+    "required_files": [
+      "Dockerfile",
+      "my.cnf",
+      "docker-entrypoint.sh",
+      "generic-package.json",
+      "gosu.json",
+      "dependencies/mysql-server-5.7.39/experience.json"
+    ],
+    "build_entrypoints": [
+      "docker --host unix:///var/run/docker.sock build -t mysql:5.7.39-loongnix23.3 image-generic"
+    ],
+    "compatible_targets": [
+      "mysql:5.7.39-loongnix23.3"
+    ],
+    "prepared_artifacts": [
+      "mysql-5.7.39-linux-glibc2.38-loongarch64.tar.xz",
+      "Native static gosu1.19"
+    ],
+    "assumptions": [
+      "Native Linux LoongArch64 Docker daemon",
+      "Pinned runtime base and distribution repositories available",
+      "Persist data at /usr/local/mysql/data; compare resolved basedir/plugin paths"
+    ]
+  },
+  "files": [
+    {
+      "path": "Dockerfile",
+      "sha256": "2393e4cb6a6933f752f7dfdc2097c162aa2b9d93884f2d5e8df288d1f43959b4"
+    },
+    {
+      "path": "README.md",
+      "sha256": "2c7ea5c5f82bdda4c133aef98309daa7055e5ba8d3d711c213b0642f041007df"
+    },
+    {
+      "path": "adaptation.md",
+      "sha256": "2509347962ff3b1424de31066e845108e425e058df00824fb8707181de4545a7"
+    },
+    {
+      "path": "dependencies/googletest-1.8.0/README.md",
+      "sha256": "098ae2321ad344daf33f58cdcb286179f6822b9d476d9cdf8905420818800eed"
+    },
+    {
+      "path": "dependencies/googletest-1.8.0/experience.json",
+      "sha256": "244a53460b539aad889c7cc27363abee46dd7a288d805e24c43bd30632377763"
+    },
+    {
+      "path": "dependencies/googletest-1.8.0/source.json",
+      "sha256": "adfc11ac93bb1f3b4e1c558bd92ffeea8f5f5a8f49440ea035ddcef166d90604"
+    },
+    {
+      "path": "dependencies/mysql-server-5.7.39/README.md",
+      "sha256": "9921d672373ce38ed391bfb86a2edfdff022b29476d2073daa57da19684c7fc7"
+    },
+    {
+      "path": "dependencies/mysql-server-5.7.39/adaptation.md",
+      "sha256": "bdc9a8ea85b07d6bea030515c9409c588738fb3a7291fbd3053be20fc8053124"
+    },
+    {
+      "path": "dependencies/mysql-server-5.7.39/build-config.json",
+      "sha256": "2eef59f6997ff6afc11cfa15f596717399c197cd1699184867489014523a81b7"
+    },
+    {
+      "path": "dependencies/mysql-server-5.7.39/build-evidence.json",
+      "sha256": "bbb80751e00c10133e516b205f249cf363f04f68e857c19fb6480dd7ff789def"
+    },
+    {
+      "path": "dependencies/mysql-server-5.7.39/ctest-summary.json",
+      "sha256": "91722c9ce7e3fddbf7f5392b3bbbf357ca87c8f820639778f95fb15c68f7586e"
+    },
+    {
+      "path": "dependencies/mysql-server-5.7.39/experience.json",
+      "sha256": "30d743ff0b225132996f13e8aca2f8b0671ed8db445008f5218bf0f87a8bfff9"
+    },
+    {
+      "path": "dependencies/mysql-server-5.7.39/generic-package.json",
+      "sha256": "af27a30a1987363f402988a6758078cbcb0441cc2b6b73a2d5ccbc946b8745dc"
+    },
+    {
+      "path": "dependencies/mysql-server-5.7.39/patches/loongarch-timer-test.patch",
+      "sha256": "44405bb1994eeda2ebb2b9bece78c7cca23d3abb4ad9283df402da8c95f96f25"
+    },
+    {
+      "path": "dependencies/mysql-server-5.7.39/patches/loongarch-timer.patch",
+      "sha256": "d0a5c1e6dcc3061940f2b678b860cae4491904ef9d52f3dd53a2b8fb6c3d7531"
+    },
+    {
+      "path": "dependencies/mysql-server-5.7.39/patches/loongarch.patch",
+      "sha256": "85277dc2bf082de65601e5a6eaa8bded2f2cfcdc60aa662ffcedc38d9afc34c9"
+    },
+    {
+      "path": "dependencies/mysql-server-5.7.39/source.json",
+      "sha256": "6f24ace41a4c38ecc189d7da1a2a1df09916067433257e7f4576499f8576345e"
+    },
+    {
+      "path": "docker-entrypoint.sh",
+      "sha256": "24388f6fa0c4b9e9f0188e5301632683578c1aff35a5a5d604597db7e45daff7"
+    },
+    {
+      "path": "generic-package.json",
+      "sha256": "af27a30a1987363f402988a6758078cbcb0441cc2b6b73a2d5ccbc946b8745dc"
+    },
+    {
+      "path": "gosu.json",
+      "sha256": "871db5b9271201c4032ece29f6fb0d1823b881b26875eb27701314bd06ab01fd"
+    },
+    {
+      "path": "image-archive.json",
+      "sha256": "7951134e11d3765b6fc8f2d5bf4612a53867f7ac7fe97515224c89dd390372b1"
+    },
+    {
+      "path": "my.cnf",
+      "sha256": "183d2750771466c03962bebeaa7b3c47d427a1449835ae84e87e42f1b443550f"
+    },
+    {
+      "path": "patches/dockerfile.patch",
+      "sha256": "949f67029c222a08e45b4294a66e5a54656ce8af09f1d4894c596e58bc0c4193"
+    },
+    {
+      "path": "runtime-base.json",
+      "sha256": "e3ae54c2190538bcacfa42808ff0179dd540134e88aee5f7df0cf1f2561eaca4"
+    },
+    {
+      "path": "source-provenance.json",
+      "sha256": "f2d068940e82daede9512b35efa6cf6a38a7bd4f3396cdbfaa85cb8000ce4970"
+    },
+    {
+      "path": "standalone-relocation.json",
+      "sha256": "a749795449783f8bec341f7eeea722c7425754ab9410bd10b2bc39bea9915ecb"
+    },
+    {
+      "path": "upstream/Dockerfile.oracle",
+      "sha256": "a185cfa850a7a0467c8c6ff9d6ef39c451b8e291e027a42f3089c3836694d7f5"
+    },
+    {
+      "path": "verification.json",
+      "sha256": "54110f417e436bfddbc851ac12d59f03c812a00e4e94162001c8bbc53c9ca1b9"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "name": "mysql-5.7.39-linux-glibc2.38-loongarch64.tar.xz",
+  "path": "$WORKSPACE/artifacts/generic/mysql-5.7.39-linux-glibc2.38-loongarch64.tar.xz",
+  "bytes": 32045888,
+  "sha256": "597066af34d6792ae1dc540a161b6d7c653f858ee31555fede91a7d1c8dbc8a1",
+  "top_level_directory": "mysql-5.7.39-linux-glibc2.38-loongarch64",
+  "installation_layout": "STANDALONE",
+  "install_prefix": "/usr/local/mysql",
+  "architecture": "loongarch64",
+  "libc": "glibc 2.38",
+  "source_version": "5.7.39",
+  "source_commit": "e081d4dc0f6f9ffc0e430a2417011edafaff7ca2",
+  "format": "Upstream CPack TXZ binary distribution, one version/platform root, relative installation paths",
+  "producer": "Locally built community binary, not an Oracle-published archive",
+  "strip_files": true,
+  "mysqld_sha256": "e7a91e13401154cd0201d631b3dfd257e9f5107ff852d0e5ee93458252e7fd49",
+  "archive_members": 15230,
+  "top_level_entries": [
+    "LICENSE",
+    "README",
+    "README-test",
+    "bin",
+    "docs",
+    "include",
+    "lib",
+    "man",
+    "mysql-test",
+    "share",
+    "support-files"
+  ],
+  "ctest": {
+    "groups": 29,
+    "failed": 0,
+    "existing_disabled_gtests": 5,
+    "full_MTR_run": false
+  }
+}

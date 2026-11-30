@@ -1,0 +1,38 @@
+{
+  "image_id": "sha256:54b95db2ad844d43cdc1cb95c077a06eaf2c86c0b06d33b6dff3a332e0baac16",
+  "architecture": "loong64",
+  "image_bytes": 731055482,
+  "proxy_environment_absent": true,
+  "installation_layout": {
+    "basedir": "/usr/local/mysql-5.7.39-linux-glibc2.38-loongarch64/",
+    "canonical_basedir": "/usr/local/mysql",
+    "resolved_basedir": "/usr/local/mysql-5.7.39-linux-glibc2.38-loongarch64",
+    "datadir": "/usr/local/mysql/data/",
+    "plugin_dir": "/usr/local/mysql-5.7.39-linux-glibc2.38-loongarch64/lib/plugin/"
+  },
+  "canonical_generic_symlink_and_no_rpm_binary_paths": true,
+  "entrypoint_initialization": true,
+  "innodb_transaction_utf8_json": true,
+  "tls_cipher": "ECDHE-RSA-AES128-GCM-SHA256",
+  "independent_tcp_tls_client": true,
+  "cycle_timer": [
+    "CYCLE",
+    "99587064",
+    "1"
+  ],
+  "sleep_0_2_elapsed_seconds": 0.3365165719296783,
+  "timezone_tables": true,
+  "spatial_basic": true,
+  "group_replication_test_prerequisites": "master_info_repository=TABLE; relay_log_info_repository=TABLE; server_id=1",
+  "group_replication_plugin_load": true,
+  "mysqlx_status": "ACTIVE",
+  "innodb_disk_temporary_table": true,
+  "dump_restore": true,
+  "mysqld_matches_native_artifact": true,
+  "entrypoint_and_gosu_identity": true,
+  "runtime_library_closure": true,
+  "pid1_uid": "27",
+  "restart_persistence_and_init_once": true,
+  "no_cycle_unavailable_warning": true,
+  "graceful_shutdown_exit_code": 0
+}

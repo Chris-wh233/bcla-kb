@@ -1,0 +1,20 @@
+{
+  "mysql": {
+    "repository": "https://github.com/mysql/mysql-server",
+    "tag": "mysql-5.7.39",
+    "resolved_commit": "e081d4dc0f6f9ffc0e430a2417011edafaff7ca2",
+    "url": "https://cdn.mysql.com/archives/mysql-5.7/mysql-boost-5.7.39.tar.gz",
+    "sha256": "8206d24cb93c52d900ce67cd50618331a4cc071c0040b3a72bcb4b94fa45468f",
+    "hash_provenance": "Locally calculated accepted HTTPS archive byte identity; not a publisher checksum",
+    "bundled_boost": "1.59.0 headers"
+  },
+  "official_container": {
+    "repository": "https://github.com/docker-library/mysql",
+    "commit": "eb9697a801186d440355c55e81512e0441a5a854",
+    "dockerfile_path": "5.7/Dockerfile.oracle",
+    "dockerfile_sha256": "a185cfa850a7a0467c8c6ff9d6ef39c451b8e291e027a42f3089c3836694d7f5",
+    "entrypoint_path": "5.7/docker-entrypoint.sh",
+    "entrypoint_sha256": "24388f6fa0c4b9e9f0188e5301632683578c1aff35a5a5d604597db7e45daff7"
+  },
+  "accepted_dockerfile_sha256": "2393e4cb6a6933f752f7dfdc2097c162aa2b9d93884f2d5e8df288d1f43959b4"
+}

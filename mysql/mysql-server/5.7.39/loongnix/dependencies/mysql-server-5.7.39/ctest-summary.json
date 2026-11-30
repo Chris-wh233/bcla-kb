@@ -1,0 +1,9 @@
+{
+  "groups": 29,
+  "failed": 0,
+  "elapsed_seconds": 21.98,
+  "existing_disabled_gtests": 5,
+  "full_MTR_run": false,
+  "execution_id": "exec-e0e3e9049c204231b8928ca9660c9d7f",
+  "result": "All configured CTest groups passed on Generic native rebuild"
+}

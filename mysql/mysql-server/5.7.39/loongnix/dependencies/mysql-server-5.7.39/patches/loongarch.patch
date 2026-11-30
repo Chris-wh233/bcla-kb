@@ -1,0 +1,77 @@
+--- a/include/my_rdtsc.h
++++ b/include/my_rdtsc.h
+@@ -132,6 +132,7 @@
+ #define MY_TIMER_ROUTINE_GETSYSTEMTIMEASFILETIME 26
+ #define MY_TIMER_ROUTINE_ASM_SUNPRO_X86_64       27
+ #define MY_TIMER_ROUTINE_ASM_AARCH64             28
++#define MY_TIMER_ROUTINE_ASM_LOONGARCH64         29
+ 
+ #endif
+ 
+--- a/mysys/my_rdtsc.c
++++ b/mysys/my_rdtsc.c
+@@ -188,6 +188,12 @@
+       } result;
+     __asm __volatile__ ("rd %%tick,%1; srlx %1,32,%0" : "=r" (result.splitresult.high), "=r" (result.splitresult.low));
+     return result.wholeresult;
++  }
++#elif defined(__GNUC__) && defined(__loongarch64)
++  {
++    ulonglong result;
++    __asm__ __volatile__ ("rdtime.d %0, $zero" : "=r" (result));
++    return result;
+   }
+ #elif defined(__GNUC__) && defined(__aarch64__)
+   {
+@@ -497,6 +503,8 @@
+   mti->cycles.routine= MY_TIMER_ROUTINE_ASM_GCC_SPARC64;
+ #elif defined(__GNUC__) && defined(__sparc__) && !defined(_LP64)
+   mti->cycles.routine= MY_TIMER_ROUTINE_ASM_GCC_SPARC32;
++#elif defined(__GNUC__) && defined(__loongarch64)
++  mti->cycles.routine= MY_TIMER_ROUTINE_ASM_LOONGARCH64;
+ #elif defined(__GNUC__) && defined(__aarch64__)
+   mti->cycles.routine= MY_TIMER_ROUTINE_ASM_AARCH64;
+ #elif defined(HAVE_SYS_TIMES_H) && defined(HAVE_GETHRTIME)
+--- a/unittest/gunit/mysys_my_rdtsc-t.cc
++++ b/unittest/gunit/mysys_my_rdtsc-t.cc
+@@ -106,6 +106,9 @@
+ TEST_F(RDTimeStampCounter, TestCycle)
+ {
+   ulonglong t1= my_timer_cycles();
++#if defined(__loongarch64)
++  const ulonglong first= t1;
++#endif
+   ulonglong t2;
+   int i;
+   int backward= 0;
+@@ -114,14 +117,23 @@
+   for (i=0 ; i < LOOP_COUNT ; i++)
+   {
+     t2= my_timer_cycles();
++#if defined(__loongarch64)
++    /* The stable counter can return the same value within a tick. */
++    if (t1 > t2)
++#else
+     if (t1 >= t2)
+-      backward++;
+-    if (t2 != 0)
+-      nonzero++;
+-    t1= t2;
+-  }
+-
+-#if defined(__aarch64__)
++#endif
++      backward++;
++    if (t2 != 0)
++      nonzero++;
++    t1= t2;
++  }
++
++#if defined(__loongarch64)
++  EXPECT_EQ(0, backward) << "The stable counter never moves backwards";
++  EXPECT_EQ(LOOP_COUNT, nonzero);
++  EXPECT_GT(t1, first) << "The stable counter makes progress";
++#elif defined(__aarch64__)
+   /* The ARM cycle timer has low resolution */
+   EXPECT_EQ(LOOP_COUNT, nonzero);
+   EXPECT_NE(0, backward);

@@ -1,0 +1,10 @@
+{
+  "final_configuration": "build-config.json",
+  "successful_native_command": "cmake --build build --parallel 48",
+  "native_execution_id": "exec-4a666862b7c341c993ffb6a44da30a7c",
+  "packaging_command": "cpack --config build/CPackConfig.cmake -G TXZ -B \"$PWD/artifacts/generic\" -D CPACK_PACKAGING_INSTALL_PREFIX=/ -D CPACK_INCLUDE_TOPLEVEL_DIRECTORY=ON -D CPACK_STRIP_FILES=ON -D CPACK_THREADS=8",
+  "packaging_execution_id": "exec-e0e3e9049c204231b8928ca9660c9d7f",
+  "ctest_command": "ctest --test-dir build --output-on-failure --parallel 16 --timeout 300 --output-junit \"$PWD/artifacts/generic/ctest-results.xml\"",
+  "ctest_execution_id": "exec-e0e3e9049c204231b8928ca9660c9d7f",
+  "reproduction_note": "README gives a clean-workspace flow using the accepted final source patches and effective configuration. Actual successful execution reused validated native source/toolchain and rebuilt all affected targets. No additional clean build was run during experience generation."
+}

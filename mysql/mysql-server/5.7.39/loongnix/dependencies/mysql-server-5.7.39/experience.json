@@ -1,0 +1,170 @@
+{
+  "schema_version": 3,
+  "producer": "bcla",
+  "status": "verified",
+  "repository": "https://github.com/mysql/mysql-server",
+  "requested_version": "5.7.39",
+  "resolved_commit": "e081d4dc0f6f9ffc0e430a2417011edafaff7ca2",
+  "provenance": {
+    "task_id": "bcla-00d0795c080a429ea81eaef7970fb0af",
+    "checkpoint_revision": 16,
+    "evidence_origin": "Remote BCLA final accepted files, successful Generic rebuild/packaging/consumer executions and immutable image inspection",
+    "scope": "Native Linux Generic binary distribution and image assembly only"
+  },
+  "kind": "dependency",
+  "targets": [
+    "MySQL5.7.39 Linux Generic binary distribution"
+  ],
+  "build": [
+    {
+      "cwd": "$WORKSPACE",
+      "command": "cmake --build build --parallel 48",
+      "environment": {
+        "architecture": "loongarch64",
+        "base_image": "lcr.loongnix.cn/loongnix-server/loongnix-server:23.3@sha256:54c61a0ca717f1688fa5a6252a7e36a6e55f429c4d4bf00b4c9a97964b0b8e4e",
+        "libc": "glibc 2.38",
+        "gcc": "12.3.0",
+        "cmake": "3.30.5",
+        "WORKSPACE": "Writable absolute directory inside native helper"
+      },
+      "execution_id": "exec-4a666862b7c341c993ffb6a44da30a7c"
+    },
+    {
+      "cwd": "$WORKSPACE",
+      "command": "cpack --config build/CPackConfig.cmake -G TXZ -B \"$PWD/artifacts/generic\" -D CPACK_PACKAGING_INSTALL_PREFIX=/ -D CPACK_INCLUDE_TOPLEVEL_DIRECTORY=ON -D CPACK_STRIP_FILES=ON -D CPACK_THREADS=8",
+      "environment": {
+        "architecture": "loongarch64",
+        "base_image": "lcr.loongnix.cn/loongnix-server/loongnix-server:23.3@sha256:54c61a0ca717f1688fa5a6252a7e36a6e55f429c4d4bf00b4c9a97964b0b8e4e",
+        "libc": "glibc 2.38",
+        "gcc": "12.3.0",
+        "cmake": "3.30.5",
+        "WORKSPACE": "Writable absolute directory inside native helper"
+      },
+      "execution_id": "exec-e0e3e9049c204231b8928ca9660c9d7f"
+    }
+  ],
+  "tests": [
+    {
+      "command": "ctest --test-dir build --output-on-failure --parallel 16 --timeout 300 --output-junit \"$PWD/artifacts/generic/ctest-results.xml\"",
+      "execution_id": "exec-e0e3e9049c204231b8928ca9660c9d7f",
+      "result": "passed"
+    },
+    {
+      "command": "Extract accepted Generic package at /opt/mysql-generic; --no-defaults initialize/start isolated database; native SQL/InnoDB, relocated plugin path, CYCLE and clean shutdown",
+      "execution_id": "exec-2e6748b8fe2a410e81d6ad20930effbe",
+      "result": "passed"
+    },
+    {
+      "command": "Final image native payload identity, runtime library closure and real SQL/TLS/backup/restore/restart consumers",
+      "execution_id": "exec-7428999c82094e28aa3fecfc1c3e19b3",
+      "result": "passed"
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "mysql-5.7.39-linux-glibc2.38-loongarch64.tar.xz",
+      "version": "5.7.39",
+      "source": {
+        "repository": "https://github.com/mysql/mysql-server",
+        "tag": "mysql-5.7.39",
+        "resolved_commit": "e081d4dc0f6f9ffc0e430a2417011edafaff7ca2",
+        "url": "https://cdn.mysql.com/archives/mysql-5.7/mysql-boost-5.7.39.tar.gz",
+        "sha256": "8206d24cb93c52d900ce67cd50618331a4cc071c0040b3a72bcb4b94fa45468f",
+        "hash_provenance": "Locally calculated accepted HTTPS archive byte identity; not a publisher checksum",
+        "bundled_boost": "1.59.0 headers"
+      },
+      "sha256": "597066af34d6792ae1dc540a161b6d7c653f858ee31555fede91a7d1c8dbc8a1",
+      "bytes": 32045888,
+      "architecture": "loongarch64",
+      "abi": "ELF64 LoongArch, glibc2.38/OpenSSL1.1; runtime ldd closure, relocated native SQL and final image consumers passed",
+      "consumers": [
+        "mysql:5.7.39-loongnix23.3"
+      ],
+      "installation_layout": "STANDALONE",
+      "top_level_directory": "mysql-5.7.39-linux-glibc2.38-loongarch64",
+      "mysqld_sha256": "e7a91e13401154cd0201d631b3dfd257e9f5107ff852d0e5ee93458252e7fd49"
+    }
+  ],
+  "dependencies": [
+    {
+      "recipe": "../googletest-1.8.0",
+      "role": "Source-built native gunit dependency"
+    },
+    {
+      "source": {
+        "repository": "https://github.com/mysql/mysql-server",
+        "tag": "mysql-5.7.39",
+        "resolved_commit": "e081d4dc0f6f9ffc0e430a2417011edafaff7ca2",
+        "url": "https://cdn.mysql.com/archives/mysql-5.7/mysql-boost-5.7.39.tar.gz",
+        "sha256": "8206d24cb93c52d900ce67cd50618331a4cc071c0040b3a72bcb4b94fa45468f",
+        "hash_provenance": "Locally calculated accepted HTTPS archive byte identity; not a publisher checksum",
+        "bundled_boost": "1.59.0 headers"
+      },
+      "role": "Official source including bundled Boost1.59 headers"
+    },
+    {
+      "source": "Loongnix23.3 native repositories",
+      "role": "GCC12.3.0/CMake3.30.5 and system development libraries, including openssl1.1-devel"
+    }
+  ],
+  "applicability": {
+    "required_files": [
+      "source.json",
+      "build-config.json",
+      "patches/loongarch.patch"
+    ],
+    "build_entrypoints": [
+      "CMake native build and upstream CPack TXZ"
+    ],
+    "compatible_targets": [
+      "mysql:5.7.39-loongnix23.3"
+    ],
+    "assumptions": [
+      "Native LoongArch64 helper on exact23.3 base",
+      "OpenSSL1.1 and declared source/test inputs available",
+      "Generic package uses actualglibc2.38 build baseline"
+    ]
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "9921d672373ce38ed391bfb86a2edfdff022b29476d2073daa57da19684c7fc7"
+    },
+    {
+      "path": "adaptation.md",
+      "sha256": "bdc9a8ea85b07d6bea030515c9409c588738fb3a7291fbd3053be20fc8053124"
+    },
+    {
+      "path": "build-config.json",
+      "sha256": "2eef59f6997ff6afc11cfa15f596717399c197cd1699184867489014523a81b7"
+    },
+    {
+      "path": "build-evidence.json",
+      "sha256": "bbb80751e00c10133e516b205f249cf363f04f68e857c19fb6480dd7ff789def"
+    },
+    {
+      "path": "ctest-summary.json",
+      "sha256": "91722c9ce7e3fddbf7f5392b3bbbf357ca87c8f820639778f95fb15c68f7586e"
+    },
+    {
+      "path": "generic-package.json",
+      "sha256": "af27a30a1987363f402988a6758078cbcb0441cc2b6b73a2d5ccbc946b8745dc"
+    },
+    {
+      "path": "patches/loongarch-timer-test.patch",
+      "sha256": "44405bb1994eeda2ebb2b9bece78c7cca23d3abb4ad9283df402da8c95f96f25"
+    },
+    {
+      "path": "patches/loongarch-timer.patch",
+      "sha256": "d0a5c1e6dcc3061940f2b678b860cae4491904ef9d52f3dd53a2b8fb6c3d7531"
+    },
+    {
+      "path": "patches/loongarch.patch",
+      "sha256": "85277dc2bf082de65601e5a6eaa8bded2f2cfcdc60aa662ffcedc38d9afc34c9"
+    },
+    {
+      "path": "source.json",
+      "sha256": "6f24ace41a4c38ecc189d7da1a2a1df09916067433257e7f4576499f8576345e"
+    }
+  ]
+}

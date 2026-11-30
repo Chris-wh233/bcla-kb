@@ -1,0 +1,10 @@
+{
+  "version": "1.19",
+  "sha256": "02a0431eaa5ca337ee728e0d1c32652484365bcf076b03cb39608e0e107ae383",
+  "architecture": "loongarch64",
+  "abi": "Statically linked native Go executable, validated on Loongnix23.3 with gosu nobody true and nonroot MySQL PID1",
+  "source_image": "sha256:0d1f4915989e3ec4b55a4d81cb0442e63d044be767062b7606cd63baeff6ef79",
+  "source_path": "/usr/sbin/gosu",
+  "provenance": "Existing verified Debian gosu1.19-1+b1 static executable; no MySQL binary from this resource is consumed",
+  "acquisition": "Extract from the locally supplied source image, or recover identical /usr/local/bin/gosu from the accepted final image. No public URL claimed."
+}

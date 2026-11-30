@@ -1,6 +1,16 @@
 {
   "experiences": [
     {
+      "path": "5.7.39/loongnix",
+      "status": "verified",
+      "targets": [
+        "mysql:5.7.39-loongnix23.3"
+      ],
+      "validation": "structure_and_hashes_valid",
+      "variant": "loongnix",
+      "version": "5.7.39"
+    },
+    {
       "path": "8.4.0/debian",
       "status": "verified",
       "targets": [
