@@ -1,0 +1,70 @@
+diff --git a/bindings/java/build.xml b/bindings/java/build.xml
+index c00cfc7..6308ffa 100644
+--- a/bindings/java/build.xml
++++ b/bindings/java/build.xml
+@@ -96,7 +96,7 @@
+       <classpath refid="alljars"/>
+     </available>
+     <javac destdir="${build}/classes"
+-           source="1.4" target="1.4"
++           source="1.7" target="1.7"
+            sourcepath=""
+            debug="true"
+            classpathref="libjars">
+diff --git a/bindings/java/hyperic_jni/jni-build.xml b/bindings/java/hyperic_jni/jni-build.xml
+index d4556c3..45abc09 100644
+--- a/bindings/java/hyperic_jni/jni-build.xml
++++ b/bindings/java/hyperic_jni/jni-build.xml
+@@ -161,7 +161,7 @@
+     <echo message="jni.src=${jni.src}, jni.jdk.os=${jni.jdk.os}, ${sun.arch.data.model}-bit"/>
+ 
+     <javac srcdir="${jni.src.java}" destdir="${build}/classes" debug="true"
+-           source="1.4" target="1.4"
++           source="1.7" target="1.7"
+ 	   includes="org/hyperic/jni/*.java"/>
+ 
+     <taskdef name="libarch" classname="org.hyperic.jni.ArchNameTask">
+@@ -324,6 +324,8 @@
+         <compilerarg value="-O2" if="jni.optim"/>
+         <compilerarg value="-g" if="jni.debug"/>
+         <compilerarg value="-Wall"/>
++        <compilerarg value="-I/usr/include/tirpc"/>
++        <compilerarg value="-fgnu89-inline"/>
+         <compilerarg value="-Werror" if="jni.werror"/>
+         <compilerarg value="${jni.gccm}" if="jni.gccm"/>
+         <defineset>
+@@ -334,6 +336,8 @@
+       </compiler>
+ 
+       <linker name="gcc" if="linux">
++        <linkerarg value="-Wl,--no-undefined"/>
++        <libset libs="tirpc"/>
+         <libset if="jni.libset.libs"
+                 dir="${jni.libset.dir}"
+                 libs="${jni.libset.libs}"/>
+diff --git a/bindings/java/hyperic_jni/src/org/hyperic/jni/ArchNameTask.java b/bindings/java/hyperic_jni/src/org/hyperic/jni/ArchNameTask.java
+index df3e0fa..47fb559 100644
+--- a/bindings/java/hyperic_jni/src/org/hyperic/jni/ArchNameTask.java
++++ b/bindings/java/hyperic_jni/src/org/hyperic/jni/ArchNameTask.java
+@@ -75,7 +75,7 @@ public class ArchNameTask extends Task {
+         if (ArchName.is64()) {
+             getProject().setProperty("jni.arch64", "true");
+             if (ArchLoader.IS_LINUX) {
+-                if (!osArch.equals("ia64")) {
++                if (!osArch.equals("ia64") && !osArch.startsWith("loongarch")) {
+                     getProject().setProperty("jni.gccm", "-m64");
+                 }
+             }
+diff --git a/src/os/linux/linux_sigar.c b/src/os/linux/linux_sigar.c
+index 0a44623..42a52fb 100644
+--- a/src/os/linux/linux_sigar.c
++++ b/src/os/linux/linux_sigar.c
+@@ -21,6 +21,7 @@
+ #include <errno.h>
+ #include <sys/param.h>
+ #include <sys/stat.h>
++#include <sys/sysmacros.h>
+ #include <sys/times.h>
+ #include <sys/utsname.h>
+ 
+

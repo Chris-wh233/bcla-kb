@@ -1,0 +1,655 @@
+diff --git a/Makefile b/Makefile
+index 4bb7ccc..553bc70 100644
+--- a/Makefile
++++ b/Makefile
+@@ -56,7 +56,7 @@ gms: sources deps
+ 		-DWITH_PROTOBUF:STRING=bundled     \
+ 		-DINSTALL_LAYOUT=STANDALONE        \
+ 		-DMYSQL_MAINTAINER_MODE=0          \
+-		-DWITH_SSL=openssl                 \
++		-DWITH_SSL=system                 \
+ 		-DWITH_ZLIB=bundled                \
+ 		-DWITH_MYISAM_STORAGE_ENGINE=1     \
+ 		-DWITH_INNOBASE_STORAGE_ENGINE=1   \
+
+diff --git a/build/polardbx-engine/extra/IS/dependency/easy/src/include/easy_atomic.h b/build/polardbx-engine/extra/IS/dependency/easy/src/include/easy_atomic.h
+index 8c4bdea4..4987c133 100644
+--- a/build/polardbx-engine/extra/IS/dependency/easy/src/include/easy_atomic.h
++++ b/build/polardbx-engine/extra/IS/dependency/easy/src/include/easy_atomic.h
+@@ -22,7 +22,7 @@ static __inline__ void easy_atomic32_add(easy_atomic32_t *v, int i)
+     __asm__ __volatile__(
+         EASY_SMP_LOCK "addl %1,%0"
+         : "=m" ((*v)) : "r" (i), "m" ((*v)));
+-#elif defined __aarch64__
++#elif defined __aarch64__ || defined __loongarch__
+     __sync_fetch_and_add(v, i);
+ #endif
+ }
+@@ -34,7 +34,7 @@ static __inline__ int32_t easy_atomic32_add_return(easy_atomic32_t *value, int32
+         EASY_SMP_LOCK "xaddl %0, %1"
+         :"+r" (diff), "+m" (*value) : : "memory");
+     return diff + old;
+-#elif defined __aarch64__
++#elif defined __aarch64__ || defined __loongarch__
+     return __sync_add_and_fetch(value, diff); 
+ #endif
+ }
+@@ -42,7 +42,7 @@ static __inline__ void easy_atomic32_inc(easy_atomic32_t *v)
+ {
+ #if defined __x86_64__
+     __asm__ __volatile__(EASY_SMP_LOCK "incl %0" : "=m" (*v) :"m" (*v));
+-#elif defined __aarch64__
++#elif defined __aarch64__ || defined __loongarch__
+     __sync_fetch_and_add(v, 1);
+ #endif
+ }
+@@ -50,7 +50,7 @@ static __inline__ void easy_atomic32_dec(easy_atomic32_t *v)
+ {
+ #if defined __x86_64__
+     __asm__ __volatile__(EASY_SMP_LOCK "decl %0" : "=m" (*v) :"m" (*v));
+-#elif defined __aarch64__
++#elif defined __aarch64__ || defined __loongarch__
+     __sync_fetch_and_sub(v, 1);
+ #endif
+ }
+@@ -64,7 +64,7 @@ static __inline__ void easy_atomic_add(easy_atomic_t *v, int64_t i)
+     __asm__ __volatile__(
+         EASY_SMP_LOCK "addq %1,%0"
+         : "=m" ((*v)) : "r" (i), "m" ((*v)));
+-#elif defined __aarch64__
++#elif defined __aarch64__ || defined __loongarch__
+     __sync_fetch_and_add(v, i);
+ #endif
+ }
+@@ -77,7 +77,7 @@ static __inline__ int64_t easy_atomic_add_return(easy_atomic_t *value, int64_t i
+         :"=r"(i)
+         :"m"(*value), "0"(i));
+     return i + __i;
+-#elif defined __aarch64__
++#elif defined __aarch64__ || defined __loongarch__
+     return __sync_add_and_fetch(value, i) ;  //arm
+ #endif
+ }
+@@ -89,7 +89,7 @@ static __inline__ int64_t easy_atomic_cmp_set(easy_atomic_t *lock, int64_t old,
+         EASY_SMP_LOCK "cmpxchgq %3, %1; sete %0"
+         : "=a" (res) : "m" (*lock), "a" (old), "r" (set) : "cc", "memory");
+     return res;
+-#elif defined __aarch64__
++#elif defined __aarch64__ || defined __loongarch__
+     return __sync_bool_compare_and_swap(lock, old, set);  //arm
+ #endif
+ }
+@@ -97,7 +97,7 @@ static __inline__ void easy_atomic_inc(easy_atomic_t *v)
+ {
+ #if defined __x86_64__
+     __asm__ __volatile__(EASY_SMP_LOCK "incq %0" : "=m" (*v) :"m" (*v));
+-#elif defined __aarch64__
++#elif defined __aarch64__ || defined __loongarch__
+     __sync_fetch_and_add(v, 1);
+ #endif
+ }
+@@ -105,7 +105,7 @@ static __inline__ void easy_atomic_dec(easy_atomic_t *v)
+ {
+ #if defined __x86_64__
+     __asm__ __volatile__(EASY_SMP_LOCK "decq %0" : "=m" (*v) :"m" (*v));
+-#elif defined __aarch64__
++#elif defined __aarch64__ || defined __loongarch__
+     __sync_fetch_and_sub(v, 1);
+ #endif
+ }
+@@ -123,7 +123,7 @@ static __inline__ int32_t easy_atomic_cmp_set(easy_atomic_t *lock, int32_t old,
+         EASY_SMP_LOCK "cmpxchgl %3, %1; sete %0"
+         : "=a" (res) : "m" (*lock), "a" (old), "r" (set) : "cc", "memory");
+     return res;
+-#elif defined __aarch64__
++#elif defined __aarch64__ || defined __loongarch__
+     return __sync_bool_compare_and_swap(lock, old, set);
+ #endif
+ }
+@@ -133,12 +133,16 @@ static __inline__ int32_t easy_atomic_cmp_set(easy_atomic_t *lock, int32_t old,
+ #define easy_unlock(lock)   {__asm__ ("" ::: "memory"); *(lock) = 0;}
+ #elif defined __aarch64__
+ #define easy_unlock(lock)   {__asm__ __volatile ("dsb sy" ::: "memory"); *(lock) = 0;}
++#elif defined __loongarch__
++#define easy_unlock(lock)   {__sync_synchronize(); *(lock) = 0;}
+ #endif
+ 
+ #if defined __x86_64__
+ #define easy_mfence() {__asm__ __volatile ("mfence" ::: "memory");}
+ #elif defined __aarch64__
+ #define easy_mfence() {__asm__ __volatile ("dsb sy" ::: "memory");}  //for ARM
++#elif defined __loongarch__
++#define easy_mfence() {__sync_synchronize();}
+ #endif
+ 
+ #ifndef EASY_SPIN_USE_SYS
+@@ -163,6 +167,8 @@ static __inline__ void easy_spin_lock(easy_spin_t *lock)
+                 __asm__ (".byte 0xf3, 0x90");
+ #elif defined __aarch64__
+                 __asm__ ("dsb ish" ::: "memory");
++#elif defined __loongarch__
++                __asm__ ("nop");
+ #endif
+             }
+ 
+@@ -236,6 +242,8 @@ static __inline__ int easy_spinrwlock_rdlock(easy_spinrwlock_t *lock)
+                 asm("pause");
+ #elif defined __aarch64__
+                 asm("dsb ish" ::: "memory");
++#elif defined __loongarch__
++                asm("nop");
+ #endif
+                 loop <<= 1;
+             } while (loop < 1024);
+@@ -274,6 +282,8 @@ static __inline__ int easy_spinrwlock_wrlock(easy_spinrwlock_t *lock)
+                 asm("pause");
+ #elif defined __aarch64__
+                 asm("dsb ish" ::: "memory");
++#elif defined __loongarch__
++                asm("nop");
+ #endif
+                 loop <<= 1;
+             } while (loop < 1024);
+diff --git a/build/polardbx-engine/extra/IS/dependency/easy/src/io/ev.c b/build/polardbx-engine/extra/IS/dependency/easy/src/io/ev.c
+index e74d5add..28b5e4ad 100644
+--- a/build/polardbx-engine/extra/IS/dependency/easy/src/io/ev.c
++++ b/build/polardbx-engine/extra/IS/dependency/easy/src/io/ev.c
+@@ -167,7 +167,7 @@
+ 
+ #endif
+ 
+-#if defined __aarch64__
++#if defined __aarch64__ || defined __loongarch__
+ #include <sys/eventfd.h>
+ #endif
+ #include <math.h>
+@@ -516,6 +516,8 @@ EV_CPP(extern "C" {
+ #define ev_mb() __asm__ __volatile ("mfence" ::: "memory")
+ #elif defined __aarch64__
+ #define ev_mb() __asm__ __volatile ("dsb sy" ::: "memory")
++#elif defined __loongarch__
++#define ev_mb() __sync_synchronize()
+ #endif
+ 
+ #if EV_USE_REALTIME
+@@ -1272,16 +1274,17 @@ EV_CPP(extern "C" {
+     {
+         if (!ev_is_active (&pipe_w)) {
+ # if EV_USE_EVENTFD
++            evfd = -1;
+ #if defined __x86_64__
+             evfd = syscall(__NR_eventfd2, 0, EFD_NONBLOCK | EFD_CLOEXEC);
+-#elif defined __aarch64__
++#elif defined __aarch64__ || defined __loongarch__
+             evfd = eventfd(0, EFD_NONBLOCK | EFD_CLOEXEC);
+ #endif
+ 
+             if (evfd < 0 && errno == EINVAL)
+ #if defined __x86_64__
+                 evfd = syscall(__NR_eventfd, 0, 0);
+-#elif defined __aarch64__
++#elif defined __aarch64__ || defined __loongarch__
+                 evfd = eventfd(0,0);
+ #endif
+ 
+diff --git a/build/polardbx-engine/extra/icu/icu-release-69-1/source/i18n/double-conversion-utils.h b/build/polardbx-engine/extra/icu/icu-release-69-1/source/i18n/double-conversion-utils.h
+index c9374636..a948a4dd 100644
+--- a/build/polardbx-engine/extra/icu/icu-release-69-1/source/i18n/double-conversion-utils.h
++++ b/build/polardbx-engine/extra/icu/icu-release-69-1/source/i18n/double-conversion-utils.h
+@@ -125,7 +125,7 @@ int main(int argc, char** argv) {
+     defined(__SH4__) || defined(__alpha__) || \
+     defined(_MIPS_ARCH_MIPS32R2) || defined(__ARMEB__) ||\
+     defined(__AARCH64EL__) || defined(__aarch64__) || defined(__AARCH64EB__) || \
+-    defined(__riscv) || defined(__e2k__) || \
++    defined(__riscv) || defined(__e2k__) || defined(__loongarch__) || \
+     defined(__or1k__) || defined(__arc__) || \
+     defined(__microblaze__) || defined(__XTENSA__) || \
+     defined(__EMSCRIPTEN__) || defined(__wasm32__)
+diff --git a/build/polardbx-engine/plugin/polarx_rpc/utility/backoff.h b/build/polardbx-engine/plugin/polarx_rpc/utility/backoff.h
+index 7f331e7a..eb7cf923 100644
+--- a/build/polardbx-engine/plugin/polarx_rpc/utility/backoff.h
++++ b/build/polardbx-engine/plugin/polarx_rpc/utility/backoff.h
+@@ -32,6 +32,8 @@ class Cbackoff final {
+     YieldProcessor();
+ #elif IS_X64
+     ::_mm_pause();
++#elif defined(__loongarch__)
++    asm volatile("nop");
+ #else
+     asm volatile("yield");
+ #endif
+diff --git a/build/polardbx-engine/sql/lizard_rpl_binlog_sender.h b/build/polardbx-engine/sql/lizard_rpl_binlog_sender.h
+index eb2b12e1..c7547200 100644
+--- a/build/polardbx-engine/sql/lizard_rpl_binlog_sender.h
++++ b/build/polardbx-engine/sql/lizard_rpl_binlog_sender.h
+@@ -34,6 +34,7 @@ this program; if not, write to the Free Software Foundation, Inc.,
+ #ifndef DEFINED_LIZARD_RPL_BINLOG_SENDER
+ #define DEFINED_LIZARD_RPL_BINLOG_SENDER
+ 
++#include <array>
+ #include <vector>
+ 
+ #include "libbinlogevents/include/binlog_event.h"
+diff --git a/build/polardbx-engine/storage/ndb/include/portlib/mt-asm.h b/build/polardbx-engine/storage/ndb/include/portlib/mt-asm.h
+index 418b8d9c..a9e5d4b1 100644
+--- a/build/polardbx-engine/storage/ndb/include/portlib/mt-asm.h
++++ b/build/polardbx-engine/storage/ndb/include/portlib/mt-asm.h
+@@ -157,6 +157,17 @@ xcng(volatile unsigned * addr, int val)
+ 
+ #define cpu_pause()  __asm__ __volatile__ ("yield")
+ 
++#elif defined(__loongarch__)
++#include <atomic>
++#define NDB_HAVE_MB
++#define NDB_HAVE_RMB
++#define NDB_HAVE_WMB
++#define NDB_HAVE_CPU_PAUSE
++#define mb() std::atomic_thread_fence(std::memory_order_seq_cst)
++#define rmb() std::atomic_thread_fence(std::memory_order_seq_cst)
++#define wmb() std::atomic_thread_fence(std::memory_order_seq_cst)
++#define cpu_pause() __asm__ __volatile__("nop")
++
+ #else
+ #define NDB_NO_ASM "Unsupported architecture (gcc)"
+ #endif
+
+diff --git a/build/polardbx-sql/polardbx-net/pom.xml b/build/polardbx-sql/polardbx-net/pom.xml
+index b6d38f30..b2784ddd 100644
+--- a/build/polardbx-sql/polardbx-net/pom.xml
++++ b/build/polardbx-sql/polardbx-net/pom.xml
+@@ -36,10 +36,32 @@
+             <artifactId>grpc-stub</artifactId>
+             <version>${grpc.version}</version>
+         </dependency>
++        <dependency>
++            <groupId>io.grpc</groupId>
++            <artifactId>grpc-api</artifactId>
++            <version>${grpc.version}</version>
++        </dependency>
++        <dependency>
++            <groupId>io.grpc</groupId>
++            <artifactId>grpc-core</artifactId>
++            <version>${grpc.version}</version>
++            <exclusions>
++                <exclusion>
++                    <groupId>io.grpc</groupId>
++                    <artifactId>grpc-api</artifactId>
++                </exclusion>
++            </exclusions>
++        </dependency>
+         <dependency>
+             <groupId>io.grpc</groupId>
+             <artifactId>grpc-netty-shaded</artifactId>
+             <version>${grpc.version}</version>
++            <exclusions>
++                <exclusion>
++                    <groupId>io.grpc</groupId>
++                    <artifactId>grpc-core</artifactId>
++                </exclusion>
++            </exclusions>
+         </dependency>
+         <dependency>
+             <groupId>javax.servlet</groupId>
+diff --git a/build/polardbx-sql/polardbx-orc/pom.xml b/build/polardbx-sql/polardbx-orc/pom.xml
+index da6b9f88..b4dec240 100644
+--- a/build/polardbx-sql/polardbx-orc/pom.xml
++++ b/build/polardbx-sql/polardbx-orc/pom.xml
+@@ -378,7 +378,7 @@
+               <goal>run</goal>
+             </goals>
+             <configuration>
+-              <protocArtifact>${protoc.artifact}</protocArtifact>
++              <protocCommand>/opt/protobuf-3.17.3/bin/protoc</protocCommand>
+               <protocVersion>3.17.3</protocVersion>
+               <addSources>none</addSources>
+               <includeDirectories>
+diff --git a/build/polardbx-sql/polardbx-server/src/main/assembly/dev.xml b/build/polardbx-sql/polardbx-server/src/main/assembly/dev.xml
+index 9b6aa870..6558d900 100644
+--- a/build/polardbx-sql/polardbx-server/src/main/assembly/dev.xml
++++ b/build/polardbx-sql/polardbx-server/src/main/assembly/dev.xml
+@@ -1,69 +1,70 @@
+-<assembly xmlns="http://maven.apache.org/plugins/maven-assembly-plugin/assembly/1.1.0"
+-          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+-          xsi:schemaLocation="http://maven.apache.org/plugins/maven-assembly-plugin/assembly/1.1.0 http://maven.apache.org/xsd/assembly-1.1.0.xsd">
+-    <id>dist</id>
+-    <formats>
+-        <format>dir</format>
+-    </formats>
+-    <includeBaseDirectory>false</includeBaseDirectory>
+-    <fileSets>
+-        <fileSet>
+-            <directory>.</directory>
+-            <outputDirectory>/</outputDirectory>
+-            <includes>
+-                <include>README*</include>
+-            </includes>
+-        </fileSet>
+-        <fileSet>
+-            <directory>./src/main/bin</directory>
+-            <outputDirectory>bin</outputDirectory>
+-            <includes>
+-                <include>**/*</include>
+-            </includes>
+-            <fileMode>0755</fileMode>
+-        </fileSet>
+-        <fileSet>
+-            <directory>./src/main/conf</directory>
+-            <outputDirectory>/conf</outputDirectory>
+-            <includes>
+-                <include>**/*</include>
+-            </includes>
+-        </fileSet>
+-        <fileSet>
+-            <directory>./src/main/resources</directory>
+-            <outputDirectory>/conf</outputDirectory>
+-            <includes>
+-                <include>**/*</include>
+-            </includes>
+-            <excludes>
+-                <exclude>**/META-INF/**</exclude>
+-                <exclude>**/server.properties</exclude>
+-                <exclude>**/logback.xml</exclude>
+-                <exclude>native/**</exclude>
+-            </excludes>
+-        </fileSet>
+-        <fileSet>
+-            <directory>./src/main/native</directory>
+-            <outputDirectory>lib/native</outputDirectory>
+-            <includes>
+-                <include>**/libsigar-amd64-linux.so</include>
+-                <include>**/libsigar-aarch64-linux.so</include>
+-            </includes>
+-        </fileSet>
+-        <fileSet>
+-            <directory>target</directory>
+-            <outputDirectory>logs</outputDirectory>
+-            <excludes>
+-                <exclude>**/*</exclude>
+-            </excludes>
+-        </fileSet>
+-    </fileSets>
+-    <dependencySets>
+-        <dependencySet>
+-            <outputDirectory>lib</outputDirectory>
+-            <excludes>
+-                <exclude>junit:junit</exclude>
+-            </excludes>
+-        </dependencySet>
+-    </dependencySets>
+-</assembly>
++<assembly xmlns="http://maven.apache.org/plugins/maven-assembly-plugin/assembly/1.1.0"
++          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
++          xsi:schemaLocation="http://maven.apache.org/plugins/maven-assembly-plugin/assembly/1.1.0 http://maven.apache.org/xsd/assembly-1.1.0.xsd">
++    <id>dist</id>
++    <formats>
++        <format>dir</format>
++    </formats>
++    <includeBaseDirectory>false</includeBaseDirectory>
++    <fileSets>
++        <fileSet>
++            <directory>.</directory>
++            <outputDirectory>/</outputDirectory>
++            <includes>
++                <include>README*</include>
++            </includes>
++        </fileSet>
++        <fileSet>
++            <directory>./src/main/bin</directory>
++            <outputDirectory>bin</outputDirectory>
++            <includes>
++                <include>**/*</include>
++            </includes>
++            <fileMode>0755</fileMode>
++        </fileSet>
++        <fileSet>
++            <directory>./src/main/conf</directory>
++            <outputDirectory>/conf</outputDirectory>
++            <includes>
++                <include>**/*</include>
++            </includes>
++        </fileSet>
++        <fileSet>
++            <directory>./src/main/resources</directory>
++            <outputDirectory>/conf</outputDirectory>
++            <includes>
++                <include>**/*</include>
++            </includes>
++            <excludes>
++                <exclude>**/META-INF/**</exclude>
++                <exclude>**/server.properties</exclude>
++                <exclude>**/logback.xml</exclude>
++                <exclude>native/**</exclude>
++            </excludes>
++        </fileSet>
++        <fileSet>
++            <directory>./src/main/native</directory>
++            <outputDirectory>lib/native</outputDirectory>
++            <includes>
++                <include>**/libsigar-amd64-linux.so</include>
++                <include>**/libsigar-aarch64-linux.so</include>
++                <include>**/libsigar-loongarch64-linux.so</include>
++            </includes>
++        </fileSet>
++        <fileSet>
++            <directory>target</directory>
++            <outputDirectory>logs</outputDirectory>
++            <excludes>
++                <exclude>**/*</exclude>
++            </excludes>
++        </fileSet>
++    </fileSets>
++    <dependencySets>
++        <dependencySet>
++            <outputDirectory>lib</outputDirectory>
++            <excludes>
++                <exclude>junit:junit</exclude>
++            </excludes>
++        </dependencySet>
++    </dependencySets>
++</assembly>
+diff --git a/build/polardbx-sql/polardbx-server/src/main/assembly/release.xml b/build/polardbx-sql/polardbx-server/src/main/assembly/release.xml
+index 74e808a2..409c8311 100644
+--- a/build/polardbx-sql/polardbx-server/src/main/assembly/release.xml
++++ b/build/polardbx-sql/polardbx-server/src/main/assembly/release.xml
+@@ -1,69 +1,70 @@
+-<assembly xmlns="http://maven.apache.org/plugins/maven-assembly-plugin/assembly/1.1.0"
+-          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+-          xsi:schemaLocation="http://maven.apache.org/plugins/maven-assembly-plugin/assembly/1.1.0 http://maven.apache.org/xsd/assembly-1.1.0.xsd">
+-    <id>dist</id>
+-    <formats>
+-        <format>tar.gz</format>
+-    </formats>
+-    <includeBaseDirectory>false</includeBaseDirectory>
+-    <fileSets>
+-        <fileSet>
+-            <directory>.</directory>
+-            <outputDirectory>/</outputDirectory>
+-            <includes>
+-                <include>README*</include>
+-            </includes>
+-        </fileSet>
+-        <fileSet>
+-            <directory>./src/main/bin</directory>
+-            <outputDirectory>bin</outputDirectory>
+-            <includes>
+-                <include>**/*</include>
+-            </includes>
+-            <fileMode>0755</fileMode>
+-        </fileSet>
+-        <fileSet>
+-            <directory>./src/main/conf</directory>
+-            <outputDirectory>/conf</outputDirectory>
+-            <includes>
+-                <include>**/*</include>
+-            </includes>
+-        </fileSet>
+-        <fileSet>
+-            <directory>./src/main/resources</directory>
+-            <outputDirectory>/conf</outputDirectory>
+-            <includes>
+-                <include>**/*</include>
+-            </includes>
+-            <excludes>
+-                <exclude>**/META-INF/**</exclude>
+-                <exclude>**/server.properties</exclude>
+-                <exclude>**/logback.xml</exclude>
+-                <exclude>native/**</exclude>
+-            </excludes>
+-        </fileSet>
+-        <fileSet>
+-            <directory>./src/main/native</directory>
+-            <outputDirectory>lib/native</outputDirectory>
+-            <includes>
+-                <include>**/libsigar-amd64-linux.so</include>
+-                <include>**/libsigar-aarch64-linux.so</include>
+-            </includes>
+-        </fileSet>
+-        <fileSet>
+-            <directory>target</directory>
+-            <outputDirectory>logs</outputDirectory>
+-            <excludes>
+-                <exclude>**/*</exclude>
+-            </excludes>
+-        </fileSet>
+-    </fileSets>
+-    <dependencySets>
+-        <dependencySet>
+-            <outputDirectory>lib</outputDirectory>
+-            <excludes>
+-                <exclude>junit:junit</exclude>
+-            </excludes>
+-        </dependencySet>
+-    </dependencySets>
+-</assembly>
++<assembly xmlns="http://maven.apache.org/plugins/maven-assembly-plugin/assembly/1.1.0"
++          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
++          xsi:schemaLocation="http://maven.apache.org/plugins/maven-assembly-plugin/assembly/1.1.0 http://maven.apache.org/xsd/assembly-1.1.0.xsd">
++    <id>dist</id>
++    <formats>
++        <format>tar.gz</format>
++    </formats>
++    <includeBaseDirectory>false</includeBaseDirectory>
++    <fileSets>
++        <fileSet>
++            <directory>.</directory>
++            <outputDirectory>/</outputDirectory>
++            <includes>
++                <include>README*</include>
++            </includes>
++        </fileSet>
++        <fileSet>
++            <directory>./src/main/bin</directory>
++            <outputDirectory>bin</outputDirectory>
++            <includes>
++                <include>**/*</include>
++            </includes>
++            <fileMode>0755</fileMode>
++        </fileSet>
++        <fileSet>
++            <directory>./src/main/conf</directory>
++            <outputDirectory>/conf</outputDirectory>
++            <includes>
++                <include>**/*</include>
++            </includes>
++        </fileSet>
++        <fileSet>
++            <directory>./src/main/resources</directory>
++            <outputDirectory>/conf</outputDirectory>
++            <includes>
++                <include>**/*</include>
++            </includes>
++            <excludes>
++                <exclude>**/META-INF/**</exclude>
++                <exclude>**/server.properties</exclude>
++                <exclude>**/logback.xml</exclude>
++                <exclude>native/**</exclude>
++            </excludes>
++        </fileSet>
++        <fileSet>
++            <directory>./src/main/native</directory>
++            <outputDirectory>lib/native</outputDirectory>
++            <includes>
++                <include>**/libsigar-amd64-linux.so</include>
++                <include>**/libsigar-aarch64-linux.so</include>
++                <include>**/libsigar-loongarch64-linux.so</include>
++            </includes>
++        </fileSet>
++        <fileSet>
++            <directory>target</directory>
++            <outputDirectory>logs</outputDirectory>
++            <excludes>
++                <exclude>**/*</exclude>
++            </excludes>
++        </fileSet>
++    </fileSets>
++    <dependencySets>
++        <dependencySet>
++            <outputDirectory>lib</outputDirectory>
++            <excludes>
++                <exclude>junit:junit</exclude>
++            </excludes>
++        </dependencySet>
++    </dependencySets>
++</assembly>
+diff --git a/build/polardbx-sql/pom.xml b/build/polardbx-sql/pom.xml
+index 187c8a2b..41903163 100644
+--- a/build/polardbx-sql/pom.xml
++++ b/build/polardbx-sql/pom.xml
+@@ -34,6 +34,18 @@
+ 
+ 
+     <repositories>
++        <repository>
++            <id>loongarch-maven</id>
++            <url>https://maven.loongnix.cn/loongarch/maven</url>
++            <releases><enabled>true</enabled></releases>
++            <snapshots><enabled>false</enabled></snapshots>
++        </repository>
++        <repository>
++            <id>central</id>
++            <url>https://repo.maven.apache.org/maven2/</url>
++            <releases><enabled>true</enabled></releases>
++            <snapshots><enabled>false</enabled></snapshots>
++        </repository>
+         <repository>
+             <id>java.net</id>
+             <url>https://download.java.net/maven/2/</url>
+
+diff --git a/build/polardbx-cdc/polardbx-cdc-common/pom.xml b/build/polardbx-cdc/polardbx-cdc-common/pom.xml
+index 919968c..8e31e9c 100644
+--- a/build/polardbx-cdc/polardbx-cdc-common/pom.xml
++++ b/build/polardbx-cdc/polardbx-cdc-common/pom.xml
+@@ -74,13 +74,6 @@
+                 <filtering>true</filtering>
+             </resource>
+         </resources>
+-        <extensions>
+-            <extension>
+-                <groupId>kr.motd.maven</groupId>
+-                <artifactId>os-maven-plugin</artifactId>
+-                <version>1.6.2</version>
+-            </extension>
+-        </extensions>
+         <plugins>
+             <plugin>
+                 <groupId>org.apache.maven.plugins</groupId>
+diff --git a/build/polardbx-cdc/pom.xml b/build/polardbx-cdc/pom.xml
+index bc3801b..a6d0e1e 100644
+--- a/build/polardbx-cdc/pom.xml
++++ b/build/polardbx-cdc/pom.xml
+@@ -8,6 +8,15 @@
+     <version>5.4.19-SNAPSHOT</version>
+     <packaging>pom</packaging>
+ 
++    <repositories>
++        <repository>
++            <id>loongarch-maven</id>
++            <url>https://maven.loongnix.cn/loongarch/maven</url>
++            <releases><enabled>true</enabled></releases>
++            <snapshots><enabled>false</enabled></snapshots>
++        </repository>
++    </repositories>
++
+     <modules>
+         <module>polardbx-cdc-common</module>
+         <module>polardbx-cdc-dumper</module>

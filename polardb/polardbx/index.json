@@ -1,0 +1,16 @@
+{
+  "experiences": [
+    {
+      "path": "v2.4.0_5.4.19/loongnix-server",
+      "status": "verified",
+      "targets": [
+        "all-in-one"
+      ],
+      "validation": "structure_and_hashes_valid",
+      "variant": "loongnix-server",
+      "version": "v2.4.0_5.4.19"
+    }
+  ],
+  "repository": "https://github.com/polardb/polardbx",
+  "schema_version": 3
+}

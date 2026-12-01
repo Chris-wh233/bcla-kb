@@ -1,0 +1,8 @@
+Upstream source: https://github.com/protocolbuffers/protobuf/releases/download/v3.17.3/protobuf-cpp-3.17.3.tar.gz
+Source SHA256: 51cec99f108b83422b7af1170afd7aeb2dd77d2bcbb7b6bad1f92509e9ccf8cb
+Generator: /opt/protobuf-3.17.3/bin/protoc
+automake-1.16.5-4.lns23.noarch
+b77f1c2590a134d80400c4a93ef4fe634686a2b6b91b7bb2c607dcbf92cbedff  /home/chris/.local/share/bcla/tasks/bcla-af4a3bde9125440a8bf98b4192840765/workspace/evidence/protobuf-3.17.3/config.guess
+d610c87d79f710594108811421be52ecda60cfd2e2c8b82c94665d9d38858e6d  /home/chris/.local/share/bcla/tasks/bcla-af4a3bde9125440a8bf98b4192840765/workspace/evidence/protobuf-3.17.3/config.sub
+534e7ff688d135421093c87ef44c314b1355e1c2882777b91f4790e449765d1b  /opt/protobuf-3.17.3/bin/protoc
+51cec99f108b83422b7af1170afd7aeb2dd77d2bcbb7b6bad1f92509e9ccf8cb  /tmp/protobuf-source/protobuf-cpp-3.17.3.tar.gz

@@ -39,6 +39,10 @@
     {
       "path": "nginx/docker-nginx",
       "repository": "https://github.com/nginx/docker-nginx"
+    },
+    {
+      "path": "polardb/polardbx",
+      "repository": "https://github.com/polardb/polardbx"
     }
   ],
   "schema_version": 3
