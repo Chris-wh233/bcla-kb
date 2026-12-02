@@ -61,6 +61,10 @@
       "repository": "https://github.com/mysql/mysql-server"
     },
     {
+      "path": "ncabatoff/process-exporter",
+      "repository": "https://github.com/ncabatoff/process-exporter"
+    },
+    {
       "path": "nginx/docker-nginx",
       "repository": "https://github.com/nginx/docker-nginx"
     },

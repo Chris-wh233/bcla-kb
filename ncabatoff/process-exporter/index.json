@@ -1,0 +1,18 @@
+{
+  "experiences": [
+    {
+      "kind": "image",
+      "path": "v0.8.7/images/scratch",
+      "route": "Preserve the upstream multi-stage Dockerfile and compile the LoongArch64 executable in its Go builder stage; copy it to the scratch final stage.",
+      "status": "verified",
+      "targets": [
+        "lcr.loongnix.cn/ncabatoff/process-exporter:v0.8.7"
+      ],
+      "validation": "structure_and_hashes_valid",
+      "variant": "scratch",
+      "version": "v0.8.7"
+    }
+  ],
+  "repository": "https://github.com/ncabatoff/process-exporter",
+  "schema_version": 4
+}

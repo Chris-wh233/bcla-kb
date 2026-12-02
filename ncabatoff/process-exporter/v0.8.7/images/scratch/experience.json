@@ -1,0 +1,123 @@
+{
+  "schema_version": 4,
+  "producer": "bcla",
+  "kind": "image",
+  "status": "verified",
+  "repository": "https://github.com/ncabatoff/process-exporter",
+  "requested_version": "v0.8.7",
+  "resolved_commit": "e52ab0a1c03d6baf8ed60154c254ecc0008549f3",
+  "targets": [
+    "lcr.loongnix.cn/ncabatoff/process-exporter:v0.8.7"
+  ],
+  "variant": "scratch",
+  "route": "Preserve the upstream multi-stage Dockerfile and compile the LoongArch64 executable in its Go builder stage; copy it to the scratch final stage.",
+  "build": [
+    {
+      "cwd": "$WORKSPACE/process-exporter",
+      "command": "docker build --progress=plain --platform=linux/loong64 -t lcr.loongnix.cn/ncabatoff/process-exporter:v0.8.7 .",
+      "environment": {
+        "architecture": "loong64",
+        "platform": "linux/loong64",
+        "build_context": "Pinned process-exporter source repository root",
+        "build_args": {
+          "BUILDPLATFORM": "linux/loong64",
+          "TARGETARCH": "loong64"
+        },
+        "builder_image": "lcr.loongnix.cn/library/golang:1.27.4",
+        "observed_builder_image_id": "sha256:fabb55b57dcf8eeb883653d796c449a388a6d802f521056f537d8b418f296c94",
+        "observed_builder_image_digest": "sha256:e8c36461507d13c459d5feb33efc523fae5a183684826d007ab06818f708a5a9",
+        "required_inputs": [
+          "Source checkout at e52ab0a1c03d6baf8ed60154c254ecc0008549f3",
+          "This recipe's Dockerfile copied to the source repository root"
+        ],
+        "runtime_stage": "scratch",
+        "notes": "Go dependencies are fetched during the Docker build from versions recorded by the pinned source checkout. The builder reference is a mutable tag; the recorded digest is what was used for this successful build."
+      },
+      "execution_id": "exec-c68d912acd994fe49db5277389ce6746"
+    }
+  ],
+  "tests": [
+    {
+      "command": "set -eu\ndocker run --rm lcr.loongnix.cn/ncabatoff/process-exporter:v0.8.7 --version",
+      "execution_id": "exec-0046d415e0364c04ad365c833e412c41",
+      "result": "passed"
+    },
+    {
+      "command": "set -eu\ncfg=\"$PWD/packaging/conf/all.yaml\"\ndocker rm -f process-exporter-http-check >/dev/null 2>&1 || true\ndocker run -d --name process-exporter-http-check -p 19256:9256 --mount type=bind,src=\"$cfg\",dst=/config.yaml,readonly --mount type=bind,src=/proc,dst=/host/proc,readonly lcr.loongnix.cn/ncabatoff/process-exporter:v0.8.7 --procfs=/host/proc --config.path=/config.yaml --web.listen-address=:9256 >/dev/null\ncleanup() { docker rm -f process-exporter-http-check >/dev/null 2>&1 || true; }\ntrap cleanup EXIT\nip=$(docker inspect --format '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' process-exporter-http-check)\necho \"container_ip=$ip\"\nready=0\nfor n in $(seq 1 20); do\n  if curl -fsS \"http://${ip}:9256/metrics\" -o /tmp/process-exporter-metrics; then ready=1; break; fi\n  sleep 1\ndone\ntest \"$ready\" -eq 1\nrg -n -m 3 'process_exporter_build_info|namedprocess_namegroup_' /tmp/process-exporter-metrics\ncurl -fsS -o /dev/null -w 'http_status=%{http_code}\\n' \"http://${ip}:9256/metrics\"\ncleanup\ntrap - EXIT",
+      "execution_id": "exec-e41a363a28b04ca6a3dcf464fa0a2516",
+      "result": "passed"
+    }
+  ],
+  "files": [
+    {
+      "path": "Dockerfile",
+      "sha256": "df1a22ee89d629cb6d5b6dab5337abbee1bad955506bd4b1abbf4bef9119a748"
+    },
+    {
+      "path": "README.md",
+      "sha256": "471ba365ffd97e75f76ea953a421872a60cbf6a8bb91805faa949937d3e51583"
+    }
+  ],
+  "images": [
+    {
+      "target": "lcr.loongnix.cn/ncabatoff/process-exporter:v0.8.7",
+      "tag": "lcr.loongnix.cn/ncabatoff/process-exporter:v0.8.7",
+      "id": "sha256:05589792431061b3f595e020f6513173ed166841a98cd27d544f75840461f042",
+      "architecture": "loong64",
+      "dockerfile": "Dockerfile",
+      "source": {
+        "kind": "adapted_upstream_dockerfile",
+        "repository": "https://github.com/ncabatoff/process-exporter",
+        "commit": "e52ab0a1c03d6baf8ed60154c254ecc0008549f3",
+        "path": "Dockerfile",
+        "version": "v0.8.7"
+      },
+      "runtime_base": {
+        "family": "scratch",
+        "reference": "scratch",
+        "libc": "none; the executable was built with CGO_ENABLED=0 and netgo"
+      }
+    }
+  ],
+  "artifacts": [],
+  "dependencies": [
+    {
+      "name": "Go builder image",
+      "version": "1.27.4",
+      "source": "lcr.loongnix.cn/library/golang:1.27.4",
+      "content_identity": "registry digest sha256:e8c36461507d13c459d5feb33efc523fae5a183684826d007ab06818f708a5a9",
+      "image_id": "sha256:fabb55b57dcf8eeb883653d796c449a388a6d802f521056f537d8b418f296c94",
+      "architecture": "loong64",
+      "consumer": "Dockerfile build stage",
+      "verification": "Reported go1.27.4 linux/loong64 and GNU Make 4.4.1; the successful image build used this builder."
+    }
+  ],
+  "applicability": {
+    "required_files": [
+      "process-exporter source checkout at e52ab0a1c03d6baf8ed60154c254ecc0008549f3",
+      "Recipe Dockerfile copied over the checkout's Dockerfile"
+    ],
+    "build_entrypoints": [
+      "docker build --progress=plain --platform=linux/loong64 -t lcr.loongnix.cn/ncabatoff/process-exporter:v0.8.7 ."
+    ],
+    "compatible_targets": [
+      "linux/loong64"
+    ],
+    "environment_assumptions": [
+      "Docker daemon and BuildKit/Buildx support linux/loong64; the verified daemon ran natively on LoongArch64",
+      "lcr.loongnix.cn/library/golang:1.27.4 is available for the build stage; its tag can move",
+      "Network access is available to download Go modules during the build",
+      "The checkout root is the Docker build context"
+    ],
+    "runtime": "Scratch image starts /bin/process-exporter. The executable reports v0.8.7, Go 1.27.4 and linux/loong64. With packaging/conf/all.yaml and /proc mounted, /metrics returned HTTP 200 and namedprocess metrics."
+  },
+  "provenance": {
+    "task_id": "bcla-0233794fcc044d0990867d37c90fecf7",
+    "checkpoint_revision": 15,
+    "accepted_dockerfile_sha256": "df1a22ee89d629cb6d5b6dab5337abbee1bad955506bd4b1abbf4bef9119a748",
+    "build_execution_id": "exec-c68d912acd994fe49db5277389ce6746",
+    "version_execution_id": "exec-0046d415e0364c04ad365c833e412c41",
+    "http_smoke_execution_id": "exec-e41a363a28b04ca6a3dcf464fa0a2516",
+    "publication": "Built and tested locally; not pushed"
+  }
+}
