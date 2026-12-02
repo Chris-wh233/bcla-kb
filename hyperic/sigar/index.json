@@ -1,0 +1,24 @@
+{
+  "experiences": [
+    {
+      "artifact_type": "jni",
+      "compatibility": {
+        "abi": "Linux glibc; links libtirpc.so.3",
+        "architecture": "loongarch64",
+        "libc": "glibc"
+      },
+      "kind": "artifact",
+      "path": "1.6.4/artifacts/jni/loongnix",
+      "status": "verified",
+      "targets": [
+        "sigar.jar",
+        "libsigar-loongarch64-linux.so"
+      ],
+      "validation": "structure_and_hashes_valid",
+      "variant": "loongnix",
+      "version": "1.6.4"
+    }
+  ],
+  "repository": "https://github.com/hyperic/sigar",
+  "schema_version": 4
+}

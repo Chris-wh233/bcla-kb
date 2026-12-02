@@ -1,7 +1,8 @@
 {
   "experiences": [
     {
-      "path": "3.12.0/debian",
+      "kind": "image",
+      "path": "3.12.0/images/debian",
       "status": "verified",
       "targets": [
         "apache/apisix-runtime-deb:3.12.0",
@@ -13,5 +14,5 @@
     }
   ],
   "repository": "https://github.com/apache/apisix",
-  "schema_version": 3
+  "schema_version": 4
 }

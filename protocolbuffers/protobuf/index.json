@@ -1,0 +1,23 @@
+{
+  "experiences": [
+    {
+      "artifact_type": "binary",
+      "compatibility": {
+        "abi": "LoongArch Linux build helper; executable and used for ORC generation",
+        "architecture": "loongarch64",
+        "libc": "glibc"
+      },
+      "kind": "artifact",
+      "path": "3.17.3/artifacts/binary/loongnix",
+      "status": "verified",
+      "targets": [
+        "protoc"
+      ],
+      "validation": "structure_and_hashes_valid",
+      "variant": "loongnix",
+      "version": "3.17.3"
+    }
+  ],
+  "repository": "https://github.com/protocolbuffers/protobuf",
+  "schema_version": 4
+}

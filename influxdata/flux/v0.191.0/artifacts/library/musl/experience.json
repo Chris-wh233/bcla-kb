@@ -1,0 +1,107 @@
+{
+  "schema_version": 4,
+  "producer": "bcla",
+  "kind": "artifact",
+  "status": "verified",
+  "repository": "https://github.com/influxdata/flux",
+  "requested_version": "v0.191.0",
+  "resolved_commit": "b9d6eb68390c18de9f4e33f176337656babfc8cf",
+  "targets": [
+    "libflux.a",
+    "libflux.so"
+  ],
+  "build": [
+    {
+      "cwd": "$GOMODCACHE/github.com/influxdata/flux@v0.191.0/libflux",
+      "command": "RUSTFLAGS='--cap-lints allow' cargo build --release",
+      "environment": {
+        "host": "loongarch64-alpine-linux-musl",
+        "rust": "1.96.1",
+        "libc": "0.2.172",
+        "network": "helper module access configured outside this recipe"
+      },
+      "execution_id": "exec-1856ab078db64e0f836857a3c66df526"
+    }
+  ],
+  "tests": [
+    {
+      "command": "ls -lh target/release/libflux.a target/release/libflux.so",
+      "execution_id": "exec-1856ab078db64e0f836857a3c66df526",
+      "result": "passed"
+    },
+    {
+      "command": "go mod download && CGO_ENABLED=1 GOOS=linux GOARCH=loong64 CC=gcc go build -trimpath -tags 'netgo osusergo static_build' -ldflags '-s -linkmode external -extldflags \"-static\" -X main.version=1.8.0 -X main.branch=v1.8.0 -X main.commit=c5848b64d04a1dc4039611491891dd06872ef348 -X main.platform=OSS' -o ../out/kapacitord ./cmd/kapacitord && CGO_ENABLED=1 GOOS=linux GOARCH=loong64 CC=gcc go build -trimpath -tags 'netgo osusergo static_build' -ldflags '-s -linkmode external -extldflags \"-static\" -X main.version=1.8.0 -X main.branch=v1.8.0 -X main.commit=c5848b64d04a1dc4039611491891dd06872ef348 -X main.platform=OSS' -o ../out/kapacitor ./cmd/kapacitor",
+      "execution_id": "exec-32fbee93b4fa4e7c8af450398b9f7054",
+      "result": "passed",
+      "scope": "actual Kapacitor static consumer link; not a full Flux runtime feature test"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "10188d1d7b6d2407bf9e1d154382abd30a82a2f1a2963cefb4ca5e5a56a2cde8"
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "libflux.a",
+      "version": "v0.191.0",
+      "source": "https://github.com/influxdata/flux.git@b9d6eb68390c18de9f4e33f176337656babfc8cf/libflux",
+      "content_identity": "65.9 MiB; produced by exec-1856ab078db64e0f836857a3c66df526",
+      "architecture": "loongarch64",
+      "abi": "musl",
+      "consumer": "Kapacitor v1.8.0 cgo static_build",
+      "target": "libflux.a"
+    },
+    {
+      "name": "libflux.so",
+      "version": "v0.191.0",
+      "source": "https://github.com/influxdata/flux.git@b9d6eb68390c18de9f4e33f176337656babfc8cf/libflux",
+      "content_identity": "10.4 MiB; produced by exec-1856ab078db64e0f836857a3c66df526",
+      "architecture": "loongarch64",
+      "abi": "musl",
+      "consumer": "Available to the helper pkg-config bridge; not copied to final image",
+      "target": "libflux.so"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "libc",
+      "version": "0.2.172",
+      "source": "Cargo lock update in helper cache",
+      "consumer": "Flux libflux native build"
+    }
+  ],
+  "applicability": {
+    "architectures": [
+      "loong64"
+    ],
+    "libc": "musl",
+    "consumer": "Kapacitor v1.8.0 cgo static_build"
+  },
+  "provenance": {
+    "task_id": "bcla-0565c87d0e2a422eab5ab5d1d30a8f55",
+    "checkpoint_revision": 9,
+    "execution_id": "exec-1856ab078db64e0f836857a3c66df526",
+    "original_producer": "bcla-2.0",
+    "layout_migration": {
+      "previous_schema": 3,
+      "previous_path": "influxdata/kapacitor/v1.8.0/alpine/dependencies/flux-0.191.0",
+      "scope": "layout and metadata only; no build/test rerun"
+    },
+    "legacy_targets": [
+      "loong64"
+    ]
+  },
+  "artifact_type": "library",
+  "variant": "musl",
+  "compatibility": {
+    "architecture": "loongarch64",
+    "libc": "musl",
+    "abi": "musl"
+  },
+  "production_context": {
+    "recipe": "../../../../../kapacitor/v1.8.0/images/alpine",
+    "purpose": "historical consumer/setup evidence, not a recipe dependency"
+  }
+}

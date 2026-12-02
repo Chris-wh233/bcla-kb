@@ -1,0 +1,23 @@
+{
+  "experiences": [
+    {
+      "artifact_type": "library",
+      "compatibility": {
+        "abi": "glibc / ELF64 LoongArch LP64D",
+        "architecture": "loongarch64",
+        "libc": "glibc"
+      },
+      "kind": "artifact",
+      "path": "1.2.11/artifacts/library/debian",
+      "status": "verified",
+      "targets": [
+        "libserverframe"
+      ],
+      "validation": "structure_and_hashes_valid",
+      "variant": "debian",
+      "version": "1.2.11"
+    }
+  ],
+  "repository": "https://github.com/happyfish100/libserverframe",
+  "schema_version": 4
+}

@@ -1,7 +1,27 @@
 {
   "experiences": [
     {
-      "path": "5.7.39/loongnix",
+      "artifact_type": "generic",
+      "compatibility": {
+        "abi": "ELF64 LoongArch, glibc2.38/OpenSSL1.1; runtime ldd closure, relocated native SQL and final image consumers passed",
+        "architecture": "loongarch64",
+        "libc": "glibc"
+      },
+      "kind": "artifact",
+      "path": "5.7.39/artifacts/generic/glibc",
+      "route": "generic",
+      "status": "verified",
+      "targets": [
+        "mysql-5.7.39-linux-glibc2.38-loongarch64.tar.xz"
+      ],
+      "validation": "structure_and_hashes_valid",
+      "variant": "glibc",
+      "version": "5.7.39"
+    },
+    {
+      "kind": "image",
+      "path": "5.7.39/images/loongnix",
+      "route": "generic",
       "status": "verified",
       "targets": [
         "mysql:5.7.39-loongnix23.3"
@@ -11,7 +31,61 @@
       "version": "5.7.39"
     },
     {
-      "path": "8.4.0/debian",
+      "artifact_type": "deb",
+      "compatibility": {
+        "abi": "native Debian forky loong64; extracted server ELF machine LoongArch; final image installation/ldd and SQL consumers passed",
+        "architecture": "loongarch64",
+        "libc": "glibc"
+      },
+      "kind": "artifact",
+      "path": "8.4.0/artifacts/deb/debian",
+      "route": "deb",
+      "status": "verified",
+      "targets": [
+        "libmysqlclient-dev",
+        "libmysqlclient24",
+        "mysql-client",
+        "mysql-common",
+        "mysql-community-client-core",
+        "mysql-community-client-plugins",
+        "mysql-community-client",
+        "mysql-community-server-core",
+        "mysql-community-server",
+        "mysql-community-test",
+        "mysql-server",
+        "mysql-testsuite"
+      ],
+      "validation": "structure_and_hashes_valid",
+      "variant": "debian",
+      "version": "8.4.0"
+    },
+    {
+      "artifact_type": "rpm",
+      "compatibility": {
+        "abi": "Native ELF64 LoongArch, Loongnix Server23.3/glibc2.38; real installed-image loader and SQL consumers passed",
+        "architecture": "loongarch64",
+        "libc": "glibc"
+      },
+      "kind": "artifact",
+      "path": "8.4.0/artifacts/rpm/loongnix",
+      "route": "rpm",
+      "status": "verified",
+      "targets": [
+        "mysql-community-client",
+        "mysql-community-client-plugins",
+        "mysql-community-common",
+        "mysql-community-icu-data-files",
+        "mysql-community-libs",
+        "mysql-community-server"
+      ],
+      "validation": "structure_and_hashes_valid",
+      "variant": "loongnix",
+      "version": "8.4.0"
+    },
+    {
+      "kind": "image",
+      "path": "8.4.0/images/debian",
+      "route": "deb",
       "status": "verified",
       "targets": [
         "mysql:8.4.0-loong64"
@@ -21,7 +95,9 @@
       "version": "8.4.0"
     },
     {
-      "path": "8.4.0/loongnix",
+      "kind": "image",
+      "path": "8.4.0/images/loongnix",
+      "route": "rpm",
       "status": "verified",
       "targets": [
         "mysql:8.4.0-loongnix23.3"
@@ -32,5 +108,5 @@
     }
   ],
   "repository": "https://github.com/mysql/mysql-server",
-  "schema_version": 3
+  "schema_version": 4
 }

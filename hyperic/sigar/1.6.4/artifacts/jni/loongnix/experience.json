@@ -1,0 +1,151 @@
+{
+  "applicability": {
+    "build_entrypoints": [
+      "bindings/java/build.xml: clean build"
+    ],
+    "compatible_targets": [
+      "linux/loong64"
+    ],
+    "environment_assumptions": [
+      "LoongArch64 Linux",
+      "Ant and GCC",
+      "tirpc development headers/library",
+      "JDK 17 for the recorded Ant build",
+      "JDK 11 runtime compatibility"
+    ],
+    "required_files": [
+      "patches/loongarch.patch"
+    ]
+  },
+  "artifacts": [
+    {
+      "consumers": [
+        "CN Maven assembly",
+        "CDC Java runtime"
+      ],
+      "content_identity": {
+        "architecture": "architecture-independent Java archive",
+        "evidence": "loaded by Java 11 during exec-33c04678d15c4d9f8507c57bacf2ef36",
+        "sha256": "768eb9bd9349ee347bc2f7d019aaa16d339ae66bed40ad9fb69efc7ced9f4804"
+      },
+      "name": "sigar.jar",
+      "source": "built from https://github.com/hyperic/sigar tag sigar-1.6.4",
+      "version": "1.6.4",
+      "target": "sigar.jar",
+      "architecture": "independent"
+    },
+    {
+      "consumers": [
+        "CN native assembly path",
+        "CDC native resource path"
+      ],
+      "content_identity": {
+        "abi": "Linux glibc; links libtirpc.so.3",
+        "architecture": "ELF64 LoongArch",
+        "sha256": "8065cdce046bd536880938608ca0108019c1c6667e98f5ad20017bd71c104406"
+      },
+      "name": "libsigar-loongarch64-linux.so",
+      "source": "built from https://github.com/hyperic/sigar tag sigar-1.6.4",
+      "version": "1.6.4",
+      "target": "libsigar-loongarch64-linux.so",
+      "architecture": "loongarch64"
+    }
+  ],
+  "build": [
+    {
+      "command": "git clone --filter=blob:none --depth=1 --single-branch --branch sigar-1.6.4 https://github.com/hyperic/sigar.git build/sigar",
+      "cwd": "$PROJECT_DIR",
+      "environment": {
+        "source_tag": "sigar-1.6.4"
+      },
+      "execution_id": "exec-e46db77116774478b0e846a4524e40e5"
+    },
+    {
+      "command": "ant -f build.xml clean build",
+      "cwd": "$PROJECT_DIR/build/sigar/bindings/java",
+      "environment": {
+        "jdk": "17",
+        "target_architecture": "loong64"
+      },
+      "execution_id": "exec-be4d295ef6594d8495663e286da59d86"
+    },
+    {
+      "command": "mvn -q org.apache.maven.plugins:maven-install-plugin:3.1.3:install-file -Dfile=build/sigar/bindings/java/sigar-bin/lib/sigar.jar -DgroupId=org.fusesource -DartifactId=sigar -Dversion=1.6.4 -Dpackaging=jar -DgeneratePom=true; cp build/sigar/bindings/java/sigar-bin/lib/libsigar-loongarch64-linux.so build/polardbx-sql/polardbx-server/src/main/native/; cp build/sigar/bindings/java/sigar-bin/lib/libsigar-loongarch64-linux.so build/polardbx-cdc/polardbx-cdc-assemble/src/main/resources/native/",
+      "cwd": "$PROJECT_DIR",
+      "environment": {
+        "java_coordinate": "org.fusesource:sigar:1.6.4"
+      },
+      "execution_id": "exec-33c04678d15c4d9f8507c57bacf2ef36"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "JDK",
+      "purpose": "compile/load Sigar",
+      "version": "17 for Ant build; 11 for application compatibility check"
+    },
+    {
+      "name": "libtirpc",
+      "purpose": "JNI headers/linker dependency for LoongArch Linux",
+      "version": "system"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "8a2019d2ddcb8627658254cc2b7ae97fc4f31902eefd71ecd0205ad54b5a2954"
+    },
+    {
+      "path": "adaptation.md",
+      "sha256": "e1f368fb742e3cce26c3ed19d81689eb2b1f5ce871613f536aa496ea13134d5a"
+    },
+    {
+      "path": "patches/loongarch.patch",
+      "sha256": "55579792f6bf4cab4dfc727b2f0fd18f8ad1899ddbb749587fe2f5e8c8803568"
+    }
+  ],
+  "kind": "artifact",
+  "producer": "bcla",
+  "provenance": {
+    "accepted_patch_sha256": "55579792f6bf4cab4dfc727b2f0fd18f8ad1899ddbb749587fe2f5e8c8803568",
+    "checkpoint_revision": 31,
+    "source_tag": "sigar-1.6.4",
+    "task_id": "bcla-af4a3bde9125440a8bf98b4192840765",
+    "layout_migration": {
+      "previous_schema": 3,
+      "previous_path": "polardb/polardbx/v2.4.0_5.4.19/loongnix-server/dependencies/sigar-1.6.4",
+      "scope": "layout and metadata only; no build/test rerun"
+    },
+    "legacy_targets": [
+      "CN JNI",
+      "CDC JNI"
+    ]
+  },
+  "repository": "https://github.com/hyperic/sigar",
+  "requested_version": "1.6.4",
+  "resolved_commit": "4b67f577f43d6508cbc423fc9d80f9e90f629dd9",
+  "schema_version": 4,
+  "status": "verified",
+  "targets": [
+    "sigar.jar",
+    "libsigar-loongarch64-linux.so"
+  ],
+  "tests": [
+    {
+      "command": "JAVA_HOME=/usr/lib/jvm/java-11-openjdk javac -cp build/sigar/bindings/java/sigar-bin/lib/sigar.jar -d /tmp /tmp/SigarSmoke.java; JAVA_HOME=/usr/lib/jvm/java-11-openjdk java -Djava.library.path=build/sigar/bindings/java/sigar-bin/lib -cp build/sigar/bindings/java/sigar-bin/lib/sigar.jar:/tmp SigarSmoke; ldd build/sigar/bindings/java/sigar-bin/lib/libsigar-loongarch64-linux.so",
+      "execution_id": "exec-33c04678d15c4d9f8507c57bacf2ef36",
+      "result": "passed"
+    }
+  ],
+  "artifact_type": "jni",
+  "variant": "loongnix",
+  "compatibility": {
+    "architecture": "loongarch64",
+    "libc": "glibc",
+    "abi": "Linux glibc; links libtirpc.so.3"
+  },
+  "production_context": {
+    "recipe": "../../../../../../polardb/polardbx/v2.4.0_5.4.19/images/loongnix-server",
+    "purpose": "historical consumer/setup evidence, not a recipe dependency"
+  }
+}

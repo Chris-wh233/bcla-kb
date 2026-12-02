@@ -1,7 +1,25 @@
 {
   "experiences": [
     {
-      "path": "release-4.8.0/debian",
+      "artifact_type": "generic",
+      "compatibility": {
+        "abi": "Linux glibc, LoongArch ELF machine258; JDK8 JNI; verified on Debian forky",
+        "architecture": "loongarch64",
+        "libc": "glibc"
+      },
+      "kind": "artifact",
+      "path": "release-4.8.0/artifacts/generic/debian",
+      "status": "verified",
+      "targets": [
+        "rocketmq-all-4.8.0-bin-release-loongarch64.zip"
+      ],
+      "validation": "structure_and_hashes_valid",
+      "variant": "debian",
+      "version": "release-4.8.0"
+    },
+    {
+      "kind": "image",
+      "path": "release-4.8.0/images/debian",
       "status": "verified",
       "targets": [
         "apache/rocketmq:4.8.0-debian"
@@ -12,5 +30,5 @@
     }
   ],
   "repository": "https://github.com/apache/rocketmq",
-  "schema_version": 3
+  "schema_version": 4
 }

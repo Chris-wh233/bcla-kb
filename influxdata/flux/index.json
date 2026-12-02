@@ -1,0 +1,24 @@
+{
+  "experiences": [
+    {
+      "artifact_type": "library",
+      "compatibility": {
+        "abi": "musl",
+        "architecture": "loongarch64",
+        "libc": "musl"
+      },
+      "kind": "artifact",
+      "path": "v0.191.0/artifacts/library/musl",
+      "status": "verified",
+      "targets": [
+        "libflux.a",
+        "libflux.so"
+      ],
+      "validation": "structure_and_hashes_valid",
+      "variant": "musl",
+      "version": "v0.191.0"
+    }
+  ],
+  "repository": "https://github.com/influxdata/flux",
+  "schema_version": 4
+}

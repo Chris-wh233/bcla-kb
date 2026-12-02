@@ -9,6 +9,10 @@
       "repository": "https://github.com/apache/rocketmq"
     },
     {
+      "path": "bytecodealliance/wasmtime",
+      "repository": "https://github.com/bytecodealliance/wasmtime"
+    },
+    {
       "path": "emqx/emqx",
       "repository": "https://github.com/emqx/emqx"
     },
@@ -21,8 +25,24 @@
       "repository": "https://github.com/happyfish100/fastdfs"
     },
     {
+      "path": "happyfish100/libfastcommon",
+      "repository": "https://github.com/happyfish100/libfastcommon"
+    },
+    {
+      "path": "happyfish100/libserverframe",
+      "repository": "https://github.com/happyfish100/libserverframe"
+    },
+    {
       "path": "henrygd/beszel",
       "repository": "https://github.com/henrygd/beszel"
+    },
+    {
+      "path": "hyperic/sigar",
+      "repository": "https://github.com/hyperic/sigar"
+    },
+    {
+      "path": "influxdata/flux",
+      "repository": "https://github.com/influxdata/flux"
     },
     {
       "path": "influxdata/kapacitor",
@@ -31,6 +51,10 @@
     {
       "path": "jenkinsci/docker",
       "repository": "https://github.com/jenkinsci/docker"
+    },
+    {
+      "path": "loongson/luajit2",
+      "repository": "https://github.com/loongson/luajit2"
     },
     {
       "path": "mysql/mysql-server",
@@ -43,7 +67,15 @@
     {
       "path": "polardb/polardbx",
       "repository": "https://github.com/polardb/polardbx"
+    },
+    {
+      "path": "protocolbuffers/protobuf",
+      "repository": "https://github.com/protocolbuffers/protobuf"
+    },
+    {
+      "path": "sourceforge.net/projects/pcre",
+      "repository": "https://sourceforge.net/projects/pcre"
     }
   ],
-  "schema_version": 3
+  "schema_version": 4
 }

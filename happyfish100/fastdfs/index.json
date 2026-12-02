@@ -1,7 +1,8 @@
 {
   "experiences": [
     {
-      "path": "v6.15.3/debian",
+      "kind": "image",
+      "path": "v6.15.3/images/debian",
       "status": "verified",
       "targets": [
         "fastdfs:6.15.3-loong64",
@@ -13,5 +14,5 @@
     }
   ],
   "repository": "https://github.com/happyfish100/fastdfs",
-  "schema_version": 3
+  "schema_version": 4
 }

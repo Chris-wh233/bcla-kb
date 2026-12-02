@@ -1,0 +1,80 @@
+{
+  "schema_version": 4,
+  "producer": "bcla",
+  "status": "verified",
+  "repository": "https://github.com/google/googletest",
+  "requested_version": "1.8.0",
+  "resolved_commit": "ec44c6c1675c25b9827aacd08c02433cccde7780",
+  "provenance": {
+    "task_id": "bcla-00d0795c080a429ea81eaef7970fb0af",
+    "checkpoint_revision": 16,
+    "evidence_origin": "Remote BCLA final accepted files, successful Generic rebuild/packaging/consumer executions and immutable image inspection",
+    "scope": "Native Linux Generic binary distribution and image assembly only",
+    "layout_migration": {
+      "previous_schema": 3,
+      "previous_path": "mysql/mysql-server/5.7.39/loongnix/dependencies/googletest-1.8.0",
+      "scope": "layout and metadata only; no build/test rerun"
+    }
+  },
+  "kind": "dependency",
+  "targets": [
+    "MySQL5.7.39 native gunit libraries"
+  ],
+  "build": [
+    {
+      "cwd": "$WORKSPACE",
+      "command": "cmake --build build --parallel 48",
+      "environment": {
+        "architecture": "loongarch64",
+        "base_image": "lcr.loongnix.cn/loongnix-server/loongnix-server:23.3@sha256:54c61a0ca717f1688fa5a6252a7e36a6e55f429c4d4bf00b4c9a97964b0b8e4e",
+        "libc": "glibc 2.38",
+        "gcc": "12.3.0",
+        "cmake": "3.30.5",
+        "WORKSPACE": "Writable absolute directory inside native helper"
+      },
+      "execution_id": "exec-4a666862b7c341c993ffb6a44da30a7c"
+    }
+  ],
+  "tests": [
+    {
+      "command": "ctest --test-dir build --output-on-failure --parallel 16 --timeout 300 --output-junit \"$PWD/artifacts/generic/ctest-results.xml\"",
+      "execution_id": "exec-e0e3e9049c204231b8928ca9660c9d7f",
+      "result": "passed"
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "gmock/gtest native test libraries",
+      "version": "1.8.0",
+      "source": "source.json",
+      "content_identity": "Source ZIP SHA256 f3ed3b58511efd272eb074a3a6d6fb79d7c2e6a0e374323d1e6bcbcc1ef141bf; compiled in accepted MySQL native build",
+      "architecture": "loongarch64",
+      "abi": "Native Loongnix23.3/glibc2.38 C++ test libraries; real gunit consumers passed",
+      "consumers": [
+        "MySQL5.7.39 gunit"
+      ]
+    }
+  ],
+  "dependencies": [],
+  "applicability": {
+    "required_files": [
+      "source.json"
+    ],
+    "build_entrypoints": [
+      "Parent MySQL CMake WITH_GMOCK input"
+    ],
+    "compatible_targets": [
+      "MySQL5.7.39 gunit"
+    ]
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "a5a66fd604d5513601fc4a97e92ac9d3cf0acbcf083737cc7f4c82da3161b2dd"
+    },
+    {
+      "path": "source.json",
+      "sha256": "adfc11ac93bb1f3b4e1c558bd92ffeea8f5f5a8f49440ea035ddcef166d90604"
+    }
+  ]
+}

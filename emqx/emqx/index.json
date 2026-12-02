@@ -1,7 +1,8 @@
 {
   "experiences": [
     {
-      "path": "v6.3.0/debian",
+      "kind": "image",
+      "path": "v6.3.0/images/debian",
       "status": "verified",
       "targets": [
         "debian-14-slim"
@@ -12,5 +13,5 @@
     }
   ],
   "repository": "https://github.com/emqx/emqx",
-  "schema_version": 3
+  "schema_version": 4
 }

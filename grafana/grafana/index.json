@@ -1,7 +1,8 @@
 {
   "experiences": [
     {
-      "path": "v13.2.0/alpine",
+      "kind": "image",
+      "path": "v13.2.0/images/alpine",
       "status": "verified",
       "targets": [
         "grafana image"
@@ -12,5 +13,5 @@
     }
   ],
   "repository": "https://github.com/grafana/grafana.git",
-  "schema_version": 3
+  "schema_version": 4
 }

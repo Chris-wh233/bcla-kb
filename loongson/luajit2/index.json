@@ -1,0 +1,23 @@
+{
+  "experiences": [
+    {
+      "artifact_type": "library",
+      "compatibility": {
+        "abi": "Debian/glibc",
+        "architecture": "loongarch64",
+        "libc": "glibc"
+      },
+      "kind": "artifact",
+      "path": "v2.1-agentzh-loongarch64/artifacts/library/debian",
+      "status": "verified",
+      "targets": [
+        "libluajit-5.1.so.2"
+      ],
+      "validation": "structure_and_hashes_valid",
+      "variant": "debian",
+      "version": "v2.1-agentzh-loongarch64"
+    }
+  ],
+  "repository": "https://github.com/loongson/luajit2",
+  "schema_version": 4
+}

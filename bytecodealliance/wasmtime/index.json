@@ -1,0 +1,23 @@
+{
+  "experiences": [
+    {
+      "artifact_type": "library",
+      "compatibility": {
+        "abi": "Debian/glibc; dynamic C API library with Pulley execution",
+        "architecture": "loongarch64",
+        "libc": "glibc"
+      },
+      "kind": "artifact",
+      "path": "v37.0.0/artifacts/library/debian",
+      "status": "verified",
+      "targets": [
+        "libwasmtime.so"
+      ],
+      "validation": "structure_and_hashes_valid",
+      "variant": "debian",
+      "version": "v37.0.0"
+    }
+  ],
+  "repository": "https://github.com/bytecodealliance/wasmtime",
+  "schema_version": 4
+}

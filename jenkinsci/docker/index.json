@@ -1,7 +1,8 @@
 {
   "experiences": [
     {
-      "path": "2.440.1/alpine",
+      "kind": "image",
+      "path": "2.440.1/images/alpine",
       "status": "verified",
       "targets": [
         "alpine-loongarch64"
@@ -11,7 +12,8 @@
       "version": "2.440.1"
     },
     {
-      "path": "2.583/alpine",
+      "kind": "image",
+      "path": "2.583/images/alpine",
       "status": "verified",
       "targets": [
         "alpine-loongarch64"
@@ -22,5 +24,5 @@
     }
   ],
   "repository": "https://github.com/jenkinsci/docker",
-  "schema_version": 3
+  "schema_version": 4
 }

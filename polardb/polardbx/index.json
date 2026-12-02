@@ -1,7 +1,8 @@
 {
   "experiences": [
     {
-      "path": "v2.4.0_5.4.19/loongnix-server",
+      "kind": "image",
+      "path": "v2.4.0_5.4.19/images/loongnix-server",
       "status": "verified",
       "targets": [
         "all-in-one"
@@ -12,5 +13,5 @@
     }
   ],
   "repository": "https://github.com/polardb/polardbx",
-  "schema_version": 3
+  "schema_version": 4
 }

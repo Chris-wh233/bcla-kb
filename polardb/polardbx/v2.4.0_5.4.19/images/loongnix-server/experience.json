@@ -1,0 +1,260 @@
+{
+  "applicability": {
+    "build_entrypoints": [
+      "root Makefile: gms, cn, cdc",
+      "docker/image-build.sh"
+    ],
+    "compatible_targets": [
+      "linux/loong64"
+    ],
+    "environment_assumptions": [
+      "LoongArch64 Linux build host/helper",
+      "OpenJDK 11 for PolarDB-X build and runtime",
+      "JDK 17 for recorded Sigar Ant build",
+      "Maven dependencies available from configured repositories",
+      "Docker build access",
+      "runtime base digest matches Loongnix Server 23.3"
+    ],
+    "required_files": [
+      "Dockerfile",
+      "patches/loongarch.patch",
+      "../../../../../protocolbuffers/protobuf/3.17.3/artifacts/binary/loongnix",
+      "../../../../../hyperic/sigar/1.6.4/artifacts/jni/loongnix"
+    ]
+  },
+  "build": [
+    {
+      "command": "dnf install -y gcc gcc-c++ make cmake autoconf automake bison openssl-devel ncurses-devel libaio-devel snappy-devel lz4-devel bzip2-devel libstdc++-static libarchive-devel java-11-openjdk-devel maven git tar gzip xz unzip perl python3",
+      "cwd": "$BCLA_WORKSPACE",
+      "environment": {
+        "package_manager": "dnf"
+      },
+      "execution_id": "exec-071ec6b00ab8467bb64b4ad4afe0aa0f"
+    },
+    {
+      "command": "git clone --filter=blob:none --no-checkout https://github.com/polardb/polardbx.git source/polardbx; git -C source/polardbx fetch --depth=1 origin 13f1fed9d78d1b741ec9303d415c5345f5a83c1e; git -C source/polardbx checkout --detach FETCH_HEAD",
+      "cwd": "$BCLA_WORKSPACE",
+      "environment": {
+        "target_architecture": "loong64"
+      },
+      "execution_id": "exec-e949a5e2204942abb02a9d67f5e8531e"
+    },
+    {
+      "command": "clone_tag polardbx-sql polardbx-sql-5.4.19-20240428_17142882; clone_tag polardbx-engine 2.4.0; clone_tag polardbx-cdc polardbx-cdc-5.4.19",
+      "cwd": "$PROJECT_DIR",
+      "environment": {
+        "clone_options": "--filter=blob:none --depth=1 --single-branch"
+      },
+      "execution_id": "exec-caa3ea124d144871820dde8ed5ba8426"
+    },
+    {
+      "command": "git -C build/polardbx-sql submodule update --init --recursive",
+      "cwd": "$PROJECT_DIR",
+      "environment": {},
+      "execution_id": "exec-d08c8a01b6d74f9e997c966067525a4a"
+    },
+    {
+      "command": "git clone --filter=blob:none --depth=1 --single-branch --branch sigar-1.6.4 https://github.com/hyperic/sigar.git build/sigar",
+      "cwd": "$PROJECT_DIR",
+      "environment": {
+        "source_tag": "sigar-1.6.4"
+      },
+      "execution_id": "exec-e46db77116774478b0e846a4524e40e5"
+    },
+    {
+      "command": "ant -f build.xml clean build",
+      "cwd": "$PROJECT_DIR/build/sigar/bindings/java",
+      "environment": {
+        "jdk": "17"
+      },
+      "execution_id": "exec-be4d295ef6594d8495663e286da59d86"
+    },
+    {
+      "command": "mvn -q org.apache.maven.plugins:maven-install-plugin:3.1.3:install-file -Dfile=build/sigar/bindings/java/sigar-bin/lib/sigar.jar -DgroupId=org.fusesource -DartifactId=sigar -Dversion=1.6.4 -Dpackaging=jar -DgeneratePom=true; cp build/sigar/bindings/java/sigar-bin/lib/libsigar-loongarch64-linux.so build/polardbx-sql/polardbx-server/src/main/native/; cp build/sigar/bindings/java/sigar-bin/lib/libsigar-loongarch64-linux.so build/polardbx-cdc/polardbx-cdc-assemble/src/main/resources/native/",
+      "cwd": "$PROJECT_DIR",
+      "environment": {
+        "jdk_for_application": "11"
+      },
+      "execution_id": "exec-33c04678d15c4d9f8507c57bacf2ef36"
+    },
+    {
+      "command": "make -j8 && make install",
+      "cwd": "$PROTOBUF_SOURCE",
+      "environment": {
+        "prefix": "/opt/protobuf-3.17.3",
+        "target_architecture": "loong64"
+      },
+      "execution_id": "exec-c42794e817c74295ae797ffa4a702e38"
+    },
+    {
+      "command": "make OS=Loongnix CPU_CORES=8 gms",
+      "cwd": "$PROJECT_DIR",
+      "environment": {
+        "JAVA_HOME": "/usr/lib/jvm/java-11-openjdk",
+        "POLARDBX_PROTOC_COMMAND": "/opt/protobuf-3.17.3/bin/protoc"
+      },
+      "execution_id": "exec-14c030372a87422aacdc0c237cbda49e"
+    },
+    {
+      "command": "make OS=Loongnix CPU_CORES=8 cn cdc",
+      "cwd": "$PROJECT_DIR",
+      "environment": {
+        "JAVA_HOME": "/usr/lib/jvm/java-11-openjdk",
+        "POLARDBX_PROTOC_COMMAND": "/opt/protobuf-3.17.3/bin/protoc"
+      },
+      "execution_id": "exec-667afaf4f52a4052bbccca6cfbe5e4f5"
+    },
+    {
+      "command": "mvn -ntp -o -pl polardbx-server -am install -Dmaven.test.skip=true -DfailIfNoTests=false -P release",
+      "cwd": "$PROJECT_DIR/build/polardbx-sql",
+      "environment": {
+        "JAVA_HOME": "/usr/lib/jvm/java-11-openjdk"
+      },
+      "execution_id": "exec-3df8dc5e1c7642f8a2028429359d390a"
+    },
+    {
+      "command": "make BUILD_DIR=/home/polarx/polardbx/build -o gms -o dn -o cdc -o cn configs polardb-x",
+      "cwd": "$PROJECT_DIR",
+      "environment": {
+        "JAVA_HOME": "/usr/lib/jvm/java-11-openjdk",
+        "run_as": "polarx"
+      },
+      "execution_id": "exec-02c2ae17ac0b44dcab07256201a71fca"
+    },
+    {
+      "command": "bash image-build.sh /home/polarx/polardbx/build",
+      "cwd": "$PROJECT_DIR/docker",
+      "environment": {
+        "base": "lcr.loongnix.cn/loongnix-server/loongnix-server:23.3",
+        "runtime_dockerfile": "Dockerfile"
+      },
+      "execution_id": "exec-824faf2f394d4fbca35df84ad07cca50"
+    }
+  ],
+  "dependencies": [
+    {
+      "consumer": "polardbx-sql/polardbx-orc source generation",
+      "kind": "artifact",
+      "name": "protobuf",
+      "recipe": "../../../../../protocolbuffers/protobuf/3.17.3/artifacts/binary/loongnix",
+      "sha256": "51cec99f108b83422b7af1170afd7aeb2dd77d2bcbb7b6bad1f92509e9ccf8cb",
+      "source": "https://github.com/protocolbuffers/protobuf/releases/download/v3.17.3/protobuf-cpp-3.17.3.tar.gz",
+      "version": "3.17.3",
+      "resource_kind": "source-built build-time generator"
+    },
+    {
+      "consumers": [
+        "CN assembly",
+        "CDC native resources"
+      ],
+      "kind": "artifact",
+      "maven_coordinate": "org.fusesource:sigar:1.6.4",
+      "name": "sigar",
+      "recipe": "../../../../../hyperic/sigar/1.6.4/artifacts/jni/loongnix",
+      "version": "1.6.4",
+      "resource_kind": "source-built JNI dependency"
+    }
+  ],
+  "files": [
+    {
+      "path": "Dockerfile",
+      "sha256": "16ee1ca02a729d1800583e48566bf1b91b9f596c28601c2a97fe865b1faf1958"
+    },
+    {
+      "path": "README.md",
+      "sha256": "84c521005470b3631f3fa9dcd60c2bc615bf8b98f30bd6c760cf35c8582c07a4"
+    },
+    {
+      "path": "adaptation.md",
+      "sha256": "a2465a812f123dd93910d568e8c3464d1cc27d56a2326923c914079d7af9944d"
+    },
+    {
+      "path": "patches/loongarch.patch",
+      "sha256": "e0d3c4351483eed0904747527b14fcde58b0e5f62d2497596bcce51ac3aa3882"
+    }
+  ],
+  "images": [
+    {
+      "architecture": "loong64",
+      "dockerfile": "Dockerfile",
+      "id": "sha256:3eab5884558268256f6f1e41c30d19dde54325f138b144a7b724ffb30e63fce3",
+      "runtime_base": {
+        "digest": "sha256:54c61a0ca717f1688fa5a6252a7e36a6e55f429c4d4bf00b4c9a97964b0b8e4e",
+        "distribution": "Loongnix Server",
+        "distribution_version": "23.3",
+        "family": "loongnix-server",
+        "libc": "glibc 2.38-8.lns23.loongarch64",
+        "reference": "lcr.loongnix.cn/loongnix-server/loongnix-server:23.3"
+      },
+      "source": "Accepted final Dockerfile adapted from upstream polardbx/docker/Dockerfile; built with upstream docker/image-build.sh after upstream root Makefile component builds.",
+      "tags": [
+        "polardbx-x:v2.4.0_5.4.19-loongarch64",
+        "polardbx-all-in-one:v2.4.0_5.4.19-loongarch64",
+        "all-in-one:latest"
+      ],
+      "target": "all-in-one"
+    }
+  ],
+  "kind": "image",
+  "producer": "bcla",
+  "provenance": {
+    "accepted_cdc_patch_sha256": "795ab5b31cff6a39fa66c843cf6f72747251c1e198d578201dca0fcbb76e9c5d",
+    "accepted_dockerfile_sha256": "16ee1ca02a729d1800583e48566bf1b91b9f596c28601c2a97fe865b1faf1958",
+    "accepted_engine_patch_sha256": "152fbb74b708b06825f9a8614405934ca97f4379d74d9713f222f71221ad1431",
+    "accepted_parent_patch_sha256": "7b1ff5097740aaf9f2aea11ebf164aea3fe9afcd598f5f79b9780bdf4f375970",
+    "accepted_sql_patch_sha256": "072a0ded5689459afd77679a0ba9b0575bf38fd564ae8f6372fdab1d37abaa23",
+    "checkpoint_revision": 31,
+    "task_id": "bcla-af4a3bde9125440a8bf98b4192840765",
+    "layout_migration": {
+      "previous_schema": 3,
+      "previous_path": "polardb/polardbx/v2.4.0_5.4.19/loongnix-server",
+      "scope": "layout and metadata only; no build/test rerun"
+    }
+  },
+  "repository": "https://github.com/polardb/polardbx",
+  "requested_version": "v2.4.0_5.4.19",
+  "resolved_commit": "13f1fed9d78d1b741ec9303d415c5345f5a83c1e",
+  "schema_version": 4,
+  "status": "verified",
+  "targets": [
+    "all-in-one"
+  ],
+  "tests": [
+    {
+      "command": "/opt/protobuf-3.17.3/bin/protoc --version",
+      "execution_id": "exec-c42794e817c74295ae797ffa4a702e38",
+      "result": "passed"
+    },
+    {
+      "command": "mvn -ntp -pl polardbx-orc -am generate-sources -DskipTests",
+      "execution_id": "exec-609ff7d918264e5db3ed4efb5816af0e",
+      "result": "passed"
+    },
+    {
+      "command": "mvn -ntp -o -pl polardbx-server -am install -Dmaven.test.skip=true -DfailIfNoTests=false -P release",
+      "execution_id": "exec-3df8dc5e1c7642f8a2028429359d390a",
+      "result": "passed"
+    },
+    {
+      "command": "JAVA_HOME=/usr/lib/jvm/java-11-openjdk javac -cp build/sigar/bindings/java/sigar-bin/lib/sigar.jar -d /tmp /tmp/SigarSmoke.java; JAVA_HOME=/usr/lib/jvm/java-11-openjdk java -Djava.library.path=build/sigar/bindings/java/sigar-bin/lib -cp build/sigar/bindings/java/sigar-bin/lib/sigar.jar:/tmp SigarSmoke; ldd build/sigar/bindings/java/sigar-bin/lib/libsigar-loongarch64-linux.so",
+      "execution_id": "exec-33c04678d15c4d9f8507c57bacf2ef36",
+      "result": "passed"
+    },
+    {
+      "command": "docker image inspect polardbx-x:v2.4.0_5.4.19-loongarch64; docker run --rm --entrypoint /bin/sh polardbx-x:v2.4.0_5.4.19-loongarch64 -c \"rpm -q bc java-11-openjdk-devel; java -version\"",
+      "execution_id": "exec-10840e5a32654e79a8a15a79d702d0cf",
+      "result": "passed"
+    },
+    {
+      "command": "docker exec \"$SMOKE_CONTAINER\" bash -lc 'mysql -h127.0.0.1 -P4886 -uroot -Nse \"show databases\"'; docker exec \"$SMOKE_CONTAINER\" bash -lc 'mysql -h127.0.0.1 -P8527 -upolardbx_root -p123456 -Nse \"select 1\"'",
+      "execution_id": "exec-2933dc23402a400f9dc539f5fdd3ac36",
+      "result": "passed"
+    },
+    {
+      "command": "docker exec \"$SMOKE_CONTAINER\" bash -lc \"jcmd -l\"",
+      "execution_id": "exec-93c8d1bcc14f49cc9b4394799b64cee8",
+      "result": "passed"
+    }
+  ],
+  "variant": "loongnix-server"
+}

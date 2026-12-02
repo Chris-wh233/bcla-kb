@@ -1,0 +1,97 @@
+{
+  "schema_version": 4,
+  "producer": "bcla",
+  "repository": "https://github.com/influxdata/kapacitor",
+  "requested_version": "v1.8.0",
+  "resolved_commit": "c5848b64d04a1dc4039611491891dd06872ef348",
+  "status": "verified",
+  "provenance": {
+    "task_id": "bcla-0565c87d0e2a422eab5ab5d1d30a8f55",
+    "checkpoint_revision": 9,
+    "accepted_dockerfile_sha256": "3f815f009775446f7ffcb5f655d753bf5036abfcf036d9f46ffa601c242f3eff",
+    "official_runtime_repository": "https://github.com/influxdata/influxdata-docker",
+    "official_runtime_commit": "919cb35e19cfc9f48239b21455a5852f0ab4bd55",
+    "original_producer": "bcla-2.0",
+    "layout_migration": {
+      "previous_schema": 3,
+      "previous_path": "influxdata/kapacitor/v1.8.0/alpine",
+      "scope": "layout and metadata only; no build/test rerun"
+    },
+    "extracted_from_image_recipe": "../../../images/alpine"
+  },
+  "kind": "artifact",
+  "artifact_type": "binary",
+  "variant": "musl-static",
+  "targets": [
+    "kapacitord",
+    "kapacitor"
+  ],
+  "artifacts": [
+    {
+      "name": "kapacitord",
+      "version": "1.8.0",
+      "source": "https://github.com/influxdata/kapacitor@c5848b64d04a1dc4039611491891dd06872ef348/cmd/kapacitord",
+      "content_identity": "sha256:e756a2ae3b4e577b75296e299fb06d0f1564389dd5bb9931072574baa5b6c399",
+      "architecture": "loong64",
+      "abi": "musl static ELF",
+      "consumer": "final image /usr/bin/kapacitord",
+      "target": "kapacitord"
+    },
+    {
+      "name": "kapacitor",
+      "version": "1.8.0",
+      "source": "https://github.com/influxdata/kapacitor@c5848b64d04a1dc4039611491891dd06872ef348/cmd/kapacitor",
+      "content_identity": "sha256:8cea1d4c9d46592b71b7c9d23eae5426cf08125180a2c9788890cea097f9588a",
+      "architecture": "loong64",
+      "abi": "musl static ELF",
+      "consumer": "final image /usr/bin/kapacitor",
+      "target": "kapacitor"
+    }
+  ],
+  "compatibility": {
+    "architecture": "loong64",
+    "libc": "musl",
+    "abi": "musl static ELF"
+  },
+  "build": [
+    {
+      "cwd": "$WORKSPACE/kapacitor",
+      "command": "go mod download && CGO_ENABLED=1 GOOS=linux GOARCH=loong64 CC=gcc go build -trimpath -tags 'netgo osusergo static_build' -ldflags '-s -linkmode external -extldflags \"-static\" -X main.version=1.8.0 -X main.branch=v1.8.0 -X main.commit=c5848b64d04a1dc4039611491891dd06872ef348 -X main.platform=OSS' -o ../out/kapacitord ./cmd/kapacitord && CGO_ENABLED=1 GOOS=linux GOARCH=loong64 CC=gcc go build -trimpath -tags 'netgo osusergo static_build' -ldflags '-s -linkmode external -extldflags \"-static\" -X main.version=1.8.0 -X main.branch=v1.8.0 -X main.commit=c5848b64d04a1dc4039611491891dd06872ef348 -X main.platform=OSS' -o ../out/kapacitor ./cmd/kapacitor",
+      "environment": {
+        "go": "1.26.8",
+        "architecture": "loong64",
+        "cgo": "enabled",
+        "pkg_config": "temporary flux.pc for native libflux",
+        "network": "helper module access configured outside this recipe"
+      },
+      "execution_id": "exec-32fbee93b4fa4e7c8af450398b9f7054"
+    }
+  ],
+  "tests": [
+    {
+      "command": "docker run --rm --entrypoint /bin/sh kapacitor:1.8.0-alpine-loong64 -c 'cat /etc/alpine-release; id kapacitor; test -x /usr/bin/kapacitord; test -s /etc/kapacitor/kapacitor.conf; test -x /entrypoint.sh; if env | grep -Eiq \"(^|_)(http|https|all|no)_proxy=|GOPROXY\"; then exit 1; fi' && docker run --rm --entrypoint /usr/bin/kapacitor kapacitor:1.8.0-alpine-loong64 version && docker run --rm kapacitor:1.8.0-alpine-loong64 kapacitord version",
+      "execution_id": "exec-baf2ebbf4e784fcd80ac13aa82f41039",
+      "result": "passed"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "libflux",
+      "kind": "artifact",
+      "recipe": "../../../../../flux/v0.191.0/artifacts/library/musl"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "630e11ee0c7fdcd5aaa51345b769d11822a384fbcac77b2b3821208f494083f6"
+    }
+  ],
+  "applicability": {
+    "consumer_validation": "recorded image task tests; not a new migration build"
+  },
+  "production_context": {
+    "recipe": "../../../images/alpine",
+    "purpose": "historical version probes"
+  }
+}

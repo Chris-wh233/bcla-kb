@@ -1,0 +1,23 @@
+{
+  "experiences": [
+    {
+      "artifact_type": "library",
+      "compatibility": {
+        "abi": "Debian/glibc, PCRE1 JIT disabled",
+        "architecture": "loongarch64",
+        "libc": "glibc"
+      },
+      "kind": "artifact",
+      "path": "8.45/artifacts/library/debian",
+      "status": "verified",
+      "targets": [
+        "libpcre.so.1"
+      ],
+      "validation": "structure_and_hashes_valid",
+      "variant": "debian",
+      "version": "8.45"
+    }
+  ],
+  "repository": "https://sourceforge.net/projects/pcre",
+  "schema_version": 4
+}

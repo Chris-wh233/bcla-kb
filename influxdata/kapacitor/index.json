@@ -1,7 +1,26 @@
 {
   "experiences": [
     {
-      "path": "v1.8.0/alpine",
+      "artifact_type": "binary",
+      "compatibility": {
+        "abi": "musl static ELF",
+        "architecture": "loong64",
+        "libc": "musl"
+      },
+      "kind": "artifact",
+      "path": "v1.8.0/artifacts/binary/musl-static",
+      "status": "verified",
+      "targets": [
+        "kapacitord",
+        "kapacitor"
+      ],
+      "validation": "structure_and_hashes_valid",
+      "variant": "musl-static",
+      "version": "v1.8.0"
+    },
+    {
+      "kind": "image",
+      "path": "v1.8.0/images/alpine",
       "status": "verified",
       "targets": [
         "alpine"
@@ -12,5 +31,5 @@
     }
   ],
   "repository": "https://github.com/influxdata/kapacitor",
-  "schema_version": 3
+  "schema_version": 4
 }
