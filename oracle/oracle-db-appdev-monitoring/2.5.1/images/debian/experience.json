@@ -1,0 +1,173 @@
+{
+  "applicability": {
+    "build_entrypoints": [
+      "CGO_ENABLED=0 GOOS=linux GOARCH=loong64 go mod vendor",
+      "docker build --platform linux/loong64 --target exporter-goora --build-arg VERSION=2.5.1 --build-arg GOARCH=loong64 --build-arg TAGS=goora --build-arg CGO_ENABLED=0 -t lcr.loongnix.cn/oracle/observability-exporter:2.5.1 ."
+    ],
+    "compatible_targets": [
+      "linux/loong64"
+    ],
+    "environment_assumptions": [
+      "Go 1.27.4 and Docker are available on a native LoongArch64 helper/daemon",
+      "Go module network access is available while generating vendor/",
+      "The Debian runtime stage can access the configured USTC Debian mirror for CA certificates",
+      "The exact LCR Go 1.27.4 and Debian forky images remain available",
+      "For the documented recipe build, set RECIPE_DIR to the absolute path of this recipe directory before copying its Dockerfile into the source checkout."
+    ],
+    "required_files": [
+      "Pinned source checkout at b578a3abc050113957f7aa50e0ae8f748095fd77",
+      "Generated vendor/ from the unchanged go.mod and go.sum",
+      "Dockerfile.loong64-goora copied to the source root"
+    ],
+    "runtime": "Entry point /oracledb_exporter, UID 1000, port 9161/tcp; mount a configuration file and provide the required database settings for database metrics."
+  },
+  "artifacts": [],
+  "build": [
+    {
+      "command": "CGO_ENABLED=0 GOOS=linux GOARCH=loong64 go mod vendor",
+      "cwd": "$SOURCE_DIR",
+      "environment": {
+        "go": "1.27.4",
+        "inputs": "Pinned go.mod and go.sum; unchanged",
+        "platform": "linux/loong64",
+        "source_commit": "b578a3abc050113957f7aa50e0ae8f748095fd77"
+      },
+      "execution_id": "exec-5d84b4d4a5214566a8174c78351d5f1a"
+    },
+    {
+      "command": "docker build --platform linux/loong64 --target exporter-goora --build-arg VERSION=2.5.1 --build-arg GOARCH=loong64 --build-arg TAGS=goora --build-arg CGO_ENABLED=0 -t lcr.loongnix.cn/oracle/observability-exporter:2.5.1 image-context",
+      "cwd": "$WORKSPACE",
+      "environment": {
+        "build_args": {
+          "CGO_ENABLED": "0",
+          "GOARCH": "loong64",
+          "TAGS": "goora",
+          "VERSION": "2.5.1"
+        },
+        "build_context": "image-context from the pinned v2.5.1 source with generated vendor/ and accepted Dockerfile",
+        "builder_digest": "sha256:e8c36461507d13c459d5feb33efc523fae5a183684826d007ab06818f708a5a9",
+        "builder_image": "lcr.loongnix.cn/library/golang:1.27.4",
+        "builder_image_id": "sha256:fabb55b57dcf8eeb883653d796c449a388a6d802f521056f537d8b418f296c94",
+        "platform": "linux/loong64",
+        "runtime_base": "lcr.loongnix.cn/library/debian:forky",
+        "runtime_base_digest": "sha256:f5ef929388a56fb070c8c86cd572e70b0241f13a227c624c36260ef067f43d2b",
+        "runtime_base_image_id": "sha256:dca82dbba33d3cb7973ec5986793e834ff21abbd693126e304425e384af6a62a"
+      },
+      "execution_id": "exec-67e5892df1844e308ec0d9e69078673c"
+    }
+  ],
+  "dependencies": [
+    {
+      "architecture": "loong64",
+      "consumer": "Dockerfile build stage",
+      "digest": "sha256:e8c36461507d13c459d5feb33efc523fae5a183684826d007ab06818f708a5a9",
+      "image_id": "sha256:fabb55b57dcf8eeb883653d796c449a388a6d802f521056f537d8b418f296c94",
+      "name": "Go builder image",
+      "source": "lcr.loongnix.cn/library/golang:1.27.4",
+      "version": "1.27.4"
+    },
+    {
+      "consumer": "Docker build context vendor/; go build -mod=vendor --tags=goora",
+      "name": "Locked Go modules",
+      "notes": "go.mod and go.sum were unchanged from the pinned source; standard Go module integrity verification was retained. This context-bound module tree was not promoted to an independent artifact recipe.",
+      "preparation": "CGO_ENABLED=0 GOOS=linux GOARCH=loong64 go mod vendor",
+      "preparation_execution_id": "exec-5d84b4d4a5214566a8174c78351d5f1a",
+      "source": "Module versions in the pinned source go.mod and go.sum",
+      "verification_execution_id": "exec-c98bb6593f544f78818d29ac73745419"
+    }
+  ],
+  "files": [
+    {
+      "path": "Dockerfile.loong64-goora",
+      "sha256": "82e55f7b4da1c0e161590f77d04db60c25300b3c7f049dd6764f3ef9fee13798"
+    },
+    {
+      "path": "Dockerfile.upstream",
+      "sha256": "d04686e813face46d0bb9a2d7db214babdb39365b631f6295eea958b6b19b9ec"
+    },
+    {
+      "path": "dockerfile-loong64.patch",
+      "sha256": "06a7f5f2f926014904cece81abd181db6febbbeea30ce30eb5087b3dcaaa23d4"
+    },
+    {
+      "path": "README.md",
+      "sha256": "4f957de1c290e7a80903901965ae22b07f4d53cfda941d51fb0433c597cdcb44"
+    },
+    {
+      "path": "smoke-config.yaml",
+      "sha256": "c6bdc0f3e1c333af18db59295c6f602f5fa7e95cb7df1d2e11954d58131b3c68"
+    },
+    {
+      "path": "runtime-smoke.txt",
+      "sha256": "2414d143377d5b69cead5faeef3d965c28c65a8954f55e6fe61e282e8525c82e"
+    }
+  ],
+  "images": [
+    {
+      "architecture": "loong64",
+      "dockerfile": "Dockerfile.loong64-goora",
+      "id": "sha256:69ab47d7ade208d1e9055b5a6f76afa9386e403bb1ca97423ae0fb380eff93a1",
+      "runtime_base": {
+        "digest": "sha256:f5ef929388a56fb070c8c86cd572e70b0241f13a227c624c36260ef067f43d2b",
+        "distribution": "Debian GNU/Linux",
+        "distribution_version": "forky/sid",
+        "family": "debian",
+        "libc": "glibc; exporter executable is statically linked",
+        "reference": "lcr.loongnix.cn/library/debian:forky"
+      },
+      "source": {
+        "commit": "b578a3abc050113957f7aa50e0ae8f748095fd77",
+        "kind": "adapted_upstream_dockerfile",
+        "path": "Dockerfile",
+        "repository": "https://github.com/oracle/oracle-db-appdev-monitoring",
+        "target": "exporter-goora",
+        "version": "v2.5.1"
+      },
+      "target": "lcr.loongnix.cn/oracle/observability-exporter:2.5.1"
+    }
+  ],
+  "kind": "image",
+  "producer": "bcla",
+  "provenance": {
+    "accepted_dockerfile": "Dockerfile.loong64-goora",
+    "binary_verification_execution_id": "exec-25f11be6ea324616a19ee475acba4f51",
+    "build_execution_id": "exec-67e5892df1844e308ec0d9e69078673c",
+    "checkpoint_revision": 4,
+    "dependency_graph_execution_id": "exec-c98bb6593f544f78818d29ac73745419",
+    "image_pushed": false,
+    "runtime_smoke_execution_id": "exec-41bdb4fa31114ba6859cae3217c3294e",
+    "task_id": "bcla-5848e00b2a624badb84104f8a6059905",
+    "upstream_dockerfile": "Dockerfile.upstream",
+    "validation_limit": "No Oracle database was supplied; SQL metrics, wallet/TLS authentication, and Vault integration were not tested."
+  },
+  "repository": "https://github.com/oracle/oracle-db-appdev-monitoring",
+  "requested_version": "2.5.1",
+  "resolved_commit": "b578a3abc050113957f7aa50e0ae8f748095fd77",
+  "route": "Build the upstream exporter-goora target with the pure Go driver (goora, CGO_ENABLED=0) in a Go 1.27.4 LoongArch stage, then package the static executable in Debian forky.",
+  "schema_version": 4,
+  "status": "verified",
+  "targets": [
+    "lcr.loongnix.cn/oracle/observability-exporter:2.5.1"
+  ],
+  "tests": [
+    {
+      "command": "set -eu\nimage=lcr.loongnix.cn/oracle/observability-exporter:2.5.1\ndocker image inspect --format 'image_id={{.Id}} platform={{.Os}}/{{.Architecture}} size_bytes={{.Size}} entrypoint={{json .Config.Entrypoint}} user={{.Config.User}} ports={{json .Config.ExposedPorts}} env={{json .Config.Env}}' \"$image\"\nprobe=$(docker create \"$image\")\ntrap 'docker rm \"$probe\" >/dev/null' EXIT\ndocker cp \"$probe\":/oracledb_exporter artifacts/oracledb_exporter\ngo version -m artifacts/oracledb_exporter | tee smoke/binary-buildinfo.txt\nprintf 'ELF magic/class/data: '\nod -An -tx1 -N6 artifacts/oracledb_exporter\nprintf 'ELF machine: '\nod -An -tu2 -j18 -N2 artifacts/oracledb_exporter\nldd artifacts/oracledb_exporter > smoke/linkage.txt 2>&1 || true\ncat smoke/linkage.txt\ngrep -q 'not a dynamic executable' smoke/linkage.txt\ngrep -q 'CGO_ENABLED=0' smoke/binary-buildinfo.txt\ngrep -q 'GOARCH=loong64' smoke/binary-buildinfo.txt\ngrep -q -- '-tags=goora' smoke/binary-buildinfo.txt\nif grep -q 'github.com/godror/godror' smoke/binary-buildinfo.txt; then exit 1; fi\ndocker run --rm --entrypoint /bin/sh \"$image\" -c 'test -s /etc/ssl/certs/ca-certificates.crt; test -r /default-metrics.toml; test -w /log; test -w /wallet; id; cat /etc/os-release'\n",
+      "cwd": "$WORKSPACE",
+      "execution_id": "exec-25f11be6ea324616a19ee475acba4f51",
+      "result": "passed"
+    },
+    {
+      "command": "cd image-context; CGO_ENABLED=0 GOOS=linux GOARCH=loong64 go list -mod=vendor -tags goora -deps -f '{{if .CgoFiles}}{{.ImportPath}}: {{.CgoFiles}}{{end}}' . > ../smoke/cgo-dependencies.txt; test ! -s ../smoke/cgo-dependencies.txt",
+      "cwd": "$WORKSPACE",
+      "execution_id": "exec-c98bb6593f544f78818d29ac73745419",
+      "result": "passed"
+    },
+    {
+      "command": "set -eu\nimage=lcr.loongnix.cn/oracle/observability-exporter:2.5.1\nname=bcla-obs251-smoke\ndocker run --rm \"$image\" --help > smoke/help.txt 2>&1\ngrep -q 'config.file' smoke/help.txt\ndocker run -d --name \"$name\" --mount type=bind,src=\"$WORKSPACE/smoke/config.yaml\",dst=/config.yaml,readonly \"$image\" --config.file=/config.yaml >/dev/null\ncleanup() { docker rm -f \"$name\" >/dev/null 2>&1 || true; }\ntrap cleanup EXIT\nready=0\nfor i in $(seq 1 30); do\n if docker logs \"$name\" 2>&1 | grep -q 'Listening on'; then ready=1; break; fi\n if [ \"$(docker inspect --format '{{.State.Running}}' \"$name\")\" != true ]; then docker logs \"$name\"; exit 1; fi\n sleep 1\ndone\ndocker logs \"$name\" > smoke/runtime.log 2>&1\ncat smoke/runtime.log\ntest \"$ready\" -eq 1\ndocker exec \"$name\" /bin/bash -c 'exec 3<>/dev/tcp/127.0.0.1/9161; printf \"GET /metrics HTTP/1.0\\r\\nHost: localhost\\r\\n\\r\\n\" >&3; cat <&3' > smoke/metrics-response.txt\nhead -8 smoke/metrics-response.txt\ngrep -q 'HTTP/1.0 200\\|HTTP/1.1 200' smoke/metrics-response.txt\ngrep 'oracledb_exporter_build_info{' smoke/metrics-response.txt\ngrep -q 'version=\"2.5.1\"' smoke/metrics-response.txt\ngrep -q 'goarch=\"loong64\"' smoke/metrics-response.txt\ngrep -q 'tags=\"goora\"' smoke/metrics-response.txt\ndocker inspect --format 'container_image={{.Image}} user={{.Config.User}} environment={{json .Config.Env}}' \"$name\"\ndocker stop --time 15 \"$name\" >/dev/null\ndocker inspect --format 'exit_code={{.State.ExitCode}} oom_killed={{.State.OOMKilled}}' \"$name\"\ntest \"$(docker inspect --format '{{.State.ExitCode}}' \"$name\")\" = 0\nprintf 'HTTP_metrics_and_shutdown=PASS\\n'\n",
+      "cwd": "$WORKSPACE",
+      "execution_id": "exec-41bdb4fa31114ba6859cae3217c3294e",
+      "result": "passed"
+    }
+  ],
+  "variant": "debian"
+}

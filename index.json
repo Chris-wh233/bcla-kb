@@ -69,6 +69,10 @@
       "repository": "https://github.com/nginx/docker-nginx"
     },
     {
+      "path": "oracle/oracle-db-appdev-monitoring",
+      "repository": "https://github.com/oracle/oracle-db-appdev-monitoring"
+    },
+    {
       "path": "polardb/polardbx",
       "repository": "https://github.com/polardb/polardbx"
     },

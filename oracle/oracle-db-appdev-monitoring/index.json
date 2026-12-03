@@ -1,0 +1,18 @@
+{
+  "experiences": [
+    {
+      "kind": "image",
+      "path": "2.5.1/images/debian",
+      "route": "Build the upstream exporter-goora target with the pure Go driver (goora, CGO_ENABLED=0) in a Go 1.27.4 LoongArch stage, then package the static executable in Debian forky.",
+      "status": "verified",
+      "targets": [
+        "lcr.loongnix.cn/oracle/observability-exporter:2.5.1"
+      ],
+      "validation": "structure_and_hashes_valid",
+      "variant": "debian",
+      "version": "2.5.1"
+    }
+  ],
+  "repository": "https://github.com/oracle/oracle-db-appdev-monitoring",
+  "schema_version": 4
+}

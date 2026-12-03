@@ -1,0 +1,7 @@
+databases: {}
+metrics:
+  default: /default-metrics.toml
+log:
+  disable: 1
+web:
+  listenAddresses: [':9161']

@@ -1,0 +1,20 @@
+time=2026-12-03T11:59:06.271Z level=INFO source=main.go:157 msg="FREE_INTERVAL end var is not present, will not periodically attempt to release memory"
+time=2026-12-03T11:59:06.271Z level=INFO source=main.go:164 msg="RESTART_INTERVAL env var is not present, so will not restart myself periodically"
+time=2026-12-03T11:59:06.272Z level=INFO source=main.go:187 msg="Starting oracledb_exporter" version=2.5.1
+time=2026-12-03T11:59:06.272Z level=INFO source=main.go:188 msg="Build context" build="(go=go1.27.4, platform=linux/loong64, user=, date=, tags=goora)"
+time=2026-12-03T11:59:06.272Z level=INFO source=main.go:189 msg="Collect from" metricPath=/metrics
+time=2026-12-03T11:59:06.272Z level=INFO source=main.go:246 msg="log.disable set to 1, so will not export the alert logs"
+time=2026-12-03T11:59:06.276Z level=INFO source=tls_config.go:395 msg="Listening on" address=[::]:9161
+time=2026-12-03T11:59:06.276Z level=INFO source=tls_config.go:398 msg="TLS is disabled." http2=false address=[::]:9161
+HTTP/1.0 200 OK
+Content-Type: text/plain; version=0.0.4; charset=utf-8; escaping=underscores
+Vary: Accept
+Vary: Accept-Encoding
+Date: Thu, 03 Dec 2026 11:59:06 GMT
+
+# HELP go_gc_duration_seconds A summary of the wall-time pause (stop-the-world) duration in garbage collection cycles.
+# TYPE go_gc_duration_seconds summary
+oracledb_exporter_build_info{branch="",goarch="loong64",goos="linux",goversion="go1.27.4",revision="unknown",tags="goora",version="2.5.1"} 1
+container_image=sha256:69ab47d7ade208d1e9055b5a6f76afa9386e403bb1ca97423ae0fb380eff93a1 user=1000 environment=["PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"]
+exit_code=0 oom_killed=false
+HTTP_metrics_and_shutdown=PASS
