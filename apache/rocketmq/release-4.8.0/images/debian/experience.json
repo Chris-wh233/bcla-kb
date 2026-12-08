@@ -13,14 +13,15 @@
     {
       "cwd": "$BUILD_CONTEXT",
       "command": "docker build --pull=false --network=host --platform=linux/loong64 --build-arg version=4.8.0 -f Dockerfile-debian -t apache/rocketmq:4.8.0-debian .",
-      "environment": {
+      "environment": {},
+      "execution_id": "exec-353631eb94a94c9482e7fb192fbb4def",
+      "context": {
         "platform": "linux/loong64",
         "version": "4.8.0",
         "base": "lcr.loongnix.cn/library/eclipse-temurin:8-jdk-forky",
         "base_digest": "sha256:70edd7f83966f2d9bc188f1f3239993efb4a1703fc453ee6da37f94db55244a8",
         "context": "Dockerfile-debian + scripts/ + artifacts/rocketmq-all-4.8.0-bin-release-loongarch64.zip; assembled using README"
-      },
-      "execution_id": "exec-353631eb94a94c9482e7fb192fbb4def"
+      }
     }
   ],
   "tests": [
@@ -177,12 +178,7 @@
     "preparation_execution_id": "exec-d5ad04c99e2a4fc8bfc420ed0f4f331b",
     "build_execution_id": "exec-353631eb94a94c9482e7fb192fbb4def",
     "recipe_commands": "Successful effective commands with reusable path/test-name normalization; prepare-zip.py contains the actual accepted repacking algorithm",
-    "publication": "local-commit",
-    "layout_migration": {
-      "previous_schema": 3,
-      "previous_path": "apache/rocketmq/release-4.8.0/debian",
-      "scope": "layout and metadata only; no build/test rerun"
-    }
+    "publication": "local-commit"
   },
   "optional_omissions": [],
   "limitations": [
@@ -196,11 +192,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "6dd3c7d1abbaa3bd2be9eb7c297122aa143ebd96a4240a4f4a88ab1506bca6de"
-    },
-    {
-      "path": "adaptation.md",
-      "sha256": "8f5459bd0ca5313ebd71b03500b3f3e3450af166f50c75db00276bcadfd567ee"
+      "sha256": "375ee528bc52d8328817f8d99c74af82f46f822d94b86460e2f941afee31816a"
     },
     {
       "path": "scripts/docker-entrypoint.sh",
@@ -249,6 +241,10 @@
     {
       "path": "upstream/Dockerfile-ubuntu",
       "sha256": "66ff41e766df9b837162c912f51797e09b255b32a9d247c6226a3953f78e5e98"
+    },
+    {
+      "path": "recipe.md",
+      "sha256": "cb8c80ce802799b0180d188b9534198ffb058cb86b8908e723ec31269999651a"
     }
   ],
   "variant": "debian"

@@ -13,7 +13,9 @@
     {
       "cwd": "$WORKSPACE",
       "command": "set -eu\nsrc=emqx-src\npkg=emqx630-candidate/emqx-enterprise-6.3.0-debian-loongarch64.tar.gz\nexpected=fbf1f7a2df89598fc21b0ad0ba63de0677d28cd54f62f3283221286e7b43d48d\nactual=$(sha256sum \"$pkg\" | cut -d ' ' -f1)\ntest \"$actual\" = \"$expected\"\ntest \"$(sha256sum \"$src/emqx-enterprise-6.3.0-debian13-loong64.tar.gz\" | cut -d ' ' -f1)\" = \"$expected\"\ndocker buildx build --load --progress=plain --platform linux/loong64 \\\n  --build-arg BUILD_FROM=lcr.loongnix.cn/library/debian:14-slim \\\n  --build-arg RUN_FROM=lcr.loongnix.cn/library/debian:14-slim \\\n  --build-arg SOURCE_TYPE=tgz \\\n  --build-arg PROFILE=emqx-enterprise \\\n  --build-arg PKG_VSN=6.3.0 \\\n  -t emqx-enterprise:6.3.0-loong64-debian14 \\\n  -f \"$src/deploy/docker/Dockerfile\" \"$src\"",
-      "environment": {
+      "environment": {},
+      "execution_id": "exec-e5736f1c860b4a50ab715fcc0414996a",
+      "context": {
         "architecture": "loong64",
         "helper": "native LoongArch64 Debian helper based on the requested Debian 14 slim image",
         "docker_buildx": "0.29.1",
@@ -25,8 +27,7 @@
           "PROFILE": "emqx-enterprise",
           "PKG_VSN": "6.3.0"
         }
-      },
-      "execution_id": "exec-e5736f1c860b4a50ab715fcc0414996a"
+      }
     }
   ],
   "tests": [
@@ -48,11 +49,15 @@
     },
     {
       "path": "README.md",
-      "sha256": "36af93edf7f015e603c94eee6bc67643fb09c5bd7aecf68fbfbf952ac39ff3bd"
+      "sha256": "31ca8574b2c194882ec125556066eea46a7812300fb7995dbd938cf9710cfa8c"
     },
     {
       "path": "patches/loongarch.patch",
       "sha256": "57990d00740bd21dfc0005e83bc4e2379b75284c8e92f6592e7c303f4f778d5b"
+    },
+    {
+      "path": "recipe.md",
+      "sha256": "f0875de4ad3e17b1d406614792021e2d2205adde90da8a98c48b6f417533d493"
     }
   ],
   "images": [
@@ -134,13 +139,7 @@
     "accepted_dockerfile_sha256": "2c58c09a98e8e7a62bf97f23eaf42f90662cd2c4ca640d69468c73e2282c758b",
     "accepted_patch_sha256": "57990d00740bd21dfc0005e83bc4e2379b75284c8e92f6592e7c303f4f778d5b",
     "base_image": "lcr.loongnix.cn/library/debian:14-slim",
-    "base_image_id": "sha256:b2ef0a3db09e1bb568ef1e5387fa71117cd202411fa6819c4a126bf9374bc72b",
-    "original_producer": "bcla-2.0",
-    "layout_migration": {
-      "previous_schema": 3,
-      "previous_path": "emqx/emqx/v6.3.0/debian",
-      "scope": "layout and metadata only; no build/test rerun"
-    }
+    "base_image_id": "sha256:b2ef0a3db09e1bb568ef1e5387fa71117cd202411fa6819c4a126bf9374bc72b"
   },
   "variant": "debian"
 }

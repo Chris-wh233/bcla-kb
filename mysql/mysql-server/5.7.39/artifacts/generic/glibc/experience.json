@@ -9,15 +9,7 @@
     "task_id": "bcla-00d0795c080a429ea81eaef7970fb0af",
     "checkpoint_revision": 16,
     "evidence_origin": "Remote BCLA final accepted files, successful Generic rebuild/packaging/consumer executions and immutable image inspection",
-    "scope": "Native Linux Generic binary distribution and image assembly only",
-    "layout_migration": {
-      "previous_schema": 3,
-      "previous_path": "mysql/mysql-server/5.7.39/loongnix/dependencies/mysql-server-5.7.39",
-      "scope": "layout and metadata only; no build/test rerun"
-    },
-    "legacy_targets": [
-      "MySQL5.7.39 Linux Generic binary distribution"
-    ]
+    "scope": "Native Linux Generic binary distribution and image assembly only"
   },
   "kind": "artifact",
   "targets": [
@@ -28,27 +20,31 @@
       "cwd": "$WORKSPACE",
       "command": "cmake --build build --parallel 48",
       "environment": {
+        "WORKSPACE": "Writable absolute directory inside native helper"
+      },
+      "execution_id": "exec-4a666862b7c341c993ffb6a44da30a7c",
+      "context": {
         "architecture": "loongarch64",
         "base_image": "lcr.loongnix.cn/loongnix-server/loongnix-server:23.3@sha256:54c61a0ca717f1688fa5a6252a7e36a6e55f429c4d4bf00b4c9a97964b0b8e4e",
         "libc": "glibc 2.38",
         "gcc": "12.3.0",
-        "cmake": "3.30.5",
-        "WORKSPACE": "Writable absolute directory inside native helper"
-      },
-      "execution_id": "exec-4a666862b7c341c993ffb6a44da30a7c"
+        "cmake": "3.30.5"
+      }
     },
     {
       "cwd": "$WORKSPACE",
       "command": "cpack --config build/CPackConfig.cmake -G TXZ -B \"$PWD/artifacts/generic\" -D CPACK_PACKAGING_INSTALL_PREFIX=/ -D CPACK_INCLUDE_TOPLEVEL_DIRECTORY=ON -D CPACK_STRIP_FILES=ON -D CPACK_THREADS=8",
       "environment": {
+        "WORKSPACE": "Writable absolute directory inside native helper"
+      },
+      "execution_id": "exec-e0e3e9049c204231b8928ca9660c9d7f",
+      "context": {
         "architecture": "loongarch64",
         "base_image": "lcr.loongnix.cn/loongnix-server/loongnix-server:23.3@sha256:54c61a0ca717f1688fa5a6252a7e36a6e55f429c4d4bf00b4c9a97964b0b8e4e",
         "libc": "glibc 2.38",
         "gcc": "12.3.0",
-        "cmake": "3.30.5",
-        "WORKSPACE": "Writable absolute directory inside native helper"
-      },
-      "execution_id": "exec-e0e3e9049c204231b8928ca9660c9d7f"
+        "cmake": "3.30.5"
+      }
     }
   ],
   "tests": [
@@ -138,11 +134,7 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "a85afb966ce1da90598d9d95e0f4a49925080badce8e3de7b4e732745c239055"
-    },
-    {
-      "path": "adaptation.md",
-      "sha256": "bdc9a8ea85b07d6bea030515c9409c588738fb3a7291fbd3053be20fc8053124"
+      "sha256": "84032a278aa15883401e0195d8b3f44baf50711e7d92069324ba12bf676ebb19"
     },
     {
       "path": "build-config.json",
@@ -150,7 +142,7 @@
     },
     {
       "path": "build-evidence.json",
-      "sha256": "bbb80751e00c10133e516b205f249cf363f04f68e857c19fb6480dd7ff789def"
+      "sha256": "f41a6ce6229b70fd6c0b5dfe89a5edc60866b9e1deb90124c6544b17cef42a13"
     },
     {
       "path": "ctest-summary.json",
@@ -175,6 +167,10 @@
     {
       "path": "source.json",
       "sha256": "6f24ace41a4c38ecc189d7da1a2a1df09916067433257e7f4576499f8576345e"
+    },
+    {
+      "path": "recipe.md",
+      "sha256": "be9f1959723f27084efa1be059491d1a107818ecefe8a97a2f27c2500dc9229e"
     }
   ],
   "artifact_type": "generic",
@@ -188,5 +184,9 @@
     "recipe": "../../../images/loongnix",
     "purpose": "historical consumer/setup evidence, not a recipe dependency"
   },
-  "route": "generic"
+  "route": "generic",
+  "reproduction": {
+    "from_scratch_verified": false,
+    "scope": "Accepted source production/packaging and consumer checks passed; a complete fresh-workspace run is not independently recorded. See recipe.md."
+  }
 }

@@ -13,16 +13,17 @@
     {
       "cwd": "${IMAGE_CONTEXT}",
       "command": "docker build -t lcr.loongnix.cn/library/nginx:1.22.1-alpine .",
-      "environment": {
+      "environment": {},
+      "execution_id": "image-history:sha256:06fdb06b2cfec3cfaf6166fc054b9fefc7fc6937b16afc8e02a270db1639859f",
+      "evidence": "verification/existing-evidence.json",
+      "description": "User built this maker image; its immutable build history matches the retained Dockerfile RUN. This command is the reusable invocation; original user build flags are not fully logged.",
+      "context": {
         "platform": "linux/loong64",
         "base": "lcr.loongnix.cn/library/alpine:3.24.4",
         "compiler": "GCC 15.2.0",
         "libc": "musl 1.2.6",
         "network": "Required during image build for pinned source downloads and signed Alpine v3.24 packages"
-      },
-      "execution_id": "image-history:sha256:06fdb06b2cfec3cfaf6166fc054b9fefc7fc6937b16afc8e02a270db1639859f",
-      "evidence": "verification/existing-evidence.json",
-      "description": "User built this maker image; its immutable build history matches the retained Dockerfile RUN. This command is the reusable invocation; original user build flags are not fully logged."
+      }
     }
   ],
   "tests": [
@@ -69,15 +70,11 @@
     },
     {
       "path": "README.md",
-      "sha256": "c9dce05864c28c98ceed4deda6cf04377cc042a5cdda42a6f98873aaa7c8398b"
+      "sha256": "201984b756f7dde3de057b7930c42c1831fbd667a0731ad574988fdb984d514c"
     },
     {
       "path": "abuild-compat.conf",
       "sha256": "2ed6746e1065dd1dd145503c93f4cff1ef6b38e5119f1c61f5cba91808a60b28"
-    },
-    {
-      "path": "adaptation.md",
-      "sha256": "dba50d5e69bbdceab0f14886818b3c17a4e75d28533b231131813bc894c1d910"
     },
     {
       "path": "docker-entrypoint.sh",
@@ -117,11 +114,15 @@
     },
     {
       "path": "verification/existing-evidence.json",
-      "sha256": "7fd6e5df95415171b5730eba4caa86b2c2333d93cd632b5b8e9e9e767f4aefd5"
+      "sha256": "fce9a692c9e2b50e7be4de89122ee071396bc4f0c1555ed68d4c8edbcf2c427d"
     },
     {
       "path": "verification/runtime-inventory.txt",
       "sha256": "4c42232db044469c761513fcc8a2d5c533e72974970ce8944d0e5dd5617fb943"
+    },
+    {
+      "path": "recipe.md",
+      "sha256": "2ec6318c989275999776101c94b906a2cecba5e515809515db2d4bd24feb8161"
     }
   ],
   "images": [
@@ -201,13 +202,7 @@
     "checkpoint_revision": 12,
     "original_task_scope": "Source identities and compatibility fixes; original task image is superseded for recipe reuse",
     "accepted_flow": "Subsequent upstream-style single-stage maker image, built by user and runtime-tested in this conversation",
-    "supplemental_evidence": "verification/existing-evidence.json",
-    "revision_scope": "Rewrite of latest local recipe commit at user request; no BCLA task mutation and no new build or runtime test",
-    "layout_migration": {
-      "previous_schema": 3,
-      "previous_path": "nginx/docker-nginx/1.22.1/alpine",
-      "scope": "layout and metadata only; no build/test rerun"
-    }
+    "supplemental_evidence": "verification/existing-evidence.json"
   },
   "optional_omissions": [],
   "variant": "alpine"

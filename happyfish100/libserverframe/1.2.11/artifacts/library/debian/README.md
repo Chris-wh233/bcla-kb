@@ -1,9 +1,14 @@
-# libserverframe 1.2.11
+# libserverframe 1.2.11 / Debian
+先准备[libfastcommon](../../../../../libfastcommon/1.0.83/artifacts/library/debian/README.md)，使用相同原生 Debian/glibc 工具链。WORKSPACE、ROOTFS 分别为工作区和共享安装树。
 
-Source: https://github.com/happyfish100/libserverframe/tree/848077797b9de6cbb47abad14a472cce78896d41
-Resolved content identity: 848077797b9de6cbb47abad14a472cce78896d41
-Produced native output: `usr/lib/libserverframe.so`, SHA256 `3bd9afc372e726f00857e54779338565bd673180b4747160dff0039dccb96779`.
-Consumers: FastDFS 6.15.3, nginx FastDFS module.
+```sh
+git clone --branch V1.2.11 https://github.com/happyfish100/libserverframe "$WORKSPACE/deps/libserverframe"
+git -C "$WORKSPACE/deps/libserverframe" checkout --detach 848077797b9de6cbb47abad14a472cce78896d41
+cd "$WORKSPACE/deps/libserverframe"
+./make.sh
+./make.sh install
+DESTDIR="$ROOTFS" ./make.sh install
+```
 
-Follow the parent ../../../../../fastdfs/v6.15.3/images/debian/README.md input preparation and ordered build; ROOTFS is `$WORKSPACE/artifacts/rootfs`. Build commands are extracted from the accepted build-native.sh, executed by exec-cb3a5b08276544c591d6e3e666d951a0. The original output was tested in its real FastDFS image consumer by exec-9f6bc1e1341c41a3ac569be64cb0a74e. These IDs are local evidence references. Native ABI: ELF64 LoongArch LP64D with Debian glibc2.43. There is no separate image or standalone test-only replacement artifact.
+已验证由 FastDFS 和 Nginx 模块消费，无本项目源码补丁。依赖顺序与测试边界见 [recipe.md](recipe.md)。
 

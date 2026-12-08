@@ -9,12 +9,7 @@
     "task_id": "bcla-00d0795c080a429ea81eaef7970fb0af",
     "checkpoint_revision": 16,
     "evidence_origin": "Remote BCLA final accepted files, successful Generic rebuild/packaging/consumer executions and immutable image inspection",
-    "scope": "Native Linux Generic binary distribution and image assembly only",
-    "layout_migration": {
-      "previous_schema": 3,
-      "previous_path": "mysql/mysql-server/5.7.39/loongnix/dependencies/googletest-1.8.0",
-      "scope": "layout and metadata only; no build/test rerun"
-    }
+    "scope": "Native Linux Generic binary distribution and image assembly only"
   },
   "kind": "dependency",
   "targets": [
@@ -25,14 +20,16 @@
       "cwd": "$WORKSPACE",
       "command": "cmake --build build --parallel 48",
       "environment": {
+        "WORKSPACE": "Writable absolute directory inside native helper"
+      },
+      "execution_id": "exec-4a666862b7c341c993ffb6a44da30a7c",
+      "context": {
         "architecture": "loongarch64",
         "base_image": "lcr.loongnix.cn/loongnix-server/loongnix-server:23.3@sha256:54c61a0ca717f1688fa5a6252a7e36a6e55f429c4d4bf00b4c9a97964b0b8e4e",
         "libc": "glibc 2.38",
         "gcc": "12.3.0",
-        "cmake": "3.30.5",
-        "WORKSPACE": "Writable absolute directory inside native helper"
-      },
-      "execution_id": "exec-4a666862b7c341c993ffb6a44da30a7c"
+        "cmake": "3.30.5"
+      }
     }
   ],
   "tests": [
@@ -70,11 +67,15 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "a5a66fd604d5513601fc4a97e92ac9d3cf0acbcf083737cc7f4c82da3161b2dd"
+      "sha256": "47227ae0a1484f6d8dbc97cc6e535513ece3ecb4f9c9cc0594c0c898e1372b94"
     },
     {
       "path": "source.json",
       "sha256": "adfc11ac93bb1f3b4e1c558bd92ffeea8f5f5a8f49440ea035ddcef166d90604"
+    },
+    {
+      "path": "recipe.md",
+      "sha256": "764fc195839d8c06fa4b8626c28e10144b719fd49c1aed9cc52144442a58cf8f"
     }
   ]
 }

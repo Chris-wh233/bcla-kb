@@ -7,12 +7,7 @@
   "resolved_commit": "dc86e412f18b36ce271f791026714e8caa0ec919",
   "provenance": {
     "task_id": "bcla-1e7c8928576a4f4293b8c339b66aa5f8",
-    "checkpoint_revision": 21,
-    "layout_migration": {
-      "previous_schema": 3,
-      "previous_path": "mysql/mysql-server/8.4.0/debian",
-      "scope": "layout and metadata only; no build/test rerun"
-    }
+    "checkpoint_revision": 21
   },
   "kind": "image",
   "targets": [
@@ -23,11 +18,13 @@
       "cwd": "$IMAGE_CONTEXT",
       "command": "docker build --network=none --tag mysql:8.4.0-loong64-timerfix .",
       "environment": {
-        "architecture": "loong64",
-        "DOCKER_HOST": "unix:///var/run/docker.sock",
-        "prepared_inputs": "nine MySQL DEBs and seventy runtime OS DEBs, exact accepted Dockerfile/entrypoint"
+        "DOCKER_HOST": "unix:///var/run/docker.sock"
       },
-      "execution_id": "exec-e9f8126c72524e238c68ff6aaecc8714"
+      "execution_id": "exec-e9f8126c72524e238c68ff6aaecc8714",
+      "context": {
+        "architecture": "loong64",
+        "prepared_inputs": "nine MySQL DEBs and seventy runtime OS DEBs, exact accepted Dockerfile/entrypoint"
+      }
     }
   ],
   "tests": [
@@ -125,11 +122,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "5d20543d65ee63e04c97404acfe284ea7c30a7b28a0d3a1470cb7283c41ba7b7"
-    },
-    {
-      "path": "adaptation.md",
-      "sha256": "b4b3b1bb203d3feae1df41eec5e194dda9e5fe08bcabcf38c88c9471b0b4abdb"
+      "sha256": "a8162e17a0fd151452f56fa8211730b8361bc7fe8e83985043b40fdd4df89c9b"
     },
     {
       "path": "docker-entrypoint.sh",
@@ -158,8 +151,18 @@
     {
       "path": "verification.json",
       "sha256": "2ee886c6af3af2b9ab245754dafa7b4850e8227def66e193aa120eadf480e777"
+    },
+    {
+      "path": "recipe.md",
+      "sha256": "d6dd5c49c40d2d1d0f54dfa5bff9920130200e4385ffce7e3c8659c7a3e4171e"
     }
   ],
   "variant": "debian",
-  "route": "deb"
+  "route": "deb",
+  "reproduction": {
+    "from_scratch_verified": false,
+    "required_recovery": [
+      "Prepare all9MySQLruntime DEBs and70system DEBs. If exact system package versions cannot be reacquired,resolve and verify a new compatible set rather than claiming the accepted output identity."
+    ]
+  }
 }

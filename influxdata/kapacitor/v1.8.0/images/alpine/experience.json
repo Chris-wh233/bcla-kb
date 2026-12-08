@@ -13,11 +13,12 @@
     {
       "cwd": "$WORKSPACE",
       "command": "docker build --pull=false -f Dockerfile.loong64-alpine -t kapacitor:1.8.0-alpine-loong64 .",
-      "environment": {
+      "environment": {},
+      "execution_id": "exec-ce2c17578c6745f08e5f5ca672af215e",
+      "context": {
         "base_image": "lcr.loongnix.cn/library/alpine@sha256:27cd2f3391166f399fa38eba6fe63a662114d99c1ccc62838471e03b9f4a0394",
         "runtime": "Alpine 3.24.2"
-      },
-      "execution_id": "exec-ce2c17578c6745f08e5f5ca672af215e"
+      }
     }
   ],
   "tests": [
@@ -39,15 +40,15 @@
     },
     {
       "path": "README.md",
-      "sha256": "23c57be334adc6f07fc74bbed3cfe02fc74e0413851a43113e13b82be239d241"
-    },
-    {
-      "path": "adaptation.md",
-      "sha256": "5eb9431a9728055f119dc6cda5380fb19436027147c1d2b97da59f476b9d6a2f"
+      "sha256": "22dfb895f4c2f3182e187702f04964c41d42fb913bee8539fe7252533020ddc8"
     },
     {
       "path": "patches/loongarch.patch",
       "sha256": "2efba78158b135758b3ba3fba062304718fd544fc93f3992116b8c62f89a3be7"
+    },
+    {
+      "path": "recipe.md",
+      "sha256": "ddfb99f7795675d8726c0fcacaea747562a878c6aad9acedf3d274bbbe03ab1c"
     }
   ],
   "images": [
@@ -147,13 +148,13 @@
     "checkpoint_revision": 9,
     "accepted_dockerfile_sha256": "3f815f009775446f7ffcb5f655d753bf5036abfcf036d9f46ffa601c242f3eff",
     "official_runtime_repository": "https://github.com/influxdata/influxdata-docker",
-    "official_runtime_commit": "919cb35e19cfc9f48239b21455a5852f0ab4bd55",
-    "original_producer": "bcla-2.0",
-    "layout_migration": {
-      "previous_schema": 3,
-      "previous_path": "influxdata/kapacitor/v1.8.0/alpine",
-      "scope": "layout and metadata only; no build/test rerun"
-    }
+    "official_runtime_commit": "919cb35e19cfc9f48239b21455a5852f0ab4bd55"
   },
-  "variant": "alpine"
+  "variant": "alpine",
+  "reproduction": {
+    "from_scratch_verified": false,
+    "required_recovery": [
+      "For source reproduction, satisfy the linked Flux lockfile requirement. Image assembly can use already validated static binaries without reconstructing that producer."
+    ]
+  }
 }

@@ -12,50 +12,48 @@
   ],
   "provenance": {
     "task_id": "bcla-3d2b5f53fe8f42b6af08bb81219d7569",
-    "checkpoint_revision": 9,
-    "layout_migration": {
-      "previous_schema": 3,
-      "previous_path": "happyfish100/fastdfs/v6.15.3/debian",
-      "scope": "layout and metadata only; no build/test rerun"
-    }
+    "checkpoint_revision": 9
   },
   "resolved_version": "V6.15.3",
   "build": [
     {
       "cwd": "$WORKSPACE",
       "command": "./build-native.sh",
-      "environment": {
+      "environment": {},
+      "execution_id": "exec-cb3a5b08276544c591d6e3e666d951a0",
+      "context": {
         "architecture": "native linux/loong64",
         "abi": "glibc 2.43, LP64D",
         "helper_base": "lcr.loongnix.cn/library/debian@sha256:f5ef929388a56fb070c8c86cd572e70b0241f13a227c624c36260ef067f43d2b",
         "compiler": "GCC 16.2.0 (Debian 16.2.0-4)",
         "make": "GNU Make 4.4.1"
-      },
-      "execution_id": "exec-cb3a5b08276544c591d6e3e666d951a0"
+      }
     },
     {
       "cwd": "$WORKSPACE",
       "command": "sed -i \"s/^thread_stack_size[[:space:]]*=.*/thread_stack_size=512KB/\" artifacts/rootfs/etc/fdfs/tracker.conf",
-      "environment": {
+      "environment": {},
+      "execution_id": "exec-0fb26dd817684c5399b9826fa45a87b2",
+      "context": {
         "architecture": "native linux/loong64",
         "abi": "glibc 2.43, LP64D",
         "helper_base": "lcr.loongnix.cn/library/debian@sha256:f5ef929388a56fb070c8c86cd572e70b0241f13a227c624c36260ef067f43d2b",
         "compiler": "GCC 16.2.0 (Debian 16.2.0-4)",
         "make": "GNU Make 4.4.1"
-      },
-      "execution_id": "exec-0fb26dd817684c5399b9826fa45a87b2"
+      }
     },
     {
       "cwd": "$WORKSPACE",
       "command": "DOCKER_BUILDKIT=0 docker build --network=none -t happyfish100/fastdfs:6.15.3-loong64 -t fastdfs:6.15.3-loong64 .",
-      "environment": {
+      "environment": {},
+      "execution_id": "exec-0fb26dd817684c5399b9826fa45a87b2",
+      "context": {
         "architecture": "native linux/loong64",
         "abi": "glibc 2.43, LP64D",
         "helper_base": "lcr.loongnix.cn/library/debian@sha256:f5ef929388a56fb070c8c86cd572e70b0241f13a227c624c36260ef067f43d2b",
         "compiler": "GCC 16.2.0 (Debian 16.2.0-4)",
         "make": "GNU Make 4.4.1"
-      },
-      "execution_id": "exec-0fb26dd817684c5399b9826fa45a87b2"
+      }
     }
   ],
   "tests": [
@@ -213,11 +211,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "77c01d36c67c9284ccda68416f22dc9527b6ef3c86e13e2c3709377be42ba160"
-    },
-    {
-      "path": "adaptation.md",
-      "sha256": "4acd605d607896c94e6c524740e0061eeb495b7ec7a1428716fd5e7106b5114e"
+      "sha256": "46c7d7712d6116911cb63236f530c8439ef0f9a396b6d903465787acba1f20ff"
     },
     {
       "path": "build-native.sh",
@@ -238,6 +232,10 @@
     {
       "path": "tests/read-write.sh",
       "sha256": "41fce6022f49c3c033a0fd27e1eb6056694210f4b650e0e6c7171bb1f81d9d1c"
+    },
+    {
+      "path": "recipe.md",
+      "sha256": "adf328de07d41a2c8e78d40e4f971a843db278156bef57670c424a443127c9a5"
     }
   ],
   "variant": "debian"

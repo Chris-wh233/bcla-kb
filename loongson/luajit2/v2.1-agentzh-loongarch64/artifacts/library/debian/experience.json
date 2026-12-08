@@ -13,12 +13,13 @@
     {
       "cwd": "$WORKSPACE",
       "command": "git clone --depth=1 --branch v2.1-agentzh-loongarch64 https://github.com/loongson/luajit2.git luajit2-loongarch64 && make -C luajit2-loongarch64 clean && make -C luajit2-loongarch64 -j$(nproc) XCFLAGS=\"-DLUAJIT_NUMMODE=2 -DLUAJIT_ENABLE_LUA52COMPAT\" && rm -rf /tmp/loongson-luajit-stage && make -C luajit2-loongarch64 install PREFIX=/tmp/loongson-luajit-stage",
-      "environment": {
+      "environment": {},
+      "execution_id": "exec-dd923bb8a38447f59f5c8d0d0ed974b5",
+      "context": {
         "architecture": "native loong64",
         "abi": "Debian/glibc",
         "xcflags": "-DLUAJIT_NUMMODE=2 -DLUAJIT_ENABLE_LUA52COMPAT"
-      },
-      "execution_id": "exec-dd923bb8a38447f59f5c8d0d0ed974b5"
+      }
     }
   ],
   "tests": [
@@ -63,20 +64,16 @@
   },
   "provenance": {
     "task_id": "bcla-0c134f6c85fb4487905d32088b2dacc8",
-    "checkpoint_revision": 82,
-    "layout_migration": {
-      "previous_schema": 3,
-      "previous_path": "apache/apisix/3.12.0/debian/dependencies/luajit2-v2.1-agentzh-loongarch64",
-      "scope": "layout and metadata only; no build/test rerun"
-    },
-    "legacy_targets": [
-      "loong64"
-    ]
+    "checkpoint_revision": 82
   },
   "files": [
     {
       "path": "README.md",
-      "sha256": "20882723c39549a4e96733a760cdb4b4586dfec57540ffd057555f6af6acfe7c"
+      "sha256": "b93c2d266fffce1cd157c0c2429f548dd0b84df093544e5a6455692d8bdf3303"
+    },
+    {
+      "path": "recipe.md",
+      "sha256": "71bab2749f486d9164abb73ac223d54e1f1ad5a6e3be46bb20ffe35b7099a325"
     }
   ],
   "artifact_type": "library",

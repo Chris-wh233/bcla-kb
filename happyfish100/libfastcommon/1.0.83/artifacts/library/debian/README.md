@@ -1,9 +1,17 @@
-# libfastcommon 1.0.83
+# libfastcommon 1.0.83 / Debian
+在与 FastDFS 一致的原生 Debian/glibc 辅助容器中执行。WORKSPACE 为工作区，RECIPE_DIR 为本目录，ROOTFS 为可写安装树。
 
-Source: https://github.com/happyfish100/libfastcommon/tree/ccc84945d397762e9d043a8436048966b9f95fe4 + upstream e009d750a5f2288fcdb6c1aba0a0a54a65f184f0
-Resolved content identity: ccc84945d397762e9d043a8436048966b9f95fe4
-Produced native output: `usr/lib/libfastcommon.so`, SHA256 `4fc8b545bf9464d7de645aa5f19c997fed037dcc24befc6c8efea9bc3cc3b5e4`.
-Consumers: libserverframe, FastDFS 6.15.3, nginx FastDFS module.
+```sh
+mkdir -p "$WORKSPACE/deps" "$ROOTFS"
+git clone --branch V1.0.83 https://github.com/happyfish100/libfastcommon "$WORKSPACE/deps/libfastcommon"
+git -C "$WORKSPACE/deps/libfastcommon" checkout --detach ccc84945d397762e9d043a8436048966b9f95fe4
+cd "$WORKSPACE/deps/libfastcommon"
+# 回移上游接口修复，提供 FastDFS storage 使用的 free_queue_task_arg_offset。
+git apply "$RECIPE_DIR/patches/loongarch.patch"
+./make.sh
+./make.sh install
+DESTDIR="$ROOTFS" ./make.sh install
+```
 
-Follow the parent ../../../../../fastdfs/v6.15.3/images/debian/README.md input preparation and ordered build; ROOTFS is `$WORKSPACE/artifacts/rootfs`. Build commands are extracted from the accepted build-native.sh, executed by exec-cb3a5b08276544c591d6e3e666d951a0. The original output was tested in its real FastDFS image consumer by exec-9f6bc1e1341c41a3ac569be64cb0a74e. These IDs are local evidence references. Native ABI: ELF64 LoongArch LP64D with Debian glibc2.43. There is no separate image or standalone test-only replacement artifact.
+同时安装到辅助环境和 ROOTFS，分别供后续编译及最终打包使用。已通过 FastDFS/Nginx 消费验证；适配依据及输出范围见 [recipe.md](recipe.md)。
 

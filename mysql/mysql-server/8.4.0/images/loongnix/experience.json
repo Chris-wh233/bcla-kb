@@ -8,13 +8,7 @@
   "provenance": {
     "task_id": "bcla-d1d59653e8aa4eb38b95667bda3b28d6",
     "checkpoint_revision": 16,
-    "evidence_origin": "remote BCLA accepted files and execution records; immutable image inspected during generation",
-    "generation_destination": "local knowledge generation checkout/main",
-    "layout_migration": {
-      "previous_schema": 3,
-      "previous_path": "mysql/mysql-server/8.4.0/loongnix",
-      "scope": "layout and metadata only; no build/test rerun"
-    }
+    "evidence_origin": "Remote BCLA accepted files, execution records and immutable image inspection."
   },
   "kind": "image",
   "variant": "loongnix",
@@ -26,11 +20,13 @@
       "cwd": "$WORKSPACE",
       "command": "docker build -t mysql:8.4.0-loongnix23.3 image",
       "environment": {
-        "architecture": "loong64",
-        "IMAGE_CONTEXT": "$WORKSPACE/image",
-        "prepared_inputs": "Six checksum-matched runtime RPMs, native static gosu, exact accepted Dockerfile and entrypoint"
+        "IMAGE_CONTEXT": "$WORKSPACE/image"
       },
-      "execution_id": "exec-bff993abf06a4f45a32767ba85bad7b3"
+      "execution_id": "exec-bff993abf06a4f45a32767ba85bad7b3",
+      "context": {
+        "architecture": "loong64",
+        "prepared_inputs": "Six checksum-matched runtime RPMs, native static gosu, exact accepted Dockerfile and entrypoint"
+      }
     }
   ],
   "tests": [
@@ -75,7 +71,7 @@
         "libc": "glibc 2.38",
         "architecture": "loong64",
         "base_image_id": "sha256:109cc84dbd7ff481ff9987b199da5bb5d6d67abf37849660a62ea47943b96b90",
-        "evidence": "Exact accepted Dockerfile FROM and successful build ancestry; original rpm-q-glibc execution; final runtime os-release and loader audit. Final image inspected again during generation."
+        "evidence": "Accepted Dockerfile FROM, image ancestry, rpm-q-glibc, final runtime os-release and loader audit."
       }
     }
   ],
@@ -128,15 +124,11 @@
     },
     {
       "path": "README.md",
-      "sha256": "d0407c1efddbe8200fa325fca922d807f4bf5aec5ae2b29a6e25f543e1e87931"
+      "sha256": "3a9519be9382e866d3de01b852134e427b9424c356185336bb4b297c3bacb793"
     },
     {
       "path": "RPM-SHA256SUMS",
       "sha256": "b85659b69a6dc0eb9f1cfa1ee8d945a22dee5a2cde4e2ba255991353188a8143"
-    },
-    {
-      "path": "adaptation.md",
-      "sha256": "a3dbbdc999a0cdcf8c70ad14d239f9455054adac9badcb728b3fbc8369d83951"
     },
     {
       "path": "docker-entrypoint.sh",
@@ -144,7 +136,7 @@
     },
     {
       "path": "gosu.json",
-      "sha256": "5790ea46d6d0b6788cda69f40c5f616c4dd313a08d10ae3dd85ad9c2f7e95c44"
+      "sha256": "324932ea8cf5b134a371ba4f2f3084f28ed4292ca03a4023dce4bc90969a5c65"
     },
     {
       "path": "image-archive.json",
@@ -164,11 +156,11 @@
     },
     {
       "path": "runtime-base.json",
-      "sha256": "81a24ec00c1297e51bd0fb28ab8698a426ceccbe5eef95dee1a06976a974b64d"
+      "sha256": "1b45d6fbe60cff5924552ba404d9da95296248e541512c0b866876f0c41886b6"
     },
     {
       "path": "source-provenance.json",
-      "sha256": "854acaab6617f722f2cb0372dedb942b9a9aafef93898aaa353b58df58aed2a8"
+      "sha256": "5e8730752f9080d75ccef489d2eb07e2ec390719b21d6cd6f405dc66c71a4751"
     },
     {
       "path": "unit-results.json",
@@ -181,7 +173,17 @@
     {
       "path": "verification.json",
       "sha256": "d597ecc7c5ad25bcf341d3c2700ecdfcb25fa3a5c8ca0a2c3dee8c5567dd1fe9"
+    },
+    {
+      "path": "recipe.md",
+      "sha256": "911643cdd1b3becd83a5bea42f44125a43472fba8c77bc085aae2d087d95ce51"
     }
   ],
-  "route": "rpm"
+  "route": "rpm",
+  "reproduction": {
+    "from_scratch_verified": false,
+    "required_recovery": [
+      "Obtain the manifest-selected RPMs and recorded static gosu source;the checkout stores build evidence and definitions,not those binaries."
+    ]
+  }
 }

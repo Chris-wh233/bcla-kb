@@ -41,6 +41,6 @@
     "consumer": "exec gosu --version and gosu nobody true under Loongnix23.3 passed",
     "architecture": "loongarch64",
     "abi": "statically linked native Go executable; exercised on Loongnix23.3",
-    "acquisition": "Extract /usr/sbin/gosu from source_image with docker create/docker cp; verify this SHA256 before COPY. No MySQL binaries from that image are reused."
+    "acquisition": "Extract the native static /usr/sbin/gosu from source_image with docker create/docker cp; verify native execution in the target runtime. MySQL binaries come from the specified producer."
   }
 }

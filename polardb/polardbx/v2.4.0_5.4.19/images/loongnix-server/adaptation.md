@@ -1,7 +1,0 @@
-# LoongArch64 adaptations
-
-The final image preserves the upstream `polardbx/docker` layout and uses the upstream `docker/image-build.sh` and root Makefile flow. The accepted Dockerfile changes the original CentOS/yum runtime to Loongnix Server 23.3/DNF, installs OpenJDK 11 development packages and sets `JAVA_HOME`/`PATH`, adds runtime `libtirpc` and `bc`, and keeps the upstream `run.tar.gz`, entrypoint and watchdog arrangement.
-
-`patches/loongarch.patch` combines only the accepted source changes needed by the upstream component builds. The parent Makefile selects system OpenSSL for GMS. DN/GMS changes add LoongArch-compatible atomic/event handling and portability support in ICU, PolarX RPC, Lizard RPL and NDB portlib. CN changes configure the LoongArch Maven repository, use the local Protobuf 3.17.3 generator for ORC, pin/exclude conflicting gRPC transitive dependencies for assembly, and package the LoongArch Sigar library. CDC changes remove the unsupported legacy OS/architecture detector, configure the LoongArch Maven repository, and package Sigar. File paths in the combined patch are rooted at the parent source checkout (`build/polardbx-*`).
-
-Sigar is maintained as a separate flat dependency recipe because its JNI library is built from upstream source and consumed by both CN and CDC. Protobuf is also separate because its architecture-specific `protoc` is a build-time generator consumed by CN's ORC source generation. Their exact patches, GNU config scripts, acquisition details and output identities are recorded under `dependencies/`.

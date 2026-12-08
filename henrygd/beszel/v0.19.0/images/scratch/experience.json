@@ -13,7 +13,9 @@
     {
       "cwd": "$WORKSPACE/beszel",
       "command": "docker build --build-arg TARGETOS=linux --build-arg TARGETARCH=loong64 -f internal/dockerfile_hub -t beszel:0.19.0-loong64 .",
-      "environment": {
+      "environment": {},
+      "execution_id": "exec-987db1150aa042a3bc2d735bdd738057",
+      "context": {
         "architecture": "loong64",
         "helper": "Native LoongArch64 Debian forky helper with Docker socket; unzip 6.0-31 used to extract the supplied frontend ZIP.",
         "docker_cli": "28.5.2 using the legacy builder",
@@ -27,8 +29,7 @@
           "TARGETOS": "linux",
           "TARGETARCH": "loong64"
         }
-      },
-      "execution_id": "exec-987db1150aa042a3bc2d735bdd738057"
+      }
     }
   ],
   "tests": [
@@ -45,15 +46,15 @@
     },
     {
       "path": "README.md",
-      "sha256": "ed3dcf71a4e35b464e4efa4deb981d7ebb16099d4bcc72a5386fe04827175447"
-    },
-    {
-      "path": "adaptation.md",
-      "sha256": "2aa1caa84289399ce1f0dc9131b52c512dc326e69750abdea7c3f2291b871983"
+      "sha256": "6d87d6cc9619b40b254301ef643dde997f3645c2553bdb6480096ae64ce4ac0e"
     },
     {
       "path": "patches/loongarch.patch",
       "sha256": "2b366232d20feef85c0af3fe5fc4059d82d6dbb193b4ab7b9d85965a92fa6038"
+    },
+    {
+      "path": "recipe.md",
+      "sha256": "90dfbff78356f513106f895e8e392193b19736e2360756f2c17cd031ab895a3a"
     }
   ],
   "images": [
@@ -128,12 +129,13 @@
     "task_id": "bcla-b8fe1bffd2a6414aa44f0964b4a194c4",
     "checkpoint_revision": 35,
     "accepted_dockerfile_sha256": "7bc7fc553755fe550f03eb8542430cb9500efa76cc7698f2f366474e2e0472cb",
-    "accepted_patch_sha256": "2b366232d20feef85c0af3fe5fc4059d82d6dbb193b4ab7b9d85965a92fa6038",
-    "layout_migration": {
-      "previous_schema": 3,
-      "previous_path": "henrygd/beszel/v0.19.0/scratch",
-      "scope": "layout and metadata only; no build/test rerun"
-    }
+    "accepted_patch_sha256": "2b366232d20feef85c0af3fe5fc4059d82d6dbb193b4ab7b9d85965a92fa6038"
   },
-  "variant": "scratch"
+  "variant": "scratch",
+  "reproduction": {
+    "from_scratch_verified": false,
+    "required_recovery": [
+      "The frontend ZIP is an external prerequisite and is not stored in this checkout; obtain v0.19.0 output with the documented root layout before building."
+    ]
+  }
 }

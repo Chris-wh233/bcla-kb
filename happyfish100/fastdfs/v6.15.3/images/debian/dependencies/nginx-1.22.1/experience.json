@@ -11,12 +11,7 @@
   ],
   "provenance": {
     "task_id": "bcla-3d2b5f53fe8f42b6af08bb81219d7569",
-    "checkpoint_revision": 9,
-    "layout_migration": {
-      "previous_schema": 3,
-      "previous_path": "happyfish100/fastdfs/v6.15.3/debian/dependencies/nginx-1.22.1",
-      "scope": "layout and metadata only; no build/test rerun"
-    }
+    "checkpoint_revision": 9
   },
   "applicability": {
     "required_files": [
@@ -38,14 +33,15 @@
     {
       "cwd": "$WORKSPACE/deps/nginx-1.22.1",
       "command": "./configure --add-module=\"$WORKSPACE/deps/fastdfs-nginx-module/src\" && make -j4 && make install && make DESTDIR=\"$ROOTFS\" install",
-      "environment": {
+      "environment": {},
+      "execution_id": "exec-cb3a5b08276544c591d6e3e666d951a0",
+      "context": {
         "architecture": "native linux/loong64",
         "abi": "glibc 2.43, LP64D",
         "helper_base": "lcr.loongnix.cn/library/debian@sha256:f5ef929388a56fb070c8c86cd572e70b0241f13a227c624c36260ef067f43d2b",
         "compiler": "GCC 16.2.0 (Debian 16.2.0-4)",
         "make": "GNU Make 4.4.1"
-      },
-      "execution_id": "exec-cb3a5b08276544c591d6e3e666d951a0"
+      }
     }
   ],
   "tests": [
@@ -104,7 +100,11 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "e71a2f4879f8056811f6b923c8a3077bac2d546310f3e9ed4cddd471bbaf31a9"
+      "sha256": "b544026e0ea43b92716d51d03821c0d05ac9a7c0dde9743ff353c4d1c20989da"
+    },
+    {
+      "path": "recipe.md",
+      "sha256": "eb35bb521c23b2b5ca99ed4781b34656bfc8d475961833fbae30dfbbcb220451"
     }
   ]
 }

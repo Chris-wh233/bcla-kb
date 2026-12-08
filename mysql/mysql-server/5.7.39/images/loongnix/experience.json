@@ -9,12 +9,7 @@
     "task_id": "bcla-00d0795c080a429ea81eaef7970fb0af",
     "checkpoint_revision": 16,
     "evidence_origin": "Remote BCLA final accepted files, successful Generic rebuild/packaging/consumer executions and immutable image inspection",
-    "scope": "Native Linux Generic binary distribution and image assembly only",
-    "layout_migration": {
-      "previous_schema": 3,
-      "previous_path": "mysql/mysql-server/5.7.39/loongnix",
-      "scope": "layout and metadata only; no build/test rerun"
-    }
+    "scope": "Native Linux Generic binary distribution and image assembly only"
   },
   "kind": "image",
   "variant": "loongnix",
@@ -26,14 +21,16 @@
       "cwd": "$WORKSPACE",
       "command": "docker --host unix:///var/run/docker.sock build -t mysql:5.7.39-loongnix23.3 image-generic",
       "environment": {
+        "WORKSPACE": "Writable absolute directory inside native helper"
+      },
+      "execution_id": "exec-27adcdb70e594029a06db28f1e137edd",
+      "context": {
         "architecture": "loongarch64",
         "base_image": "lcr.loongnix.cn/loongnix-server/loongnix-server:23.3@sha256:54c61a0ca717f1688fa5a6252a7e36a6e55f429c4d4bf00b4c9a97964b0b8e4e",
         "libc": "glibc 2.38",
         "gcc": "12.3.0",
-        "cmake": "3.30.5",
-        "WORKSPACE": "Writable absolute directory inside native helper"
-      },
-      "execution_id": "exec-27adcdb70e594029a06db28f1e137edd"
+        "cmake": "3.30.5"
+      }
     }
   ],
   "tests": [
@@ -127,19 +124,15 @@
     },
     {
       "path": "README.md",
-      "sha256": "9c63ad1810e0dbe8e84516aa95be7f5f99d08a131832454f80225b6b090ad79e"
-    },
-    {
-      "path": "adaptation.md",
-      "sha256": "67ce2d0a7016aa97db3ade612f8f1875fb974b48f73448b1004cc59d5b7c56b3"
+      "sha256": "9f52be058e46ac7f91cf7da13b5adb7f33eb73207e4290c72e74494adb349d60"
     },
     {
       "path": "dependencies/googletest-1.8.0/README.md",
-      "sha256": "a5a66fd604d5513601fc4a97e92ac9d3cf0acbcf083737cc7f4c82da3161b2dd"
+      "sha256": "47227ae0a1484f6d8dbc97cc6e535513ece3ecb4f9c9cc0594c0c898e1372b94"
     },
     {
       "path": "dependencies/googletest-1.8.0/experience.json",
-      "sha256": "9b07f7641a34df53e5dc437788e993e72c6489445d56328cb464e852566731c4"
+      "sha256": "fb35294c78a4852c563459b558c23f2d0e977b3a1a7fafbe5c6c4e5c9b639d8b"
     },
     {
       "path": "dependencies/googletest-1.8.0/source.json",
@@ -188,7 +181,17 @@
     {
       "path": "verification.json",
       "sha256": "54110f417e436bfddbc851ac12d59f03c812a00e4e94162001c8bbc53c9ca1b9"
+    },
+    {
+      "path": "recipe.md",
+      "sha256": "165a39e7487f05cc53b9e4ba7bc184fd154f91710e1e0a5c7713871b52bf8add"
     }
   ],
-  "route": "generic"
+  "route": "generic",
+  "reproduction": {
+    "from_scratch_verified": false,
+    "required_recovery": [
+      "Obtain the native Generic archive and static gosu from their recorded producer/source. Binary artifacts are not embedded in this checkout."
+    ]
+  }
 }

@@ -1,5 +1,9 @@
-# GoogleTest/GoogleMock1.8.0
+# MySQL 5.7.39 内部 GoogleTest1.8.0
+本源码由[MySQL Generic构建](../../../../artifacts/generic/glibc/README.md)编译，供原生 gunit 使用，不进入运行镜像。
 
-MySQL5.7 gunit实际使用上游release-1.8.0源码输入，由MySQL的CMake编译成原生测试库，不进入运行镜像。来源zip为 https://github.com/google/googletest/archive/release-1.8.0.zip ，下载字节SHA256为 f3ed3b58511efd272eb074a3a6d6fb79d7c2e6a0e374323d1e6bcbcc1ef141bf，对应标签解引用提交 ec44c6c1675c25b9827aacd08c02433cccde7780。
+```sh
+mkdir -p "$WORKSPACE/downloads"
+curl -fL https://github.com/google/googletest/archive/release-1.8.0.zip -o "$WORKSPACE/downloads/googletest-release-1.8.0.zip"
+```
 
-工作目录$WORKSPACE。按 ../../../../artifacts/generic/glibc/README.md 下载并校验zip，通过WITH_GMOCK=$WORKSPACE/downloads/googletest-release-1.8.0.zip、DOWNLOAD_ROOT=$WORKSPACE/deps/gtest交给MySQL配置；`cmake --build build --parallel 48` 构建，完整配置CTest29/29通过。无需独立安装gtest，也不使用不兼容版本的系统测试库替代该源码输入。
+在父构建中设置 WITH_GMOCK 为该 ZIP，DOWNLOAD_ROOT 为 WORKSPACE/deps/gtest，然后执行父配方的 CMake/CTest。不要独立安装另一版本系统测试库替代。已验证配置的29个CTest组，未运行完整MTR，详见 [recipe.md](recipe.md)。

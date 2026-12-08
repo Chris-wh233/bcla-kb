@@ -20,7 +20,7 @@
   "origin": {
     "task_id": "bcla-542f7b6d2c704d9d9c5e97d8e2d6d3fb",
     "task_revision": 12,
-    "updated_flow": "Subsequent user-built maker image and successful tests in the same Codex conversation; original task result remains unchanged."
+    "evidence_source": "User-built single-stage image and native checks recorded through Codex tool outputs."
   },
   "existing_successful_checks": [
     {
@@ -29,8 +29,8 @@
       "checks": [
         "nginx1.22.1",
         "njs0.7.7",
-        "69 package names equal to original image",
-        "nginx configure arguments equal to original image"
+        "69 runtime package names; inventory in runtime-inventory.txt",
+        "Recorded nginx configure arguments; see runtime-inventory.txt"
       ],
       "inventory": "runtime-inventory.txt"
     },
@@ -58,6 +58,5 @@
       "output": "PASS default HTTP 200 / Welcome to nginx!\nPASS http SIGQUIT received / graceful shutdown / exit 0\nPASS template envsubst / HTTP 200 / expected body\nPASS template SIGQUIT received / graceful shutdown / exit 0\nPASS all requested tests; isolated network, no proxy environment\n"
     }
   ],
-  "execution_id_namespace": "codex-output IDs identify existing conversation tool outputs, not BCLA execution-table rows. image-history IDs identify an existing immutable image build history.",
-  "revision_scope": "Documentation and metadata update only; no compilation or runtime tests rerun."
+  "execution_id_namespace": "codex-output IDs identify existing conversation tool outputs, not BCLA execution-table rows. image-history IDs identify an existing immutable image build history."
 }

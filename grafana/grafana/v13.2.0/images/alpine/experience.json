@@ -13,7 +13,9 @@
     {
       "cwd": "$WORKSPACE/grafana",
       "command": "docker buildx build --progress=plain --load --platform=linux/loong64 --target final-alpine --build-arg JS_PLATFORM=linux/loong64 -t grafana:13.2.0-loong64 .",
-      "environment": {
+      "environment": {},
+      "execution_id": "exec-a6b5040c0df74cd3a1225ec68b7790d6",
+      "context": {
         "architecture": "loong64",
         "platform": "linux/loong64",
         "emulation": false,
@@ -40,8 +42,7 @@
             "image": "lcr.loongnix.cn/docker/dockerfile:1.17.1"
           }
         ]
-      },
-      "execution_id": "exec-a6b5040c0df74cd3a1225ec68b7790d6"
+      }
     }
   ],
   "tests": [
@@ -70,12 +71,12 @@
       "sha256": "672214d84e15c8875af328697a16ba1c3736f85e4412cf97b1e3344fbdd1b8c9"
     },
     {
-      "path": "adaptation.md",
-      "sha256": "750f2fde600edb0a4e064eb3725c10933da473bf3eb905188e60952f089bf527"
+      "path": "README.md",
+      "sha256": "fc17c7f5e5b0a132162b3c51246103761609cdb1bc2aa65b906e5a28d91f6838"
     },
     {
-      "path": "README.md",
-      "sha256": "96f0025fa987c0a361ccf03f47ed8519a142004a2d7dc853b57f8ca5cd10ac81"
+      "path": "recipe.md",
+      "sha256": "da551e3d341e789eaeb18633453b2668f68c57b8681c2ad575357ed224420669"
     }
   ],
   "images": [
@@ -179,12 +180,7 @@
     "checkpoint_revision": 8,
     "accepted_dockerfile_sha256": "dc3627a6ea03fa9768f8d656650af62d0ccbe7fcb61b9de89072a5380d70896c",
     "accepted_upstream_dockerfile_sha256": "1cef8504d638f04f375f60157835acf9e32b936c9d4f8da7dfd5ec3b821c78a6",
-    "accepted_patch_sha256": "672214d84e15c8875af328697a16ba1c3736f85e4412cf97b1e3344fbdd1b8c9",
-    "layout_migration": {
-      "previous_schema": 3,
-      "previous_path": "grafana/grafana/v13.2.0/alpine",
-      "scope": "layout and metadata only; no build/test rerun"
-    }
+    "accepted_patch_sha256": "672214d84e15c8875af328697a16ba1c3736f85e4412cf97b1e3344fbdd1b8c9"
   },
   "variant": "alpine"
 }

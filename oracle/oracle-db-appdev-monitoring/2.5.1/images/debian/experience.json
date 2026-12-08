@@ -26,18 +26,21 @@
     {
       "command": "CGO_ENABLED=0 GOOS=linux GOARCH=loong64 go mod vendor",
       "cwd": "$SOURCE_DIR",
-      "environment": {
+      "environment": {},
+      "execution_id": "exec-5d84b4d4a5214566a8174c78351d5f1a",
+      "context": {
         "go": "1.27.4",
         "inputs": "Pinned go.mod and go.sum; unchanged",
         "platform": "linux/loong64",
         "source_commit": "b578a3abc050113957f7aa50e0ae8f748095fd77"
-      },
-      "execution_id": "exec-5d84b4d4a5214566a8174c78351d5f1a"
+      }
     },
     {
       "command": "docker build --platform linux/loong64 --target exporter-goora --build-arg VERSION=2.5.1 --build-arg GOARCH=loong64 --build-arg TAGS=goora --build-arg CGO_ENABLED=0 -t lcr.loongnix.cn/oracle/observability-exporter:2.5.1 image-context",
       "cwd": "$WORKSPACE",
-      "environment": {
+      "environment": {},
+      "execution_id": "exec-67e5892df1844e308ec0d9e69078673c",
+      "context": {
         "build_args": {
           "CGO_ENABLED": "0",
           "GOARCH": "loong64",
@@ -52,8 +55,7 @@
         "runtime_base": "lcr.loongnix.cn/library/debian:forky",
         "runtime_base_digest": "sha256:f5ef929388a56fb070c8c86cd572e70b0241f13a227c624c36260ef067f43d2b",
         "runtime_base_image_id": "sha256:dca82dbba33d3cb7973ec5986793e834ff21abbd693126e304425e384af6a62a"
-      },
-      "execution_id": "exec-67e5892df1844e308ec0d9e69078673c"
+      }
     }
   ],
   "dependencies": [
@@ -91,7 +93,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "4f957de1c290e7a80903901965ae22b07f4d53cfda941d51fb0433c597cdcb44"
+      "sha256": "1e28c20cb45e23cf4d8e1c8e1c55914fcc5a1479563115eeda74ac413427bb88"
     },
     {
       "path": "smoke-config.yaml",
@@ -100,6 +102,10 @@
     {
       "path": "runtime-smoke.txt",
       "sha256": "2414d143377d5b69cead5faeef3d965c28c65a8954f55e6fe61e282e8525c82e"
+    },
+    {
+      "path": "recipe.md",
+      "sha256": "76a24b9882d4e21067be8a025e8e66d90e9ad1f6415d355ab2dc6b570a04a9df"
     }
   ],
   "images": [

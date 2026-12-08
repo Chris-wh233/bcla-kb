@@ -6,5 +6,5 @@
   "libc": "glibc 2.38",
   "architecture": "loong64",
   "base_image_id": "sha256:109cc84dbd7ff481ff9987b199da5bb5d6d67abf37849660a62ea47943b96b90",
-  "evidence": "Exact accepted Dockerfile FROM and successful build ancestry; original rpm-q-glibc execution; final runtime os-release and loader audit. Final image inspected again during generation."
+  "evidence": "Accepted Dockerfile FROM, image ancestry, rpm-q-glibc, final runtime os-release and loader audit."
 }

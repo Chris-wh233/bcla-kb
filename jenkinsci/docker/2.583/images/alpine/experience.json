@@ -13,7 +13,9 @@
     {
       "cwd": "$WORKSPACE/jenkins-docker",
       "command": "docker build --network=host -f alpine/hotspot/Dockerfile -t jenkins:2.583-alpine-loongarch64 --build-arg JENKINS_VERSION=2.583 --build-arg COMMIT_SHA=42ea8b6681fac34a1a8b447644728e70b3eeaae0 .",
-      "environment": {
+      "environment": {},
+      "execution_id": "exec-c495ded5a7c14869b4970b167559ff97",
+      "context": {
         "architecture": "loong64",
         "platform": "linux/loong64",
         "base_image": "lcr.loongnix.cn/library/alpine:latest",
@@ -35,8 +37,7 @@
           "artifacts/jenkins-plugin-manager-2.15.0.jar",
           "artifacts/jenkins-plugin-manager-2.15.0.jar.sha256"
         ]
-      },
-      "execution_id": "exec-c495ded5a7c14869b4970b167559ff97"
+      }
     }
   ],
   "tests": [
@@ -58,11 +59,11 @@
     },
     {
       "path": "README.md",
-      "sha256": "93a1995ffd4e40839de7de070479859f8ed3b6124ee85262d6d64ef169aed468"
+      "sha256": "023eb6e33ee5debd4f00a8f17d6c7bda6ff1c15665afa70a21e49aab3ba64916"
     },
     {
-      "path": "adaptation.md",
-      "sha256": "30ac8522be06dbaecfec3045b83bdcc14c58dbd61af92f1e001b0334f94da571"
+      "path": "recipe.md",
+      "sha256": "84be697cc0d435bec8157fb6f0f6dd97d94fcc17190f7667fe5d66339a41a73d"
     }
   ],
   "images": [
@@ -159,12 +160,7 @@
     "accepted_patch_sha256": "b99971436adbb8238a418c809b3d31d07b439b20fc92b920127436d73b483bc5",
     "build_execution_id": "exec-c495ded5a7c14869b4970b167559ff97",
     "image_inspect_execution_id": "exec-23e812d210a44b2eb5038ca252f17be0",
-    "startup_execution_id": "exec-813803be6c6e45979f79bdac190ee40c",
-    "layout_migration": {
-      "previous_schema": 3,
-      "previous_path": "jenkinsci/docker/2.583/alpine",
-      "scope": "layout and metadata only; no build/test rerun"
-    }
+    "startup_execution_id": "exec-813803be6c6e45979f79bdac190ee40c"
   },
   "variant": "alpine"
 }

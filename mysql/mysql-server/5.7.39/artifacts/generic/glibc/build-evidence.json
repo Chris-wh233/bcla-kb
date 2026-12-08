@@ -6,5 +6,5 @@
   "packaging_execution_id": "exec-e0e3e9049c204231b8928ca9660c9d7f",
   "ctest_command": "ctest --test-dir build --output-on-failure --parallel 16 --timeout 300 --output-junit \"$PWD/artifacts/generic/ctest-results.xml\"",
   "ctest_execution_id": "exec-e0e3e9049c204231b8928ca9660c9d7f",
-  "reproduction_note": "README gives a clean-workspace flow using the accepted final source patches and effective configuration. Actual successful execution reused validated native source/toolchain and rebuilt all affected targets. No additional clean build was run during experience generation."
+  "reproduction_note": "Successful production reused validated native source/toolchain and rebuilt affected targets. Full fresh-workspace reproduction is not independently verified; see recipe.md."
 }

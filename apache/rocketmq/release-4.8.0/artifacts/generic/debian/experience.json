@@ -12,13 +12,7 @@
     "preparation_execution_id": "exec-d5ad04c99e2a4fc8bfc420ed0f4f331b",
     "build_execution_id": "exec-353631eb94a94c9482e7fb192fbb4def",
     "recipe_commands": "Successful effective commands with reusable path/test-name normalization; prepare-zip.py contains the actual accepted repacking algorithm",
-    "publication": "local-commit",
-    "layout_migration": {
-      "previous_schema": 3,
-      "previous_path": "apache/rocketmq/release-4.8.0/debian",
-      "scope": "layout and metadata only; no build/test rerun"
-    },
-    "extracted_from_image_recipe": "../../../images/debian"
+    "publication": "local-commit"
   },
   "kind": "artifact",
   "artifact_type": "generic",
@@ -101,12 +95,13 @@
     {
       "cwd": "$WORK_DIR",
       "command": "docker run --rm --network none -i -v \"$PWD:$PWD\" -w \"$PWD\" --entrypoint python3 lcr.loongnix.cn/library/python:3.12-slim - < \"$RECIPE_DIR/prepare-zip.py\"",
-      "environment": {
+      "environment": {},
+      "execution_id": "exec-d5ad04c99e2a4fc8bfc420ed0f4f331b",
+      "context": {
         "platform": "linux/loong64",
         "preparation_image": "lcr.loongnix.cn/library/python:3.12-slim",
         "inputs": "Original RocketMQ4.8.0 ZIP plus3 verified Loongnix JARs; see README and native-provenance.json"
-      },
-      "execution_id": "exec-d5ad04c99e2a4fc8bfc420ed0f4f331b"
+      }
     }
   ],
   "tests": [
@@ -165,7 +160,7 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "bc264ff38ce2f422f806cf019713533f78cab0c801cd5495eadd97c3e50c361e"
+      "sha256": "56634176635b2979a5c3a8db6bcae192c565c6016b02fc639083a4a2bf678da9"
     },
     {
       "path": "prepare-zip.py",
@@ -178,10 +173,14 @@
     {
       "path": "prepared-artifact.json",
       "sha256": "543220bce48e989a406707aee766bf038982fe0872c87301988f1332d81e5a4d"
+    },
+    {
+      "path": "recipe.md",
+      "sha256": "e0568a2840b5b0f70bbe12936e0c332706cf75068c70e39268ff87b11b0db23f"
     }
   ],
   "applicability": {
-    "consumer_validation": "recorded image task tests; not a new migration build"
+    "consumer_validation": "Consumer tests ran in the recorded image context; see recipe.md for scope."
   },
   "production_context": {
     "recipe": "../../../images/debian",

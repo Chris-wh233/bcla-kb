@@ -11,15 +11,7 @@
   ],
   "provenance": {
     "task_id": "bcla-3d2b5f53fe8f42b6af08bb81219d7569",
-    "checkpoint_revision": 9,
-    "layout_migration": {
-      "previous_schema": 3,
-      "previous_path": "happyfish100/fastdfs/v6.15.3/debian/dependencies/libfastcommon-1.0.83",
-      "scope": "layout and metadata only; no build/test rerun"
-    },
-    "legacy_targets": [
-      "loong64"
-    ]
+    "checkpoint_revision": 9
   },
   "applicability": {
     "required_files": [
@@ -41,14 +33,15 @@
     {
       "cwd": "$WORKSPACE/deps/libfastcommon",
       "command": "./make.sh && ./make.sh install && DESTDIR=\"$ROOTFS\" ./make.sh install",
-      "environment": {
+      "environment": {},
+      "execution_id": "exec-cb3a5b08276544c591d6e3e666d951a0",
+      "context": {
         "architecture": "native linux/loong64",
         "abi": "glibc 2.43, LP64D",
         "helper_base": "lcr.loongnix.cn/library/debian@sha256:f5ef929388a56fb070c8c86cd572e70b0241f13a227c624c36260ef067f43d2b",
         "compiler": "GCC 16.2.0 (Debian 16.2.0-4)",
         "make": "GNU Make 4.4.1"
-      },
-      "execution_id": "exec-cb3a5b08276544c591d6e3e666d951a0"
+      }
     }
   ],
   "tests": [
@@ -89,15 +82,15 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "1cf8a6813ef0a8f95850fc5747db1af7ea7b85b1959a91e2561e131a8fb8e2a3"
-    },
-    {
-      "path": "adaptation.md",
-      "sha256": "761bf463f580e2e74fba4ceabf121616ed4d9099ba7e12e5b7a5444933372065"
+      "sha256": "20ea17abdd36fa461dff2c7a2a271dcecb76251aefb1720eb41d27930dc8ba9e"
     },
     {
       "path": "patches/loongarch.patch",
       "sha256": "7f9016cbffecc52fbd345ebcffd9973d76a110ba607ac846a96c9d9903bd868c"
+    },
+    {
+      "path": "recipe.md",
+      "sha256": "d7b74cd0c0cbdffac088bee7477cd21eeb1609d7728bb3060c75bac797e01bea"
     }
   ],
   "artifact_type": "library",

@@ -13,24 +13,26 @@
     {
       "cwd": "$WORKSPACE/sources/deps/apisix-runtime",
       "command": "runtime_version=1.3.0 bash build-apisix-runtime-debian-loong64.sh",
-      "environment": {
+      "environment": {},
+      "execution_id": "exec-396d3be3d2d54c0997d01a017114a151",
+      "context": {
         "architecture": "native linux/loong64",
         "source_repository": "https://github.com/api7/apisix-build-tools",
         "source_tag": "apisix-runtime/1.3.0",
         "source_commit": "0cd7a9b31cb7b03320c98b724c8b88335b9029da",
         "adaptation": "Saved exact LoongArch builder script and complete patch; uses staged Loongson LuaJIT and Wasmtime; reuses verified OpenSSL 3.2.0 prefix; no PCRE JIT"
-      },
-      "execution_id": "exec-396d3be3d2d54c0997d01a017114a151"
+      }
     },
     {
       "cwd": "$WORKSPACE",
       "command": "docker build -f image-context/Dockerfile.runtime -t apache/apisix-runtime-deb:3.12.0 image-context",
-      "environment": {
+      "environment": {},
+      "execution_id": "exec-6c70bbb5125645939a09a00af843f1f5",
+      "context": {
         "architecture": "native linux/loong64",
         "base": "lcr.loongnix.cn/library/debian:forky@sha256:f5ef929388a56fb070c8c86cd572e70b0241f13a227c624c36260ef067f43d2b",
         "prepared_input": "image-context/runtime-rootfs; deterministic tar sha256 0bc44c4d446a599bdbc923d940859ae9a1a809e5b90a22aee5a11fcb54628752"
-      },
-      "execution_id": "exec-6c70bbb5125645939a09a00af843f1f5"
+      }
     }
   ],
   "tests": [
@@ -48,7 +50,7 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "b2c6896ab45d02a24b2d03a6323ed367f7c7bc1192d89dfc52b0c69be14e1124"
+      "sha256": "9b6c71d387cd5f0c5d3970fc09692e7283b316c077df01a514ebb7412e1abf39"
     },
     {
       "path": "Dockerfile.runtime",
@@ -69,6 +71,10 @@
     {
       "path": "loongarch.patch",
       "sha256": "1462f16c68e40f504f54c7cf718fe2ca33b5dad4b4ce552ea345ad0ef6a677a8"
+    },
+    {
+      "path": "recipe.md",
+      "sha256": "558e91628fb67d53221d360e09ee3f3dbdce98314c10b7525b9eedb3b9b19b2d"
     }
   ],
   "artifacts": [
@@ -149,11 +155,12 @@
   },
   "provenance": {
     "task_id": "bcla-0c134f6c85fb4487905d32088b2dacc8",
-    "checkpoint_revision": 82,
-    "layout_migration": {
-      "previous_schema": 3,
-      "previous_path": "apache/apisix/3.12.0/debian/dependencies/apisix-runtime-deb-3.12.0",
-      "scope": "layout and metadata only; no build/test rerun"
-    }
+    "checkpoint_revision": 82
+  },
+  "reproduction": {
+    "from_scratch_verified": false,
+    "required_recovery": [
+      "Recover the complete external OpenSSL/runtime staging and script-specific source layout before treating this as a from-scratch runtime builder."
+    ]
   }
 }

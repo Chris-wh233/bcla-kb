@@ -15,7 +15,9 @@
     {
       "cwd": "$WORKSPACE/process-exporter",
       "command": "docker build --progress=plain --platform=linux/loong64 -t lcr.loongnix.cn/ncabatoff/process-exporter:v0.8.7 .",
-      "environment": {
+      "environment": {},
+      "execution_id": "exec-c68d912acd994fe49db5277389ce6746",
+      "context": {
         "architecture": "loong64",
         "platform": "linux/loong64",
         "build_context": "Pinned process-exporter source repository root",
@@ -32,8 +34,7 @@
         ],
         "runtime_stage": "scratch",
         "notes": "Go dependencies are fetched during the Docker build from versions recorded by the pinned source checkout. The builder reference is a mutable tag; the recorded digest is what was used for this successful build."
-      },
-      "execution_id": "exec-c68d912acd994fe49db5277389ce6746"
+      }
     }
   ],
   "tests": [
@@ -55,7 +56,11 @@
     },
     {
       "path": "README.md",
-      "sha256": "471ba365ffd97e75f76ea953a421872a60cbf6a8bb91805faa949937d3e51583"
+      "sha256": "e5ad4b9f32d02ac09804795bca9401f42b7918952466d79b07616398f7210b89"
+    },
+    {
+      "path": "recipe.md",
+      "sha256": "20178616e3d7f343c1c9a806cbb91de1e1421f219d858bae96800b55b8db3998"
     }
   ],
   "images": [

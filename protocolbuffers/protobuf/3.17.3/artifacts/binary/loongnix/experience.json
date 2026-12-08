@@ -40,12 +40,13 @@
     {
       "command": "make -j8 && make install",
       "cwd": "$PROTOBUF_SOURCE",
-      "environment": {
+      "environment": {},
+      "execution_id": "exec-c42794e817c74295ae797ffa4a702e38",
+      "context": {
         "configure": "./configure --prefix=/opt/protobuf-3.17.3 --disable-shared --enable-static",
         "prefix": "/opt/protobuf-3.17.3",
         "target_architecture": "loong64"
-      },
-      "execution_id": "exec-c42794e817c74295ae797ffa4a702e38"
+      }
     }
   ],
   "dependencies": [
@@ -76,11 +77,7 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "502cb5b55449afa38cc62d3233654acabd0129e010d152df2fb58c83aa7fbab2"
-    },
-    {
-      "path": "adaptation.md",
-      "sha256": "213355044923c1aedaf9880336c9e2e9b0daa3b85eabd88512f7e6fafe6208e6"
+      "sha256": "95cf716853997d06c4bb5be56658e0fe23ab964bcdbd482b5b922d5ac24e09a2"
     },
     {
       "path": "manifest.txt",
@@ -93,6 +90,10 @@
     {
       "path": "gnu-config/config.sub",
       "sha256": "d610c87d79f710594108811421be52ecda60cfd2e2c8b82c94665d9d38858e6d"
+    },
+    {
+      "path": "recipe.md",
+      "sha256": "de65541372244d512380921c130c06f269e4e18aee040fd8e4c53159240d5330"
     }
   ],
   "kind": "artifact",
@@ -101,15 +102,7 @@
     "archive_sha256": "51cec99f108b83422b7af1170afd7aeb2dd77d2bcbb7b6bad1f92509e9ccf8cb",
     "checkpoint_revision": 31,
     "protoc_sha256": "534e7ff688d135421093c87ef44c314b1355e1c2882777b91f4790e449765d1b",
-    "task_id": "bcla-af4a3bde9125440a8bf98b4192840765",
-    "layout_migration": {
-      "previous_schema": 3,
-      "previous_path": "polardb/polardbx/v2.4.0_5.4.19/loongnix-server/dependencies/protobuf-3.17.3",
-      "scope": "layout and metadata only; no build/test rerun"
-    },
-    "legacy_targets": [
-      "CN ORC source generation"
-    ]
+    "task_id": "bcla-af4a3bde9125440a8bf98b4192840765"
   },
   "repository": "https://github.com/protocolbuffers/protobuf",
   "requested_version": "3.17.3",

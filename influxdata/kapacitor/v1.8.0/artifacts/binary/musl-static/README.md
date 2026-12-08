@@ -1,25 +1,16 @@
-# Kapacitor v1.8.0 native static binaries
-
-Source commit c5848b64d04a1dc4039611491891dd06872ef348; native LoongArch64 musl, Go 1.26.8, Rust/Cargo 1.96.1 and a compatible C toolchain. The actual libflux dependency is referenced in experience.json.
-
-
-Run the following from a LoongArch64 Alpine helper with `WORKSPACE` set to the build workspace. The commands use the actual successful build entrypoints; paths are expressed through variables so they are not tied to a task directory.
+# Kapacitor v1.8.0 静态二进制
+原生 Alpine/musl 辅助容器，Go1.26.8、gcc、pkg-config。先准备[libflux](../../../../../flux/v0.191.0/artifacts/library/musl/README.md)，并处理其中锁文件缺口。WORKSPACE 为工作区。
 
 ```sh
-set -eu
-cd "$WORKSPACE"
+git clone https://github.com/influxdata/kapacitor "$WORKSPACE/kapacitor"
+git -C "$WORKSPACE/kapacitor" checkout --detach c5848b64d04a1dc4039611491891dd06872ef348
 P="$(go env GOMODCACHE)/github.com/influxdata/flux@v0.191.0"
-
-# Prepare native Flux/libflux through the referenced artifact recipe.
-
-# Temporary pkg-config description for Flux's cgo bridge
-FLUX_LIB="$P/libflux/target/release"
-FLUX_INC="$P/libflux/include"
-mkdir -p /tmp/flux-pkgconfig
+# cgo 静态构建需要 libflux 和对应 pkg-config 描述。
+mkdir -p /tmp/flux-pkgconfig "$WORKSPACE/out"
 cat >/tmp/flux-pkgconfig/flux.pc <<EOF
 prefix=$P/libflux
-libdir=$FLUX_LIB
-includedir=$FLUX_INC
+libdir=$P/libflux/target/release
+includedir=$P/libflux/include
 Name: flux
 Description: InfluxDB Flux C library
 Version: 0.154.0
@@ -28,18 +19,12 @@ Libs.private: -ldl -lpthread -lm
 Cflags: -I\${includedir}
 EOF
 export PKG_CONFIG_PATH=/tmp/flux-pkgconfig
-
-# Kapacitor binaries
 cd "$WORKSPACE/kapacitor"
 go mod download
+# 保留 Flux 功能，启用 cgo 和外部静态链接。
 LDFLAGS='-s -linkmode external -extldflags "-static" -X main.version=1.8.0 -X main.branch=v1.8.0 -X main.commit=c5848b64d04a1dc4039611491891dd06872ef348 -X main.platform=OSS'
-CGO_ENABLED=1 GOOS=linux GOARCH=loong64 CC=gcc \
-  go build -trimpath -tags 'netgo osusergo static_build' \
-  -ldflags "$LDFLAGS" -o "$WORKSPACE/out/kapacitord" ./cmd/kapacitord
-CGO_ENABLED=1 GOOS=linux GOARCH=loong64 CC=gcc \
-  go build -trimpath -tags 'netgo osusergo static_build' \
-  -ldflags "$LDFLAGS" -o "$WORKSPACE/out/kapacitor" ./cmd/kapacitor
-
+CGO_ENABLED=1 GOOS=linux GOARCH=loong64 CC=gcc go build -trimpath -tags 'netgo osusergo static_build' -ldflags "$LDFLAGS" -o "$WORKSPACE/out/kapacitord" ./cmd/kapacitord
+CGO_ENABLED=1 GOOS=linux GOARCH=loong64 CC=gcc go build -trimpath -tags 'netgo osusergo static_build' -ldflags "$LDFLAGS" -o "$WORKSPACE/out/kapacitor" ./cmd/kapacitor
 ```
 
-Both binaries passed the version probes in the [actual image consumer](../../../images/alpine/README.md). This is not a full Kapacitor/Flux functional test; migration did not rebuild or run new tests.
+输出 out/ 下两个 LoongArch 静态 ELF，已在[镜像消费者](../../../images/alpine/README.md)中通过版本检查，未完成完整功能测试。pkg-config 版本字段及依赖条件见 [recipe.md](recipe.md)。

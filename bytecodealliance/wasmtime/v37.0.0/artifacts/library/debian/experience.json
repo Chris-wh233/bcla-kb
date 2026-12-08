@@ -13,15 +13,16 @@
     {
       "cwd": "$WORKSPACE/sources/deps/wasmtime/src-v37.0.0",
       "command": "export CARGO_NET_RETRY=5 CARGO_BUILD_JOBS=4 RUSTFLAGS=\"-C target-feature=-crt-static\"; cargo build --locked --release --manifest-path crates/c-api/artifact/Cargo.toml",
-      "environment": {
+      "environment": {},
+      "execution_id": "exec-f5a0295ee00d4b96bd7b6dfd14a20c92",
+      "context": {
         "architecture": "native loong64",
         "rust": "1.97.1",
         "cargo": "1.97.1",
         "cmake": "4.3.4",
         "cargo_profile": "release",
         "features": "default C API artifact features"
-      },
-      "execution_id": "exec-f5a0295ee00d4b96bd7b6dfd14a20c92"
+      }
     }
   ],
   "tests": [
@@ -62,20 +63,16 @@
   },
   "provenance": {
     "task_id": "bcla-0c134f6c85fb4487905d32088b2dacc8",
-    "checkpoint_revision": 82,
-    "layout_migration": {
-      "previous_schema": 3,
-      "previous_path": "apache/apisix/3.12.0/debian/dependencies/wasmtime-v37.0.0",
-      "scope": "layout and metadata only; no build/test rerun"
-    },
-    "legacy_targets": [
-      "loong64"
-    ]
+    "checkpoint_revision": 82
   },
   "files": [
     {
       "path": "README.md",
-      "sha256": "a0dbcb3f49af483d1d7fcaf9eb07e6a17e03ea09fe293b9452dc91f17721ac85"
+      "sha256": "ae2c902a66129a4ae339fe6a0f1b619c59a21c61fa62060c2fb538a2ccf040b6"
+    },
+    {
+      "path": "recipe.md",
+      "sha256": "6ede3f03e4e1da0460421560463ffb3f17c99c12164c5127f499492ac60be52d"
     }
   ],
   "artifact_type": "library",
@@ -88,5 +85,11 @@
   "production_context": {
     "recipe": "../../../../../../apache/apisix/3.12.0/images/debian",
     "purpose": "historical consumer/setup evidence, not a recipe dependency"
+  },
+  "reproduction": {
+    "from_scratch_verified": false,
+    "required_recovery": [
+      "Recover or supply the C API smoke program and its build invocation to repeat the recorded consumer check; the library compilation entrypoint alone is complete."
+    ]
   }
 }

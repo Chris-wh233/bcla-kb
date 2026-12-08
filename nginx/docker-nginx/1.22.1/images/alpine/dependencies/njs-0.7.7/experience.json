@@ -13,16 +13,17 @@
     {
       "cwd": "${IMAGE_CONTEXT}",
       "command": "docker build -t lcr.loongnix.cn/library/nginx:1.22.1-alpine .",
-      "environment": {
+      "environment": {},
+      "execution_id": "image-history:sha256:06fdb06b2cfec3cfaf6166fc054b9fefc7fc6937b16afc8e02a270db1639859f",
+      "evidence": "../../verification/existing-evidence.json",
+      "description": "Dependency compilation occurs within parent single-stage Dockerfile official pkg-oss make all",
+      "context": {
         "platform": "linux/loong64",
         "base": "lcr.loongnix.cn/library/alpine:3.24.4",
         "compiler": "GCC 15.2.0",
         "libc": "musl 1.2.6",
         "network": "Required during image build for pinned source downloads and signed Alpine v3.24 packages"
-      },
-      "execution_id": "image-history:sha256:06fdb06b2cfec3cfaf6166fc054b9fefc7fc6937b16afc8e02a270db1639859f",
-      "evidence": "../../verification/existing-evidence.json",
-      "description": "Dependency compilation occurs within parent single-stage Dockerfile official pkg-oss make all"
+      }
     }
   ],
   "tests": [
@@ -37,15 +38,15 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "b54ff9dc8a1883bf8fb42f2cc33fbafc74957e5068ebff9eaa0309c13cd03941"
-    },
-    {
-      "path": "adaptation.md",
-      "sha256": "38d7100c9b06d45e9226462ca39201723c5ed1d500ad2905711a2f650f5f5220"
+      "sha256": "3247fc5ac3887aeae0b8719de47c4feb81a15d08fce8e381f8e6ae0d6da78167"
     },
     {
       "path": "patches/loongarch.patch",
       "sha256": "095405139856d776e9a2fe39c4ac6bdba204f30917dab7e5240a52d6ee7defba"
+    },
+    {
+      "path": "recipe.md",
+      "sha256": "7de8fb3d596222f4cb171c3b0a26d83c3b5f5bf973628703a0358a38cb87d670"
     }
   ],
   "artifacts": [
@@ -114,12 +115,6 @@
     "checkpoint_revision": 12,
     "original_task_scope": "Source identities and compatibility fixes; original task image is superseded for recipe reuse",
     "accepted_flow": "Subsequent upstream-style single-stage maker image, built by user and runtime-tested in this conversation",
-    "supplemental_evidence": "verification/existing-evidence.json",
-    "revision_scope": "Rewrite of latest local recipe commit at user request; no BCLA task mutation and no new build or runtime test",
-    "layout_migration": {
-      "previous_schema": 3,
-      "previous_path": "nginx/docker-nginx/1.22.1/alpine/dependencies/njs-0.7.7",
-      "scope": "layout and metadata only; no build/test rerun"
-    }
+    "supplemental_evidence": "verification/existing-evidence.json"
   }
 }

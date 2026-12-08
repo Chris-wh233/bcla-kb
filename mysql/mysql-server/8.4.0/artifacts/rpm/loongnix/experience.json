@@ -8,16 +8,7 @@
   "provenance": {
     "task_id": "bcla-d1d59653e8aa4eb38b95667bda3b28d6",
     "checkpoint_revision": 16,
-    "evidence_origin": "remote BCLA accepted files and execution records; immutable image inspected during generation",
-    "generation_destination": "local knowledge generation checkout/main",
-    "layout_migration": {
-      "previous_schema": 3,
-      "previous_path": "mysql/mysql-server/8.4.0/loongnix/dependencies/mysql-server-8.4.0",
-      "scope": "layout and metadata only; no build/test rerun"
-    },
-    "legacy_targets": [
-      "MySQL 8.4.0 runtime RPMs for Loongnix Server23.3"
-    ]
+    "evidence_origin": "Remote BCLA accepted files, execution records and immutable image inspection."
   },
   "kind": "artifact",
   "targets": [
@@ -33,27 +24,31 @@
       "cwd": "$WORKSPACE",
       "command": "for kind in debug release; do cmake -S \"$WORKSPACE/rpmbuild/BUILD/mysql-8.4.0/mysql-8.4.0\" -B \"$WORKSPACE/rpmbuild/BUILD/mysql-8.4.0/$kind\" -DPATCHELF_EXECUTABLE=/usr/bin/patchelf && cmake --build \"$WORKSPACE/rpmbuild/BUILD/mysql-8.4.0/$kind\" --parallel 64 || exit; done",
       "environment": {
-        "base_image": "lcr.loongnix.cn/loongnix-server/loongnix-server:23.3@sha256:54c61a0ca717f1688fa5a6252a7e36a6e55f429c4d4bf00b4c9a97964b0b8e4e",
-        "architecture": "loongarch64",
-        "toolchain": "toolchain.json",
         "WORKSPACE": "same-path mounted writable absolute directory"
       },
       "execution_id": "exec-902489b44f74481d99a03d9b5614c24d",
-      "precondition": "Both native configs initially fully compiled using upstream RPM build with same recorded common flags; patchelf now installed. Reconfigure preserves compiled headers."
+      "precondition": "Both native configs initially fully compiled using upstream RPM build with same recorded common flags; patchelf now installed. Reconfigure preserves compiled headers.",
+      "context": {
+        "base_image": "lcr.loongnix.cn/loongnix-server/loongnix-server:23.3@sha256:54c61a0ca717f1688fa5a6252a7e36a6e55f429c4d4bf00b4c9a97964b0b8e4e",
+        "architecture": "loongarch64",
+        "toolchain": "toolchain.json"
+      }
     },
     {
       "cwd": "$WORKSPACE",
       "command": "rpmbuild --define \"_topdir $WORKSPACE/rpmbuild\" --define '_smp_mflags -j64' --define '_lto_cflags %{nil}' --define 'with_mecab system' --define 'with_unittests 1' --define 'with_debuginfo 1' --define 'repack_only 1' --define 'with_unittests 0' --define 'reuse_staging 1' --define '__spec_install_pre %{___build_pre}' --define '__spec_install_post %{nil}' -ba \"$WORKSPACE/rpmbuild/SPECS/mysql.spec\"",
       "environment": {
-        "base_image": "lcr.loongnix.cn/loongnix-server/loongnix-server:23.3@sha256:54c61a0ca717f1688fa5a6252a7e36a6e55f429c4d4bf00b4c9a97964b0b8e4e",
-        "architecture": "loongarch64",
-        "toolchain": "toolchain.json",
         "WORKSPACE": "same-path mounted writable absolute directory"
       },
       "execution_id": "exec-abba78b510634f1285d7896e7dbc08e5",
       "effective_command_exit_code": 0,
       "wrapper_status": "FAILED only in subsequent assertion after normal clean/rmbuild",
-      "precondition": "Identical already-checked installed staging from actual compilation. See build-commands.json; never apply reuse flags to a fresh workspace."
+      "precondition": "Identical already-checked installed staging from actual compilation. See build-commands.json; never apply reuse flags to a fresh workspace.",
+      "context": {
+        "base_image": "lcr.loongnix.cn/loongnix-server/loongnix-server:23.3@sha256:54c61a0ca717f1688fa5a6252a7e36a6e55f429c4d4bf00b4c9a97964b0b8e4e",
+        "architecture": "loongarch64",
+        "toolchain": "toolchain.json"
+      }
     }
   ],
   "tests": [
@@ -251,7 +246,7 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "442121ca3903a010a4eebf0b02aa79c3c36127ec9cbff8358856b4e9bba233e0"
+      "sha256": "70543066825aa322685675ea40c04224d35159541853751d9819257f0e429bbf"
     },
     {
       "path": "SOURCES/config.guess.loongarch",
@@ -272,10 +267,6 @@
     {
       "path": "SOURCES/normalize-rpath.py",
       "sha256": "7bed0e6d9af2451a18de1eb309bfefbdfc9b2332e54a284409080aa0cd2f551c"
-    },
-    {
-      "path": "adaptation.md",
-      "sha256": "3c23d877857ab62a1ee66105e2528bab747c3d3e367c03228b32a1af6c8dc48d"
     },
     {
       "path": "build-commands.json",
@@ -312,6 +303,10 @@
     {
       "path": "upstream/mysql.spec",
       "sha256": "94eef98290f38acbf1eecbcdb7c1d9ea06a4018fc5964f00297166e8ce1452fe"
+    },
+    {
+      "path": "recipe.md",
+      "sha256": "a51ec6f5692713c20b7e72719ef9f6e940c811bd8f3408774bbb6c6b734e4227"
     }
   ],
   "artifact_type": "rpm",
@@ -325,5 +320,9 @@
     "recipe": "../../../images/loongnix",
     "purpose": "historical consumer/setup evidence, not a recipe dependency"
   },
-  "route": "rpm"
+  "route": "rpm",
+  "reproduction": {
+    "from_scratch_verified": false,
+    "scope": "Accepted source production/packaging and consumer checks passed; a complete fresh-workspace run is not independently recorded. See recipe.md."
+  }
 }
